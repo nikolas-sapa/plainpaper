@@ -147,7 +147,7 @@ the submission recording.
 
 ## Recording checklist for the owner
 
-- [ ] Terminal 2 has relayed Dimos’s #32 go/no-go, and this script matches it.
+- [ ] The pending official rules have been rechecked, and this script matches them.
 - [ ] Keep the appeal out unless Dimos shows two clean browser runs and Nikolas
       posts an explicit KEEP on #28.
 - [ ] One narrated timed run passed; timing table and elapsed time are filled in.
@@ -171,7 +171,7 @@ the submission recording.
 - Narration approved by: _pending owner_
 - Date/time: _pending_
 - #28 decision: _pending_
-- #32 go/no-go relayed by Terminal 2: _pending_
+- Official video-rule confirmation: _pending_
 - Final recorded length: _pending_
 - Final upload destination checked by owner: _pending_
 
@@ -262,8 +262,8 @@ before the separate Nexus evidence and closing beats in the 1:56 draft.
   does not establish dependable live results. No fresh live model call was
   attempted during this run. The intake still showed “Live reading on” because
   the proxy was on; both result badges correctly said “Sample playback”.
-- **Blockers:** Terminal 2’s rule confirmation and the owner’s narrated run
-  and sign-off are pending. Official event requirements were sourced on
+- **Blockers:** the pending official rules and the owner’s narrated run and
+  sign-off are still outstanding. Official event requirements were sourced on
   December 15, 2026 (Athens); length, presenter, language, captions, and the
   synthetic “real input” question remain pending. #28 had no owner KEEP. No
   appeal was shown. The fixture says “cut off in this
