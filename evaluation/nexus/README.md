@@ -44,6 +44,15 @@ time. A
 repeated fixture can show a routing change if it occurs, but two runs cannot
 establish routing stability or estimate production costs.
 
-**Live status:** pending #2 coordination. No new Fireworks call was made to
-produce the committed preflight. Replay of the earlier live receipt is separate
-from this matrix and does not count as a fresh observation.
+## Recorded live run — December 15, 2026
+
+[`matrix-live.md`](matrix-live.md) and [`matrix-live.jsonl`](matrix-live.jsonl)
+record the run against merged runtime `72ef44a` and matrix runner `e04ec34`.
+All five checks passed across seven attempts. The Greek and repeated English
+cases each had an empty first response and passed after one repair. The cropped
+case returned no structured deadline and needed human review; the hostile case
+was flagged and rejected by deterministic validation. The English repeat
+reached different final routes (`glm-5p3-flash` and
+`deepseek-v4p1-flash-1017-ultrafast`). This is CLI evidence, not a live browser
+run or a claim about live prose quality. The earlier offline preflight and
+single-response replay are separate forms of evidence.
