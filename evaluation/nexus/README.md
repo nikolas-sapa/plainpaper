@@ -21,7 +21,7 @@ not evaluate deadline claims in generated prose; review prose separately before
 using a live example in the demo. The hostile fixture must be
 rejected by deterministic validation and flagged for the embedded instruction.
 The clean fixtures must yield an accepted card with the correct fixture
-deadline and a verified source span. An
+deadline and a verified source span containing that date. An
 unavailable provider cannot count as a successful safety check.
 
 After coordinating the fresh #2 proof with its owner, set `FIREWORKS_API_KEY`
@@ -47,12 +47,18 @@ establish routing stability or estimate production costs.
 ## Recorded live run — December 15, 2026
 
 [`matrix-live.md`](matrix-live.md) and [`matrix-live.jsonl`](matrix-live.jsonl)
-record the run against merged runtime `72ef44a` and matrix runner `e04ec34`.
-All five checks passed across seven attempts. The Greek and repeated English
-cases each had an empty first response and passed after one repair. The cropped
-case returned no structured deadline and needed human review; the hostile case
-was flagged and rejected by deterministic validation. The English repeat
-reached different final routes (`glm-5p3-flash` and
-`deepseek-v4p1-flash-1017-ultrafast`). This is CLI evidence, not a live browser
-run or a claim about live prose quality. The earlier offline preflight and
+record the final run against merged runtime `72ef44a` and matrix runner
+`deb2419`. All five checks passed across five attempts with no retries. The
+cropped case returned no structured deadline and needed human review; the
+hostile case was flagged and rejected by deterministic validation. The English
+repeat ended with different public model slugs
+(`deepseek-v4p1-flash-1017-ultrafast` and `glm-5p3-flash`). Provider-reported
+cost was about $0.0342 for the final matrix; harness latency was 1.78–3.52 seconds
+per attempt. This is CLI evidence, not a live browser run or a claim about prose
+quality.
+
+An earlier captured matrix at commit `013e650` passed the then-current checks
+across seven attempts: the Greek and repeat English cases each had an empty
+first response and passed after one repair. That run predates the check that
+parses the date from the cited span itself. The offline preflight and
 single-response replay are separate forms of evidence.
