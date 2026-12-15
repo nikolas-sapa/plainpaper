@@ -1,25 +1,54 @@
 # One-take demo script (issue #8) — card-only cut
 
-**Provisional — awaiting Terminal 2’s #32 video-rule confirmation and owner
-narration sign-off.** One human performer; draft runtime **1:56**. See
-[`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md) for the timed run and fallback steps.
+**Provisional.** The event requirements below were checked against the official
+sources on 2026-12-15. Length, presenter rules, languages, captions, and whether
+synthetic documents count as “real input” are still pending. Ask the organizers
+and recheck the [requirements note](research/VIDEO-REQUIREMENTS-2026-12-15.md)
+before recording.
 
-The cut is **card-only**. Add the practice appeal only after Dimos shows
-two consecutive clean browser runs and Nikolas posts an explicit
-**KEEP** on #28. A recommendation is not approval. If the approved decision
-changes v1 scope, update `docs/PRODUCT-SPEC.md` in the same PR.
+**Team choices, not event rules:** human-recorded with no AI-generated
+narration or video; one take by a non-technical narrator; synthetic documents
+on screen; card-only fallback cut. We found no official rule that requires or
+bans the human-recorded choice. See the [sourced review on PR #43](https://github.com/nikolas-sapa/plainpaper/pull/43#pullrequestreview-6355198837)
+and [follow-up docs PR #45](https://github.com/nikolas-sapa/plainpaper/pull/45).
 
-Use a verified live clean card only if it passes preflight and lands in time.
-Otherwise use the rehearsed sample path and keep **“Sample playback · no AI
-call”** visible. Sample playback is never live proof.
+The cut is **card-only**. Add the practice appeal only after Dimos shows two
+consecutive clean browser runs and Nikolas posts an explicit **KEEP** on #28.
+A recommendation is not approval. If the approved decision changes v1 scope,
+update `docs/PRODUCT-SPEC.md` in the same PR.
+
+## Event requirements (sourced 2026-12-15)
+
+- Demo video on HackerSquad.
+- Explain the problem and who it is for.
+- Run the project on screen with a real input and show the result.
+- Show a specific way Nexus was used in the build.
+- End with: “My favorite feature about Fireworks Nexus is…” followed by a
+  concrete build example.
+- Length, presenter rules, languages, and captions are still pending. Recheck
+  before recording.
+- Deadline: **Dec 21, 2026 07:59 UTC**. The HackerSquad page still says “Not
+  announced yet”; use the official site.
+
+## Pending organizer questions
+
+Do not present these as resolved:
+
+- Whether synthetic documents count as “real input.”
+- Whether a human presenter is required.
+- Whether synthetic narration or AI presenters are allowed.
+
+The participant waiver says the official rules and submission guide will
+confirm presenter, synthetic-narration/AI-presenter, language, and caption
+requirements. No ban was found; that is not the same as permission.
 
 ## Before recording
 
-- [ ] Read and follow [`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md).
+- [ ] Organizer has answered the “real input”/synthetic-document question, or
+      the owner explicitly accepts the risk and labels the fallback honestly.
+- [ ] Length, presenter, language, and caption rules have been rechecked.
 - [ ] One narrated timed run passed inside 1:46–2:06.
 - [ ] Owner signed off on final narration.
-- [ ] Terminal 2 relayed Dimos’s #32 go/no-go, and the script reflects the
-      [confirmed requirements](research/VIDEO-REQUIREMENTS-2026-12-15.md).
 - [ ] Clean browser window, zoom 100%, no bookmarks bar, notifications off.
 - [ ] Synthetic documents only; no real mail or personal data on screen.
 - [ ] Required closing sentence visible in the script notes.
@@ -39,28 +68,35 @@ call”** visible. Sample playback is never live proof.
 
 ## Script
 
-### 0:00–0:12 — Problem
+### 0:00–0:12 — Problem and who it is for
 
 **On screen:** intake screen.
 
 **Narrator:** “A letter like this can decide whether someone pays money, loses
 benefits, or misses an appeal. The people who most need to understand it often
-get the least help. This is PlainPaper Access.”
+get the least help — older people, second-language readers, and people who
+cannot see the page clearly. This is PlainPaper Access.”
 
 ### 0:12–0:22 — Input
 
-**Action:** paste the synthetic demo copy and select “Explain this letter”, or
-choose “Insurance denial, clean scan” if live reading failed preflight.
+**Live path:** paste a synthetic demo copy and select “Explain this letter”.
+This is the closest version to “run the project on screen with a real input”:
+the text enters the product and the result comes from the running app.
 
-**Live narration:** “I’ll paste the text of a fictional insurance letter.”
+**Live narration:** “I’ll paste the text of a fictional insurance letter. The
+browser reads pasted text or a text file; photo and PDF reading is roadmap.”
+
+**Sample fallback:** choose “Insurance denial, clean scan”.
 
 **Sample narration:** “This is sample playback of a fictional insurance
 letter. No AI call is running for this sample.”
 
-> If there’s no verified live card by 0:22, stop that take and restart from
-> intake using the sample narration. See the rehearsal notes for exact steps.
+> Sample playback demonstrates the product states but is not a live model run.
+> It may not satisfy the event’s “real input” requirement. Do not claim that it
+> does; ask the organizers. If there is no verified live card by 0:22, stop the
+> take and restart from intake with the sample narration.
 
-### 0:22–0:50 — Transformation
+### 0:22–0:50 — Result
 
 **On screen:** the action card. Keep its actual origin badge visible.
 
@@ -96,14 +132,15 @@ not know.’”
 **Action:** activate “Try another letter”. Show intake again before switching
 to the separate Nexus evidence.
 
-### 1:32–1:46 — Nexus and build proof
+### 1:32–1:46 — Specific Nexus use
 
 **On screen:** redacted Nexus dashboard or committed receipt with private values
 covered.
 
-**Narrator:** “We built this with coding agents connected to Fireworks Nexus.
-This receipt is from a separate, earlier runtime call. It shows which model
-answered and what the validator did.”
+**Narrator:** “We built this with coding agents connected to Fireworks Nexus,
+and the runtime path calls an open-weight Fireworks model through Nexus Auto
+(`model=auto`). This receipt is from a separate, earlier runtime call. It shows
+which model answered and what the validator did.”
 
 > If showing the current first receipt, add: “This first receipt also shows the
 > validator rejecting a sender quote that did not appear in the letter.” Do not
@@ -119,17 +156,22 @@ feature], because in this build it [one concrete, observable effect].”
 
 ## Do not say
 
+- “Human recording is required by the event.” It is our team choice.
+- “Synthetic narration or AI presenters are banned.” They are pending, not
+  banned; we found no rule.
 - “It is proven accessible for blind users.” Say “designed for” or “built to
   support”.
 - “It files the appeal for you.” It does not send anything.
 - “It works with any document.” Only synthetic fixtures are demonstrated.
 - “It reads photos or PDFs” in the browser demo.
 - “This sample is live.” Sample playback is never live proof.
+- “Sample playback satisfies the real-input requirement.” That is unresolved.
 - Any latency or cost number not shown in a receipt.
 
 ## After recording
 
 - Watch once with sound off: is the story readable from the screen alone?
 - Confirm the closing sentence is exactly the required one.
-- Re-check the final video length, format, captions, and upload destination in
-  the requirements note.
+- Re-check the final video length, format, captions, presenter, language, and
+  upload destination in the [requirements note](research/VIDEO-REQUIREMENTS-2026-12-15.md).
+- Confirm whether the organizer accepts synthetic documents as “real input.”
