@@ -2,7 +2,22 @@ import { useState } from 'react';
 import type { ExtractionResult, FailureStateValue } from '../lib/types';
 import { SourceDocument } from './SourceDocument';
 import type { Icon } from './icons';
-import { AlertTriangleIcon, ArrowLeftIcon, ChevronDownIcon, FileTextIcon, HelpCircleIcon, ShieldCheckIcon } from './icons';
+import {
+  AlertTriangleIcon,
+  ArrowLeftIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
+  FileTextIcon,
+  HelpCircleIcon,
+  ShieldCheckIcon,
+} from './icons';
+
+const TONE: Record<FailureStateValue, 'warning' | 'danger' | 'neutral'> = {
+  none: 'neutral',
+  needs_better_scan: 'warning',
+  needs_human_review: 'neutral',
+  conflicting_information: 'danger',
+};
 
 const FAILURE_UI: Record<FailureStateValue, { title: string; badge: string; Icon: Icon }> = {
   none: { title: '', badge: '', Icon: HelpCircleIcon },
@@ -27,35 +42,43 @@ export function FailureView({
 
   return (
     <section className="failure enter" data-failure={failure.failure} aria-labelledby="failure-title">
-      <div className="failure-icon">
-        <ui.Icon size={22} />
-      </div>
-      <h1 id="failure-title" className="failure-title" data-view-heading tabIndex={-1}>
-        {ui.title}
-      </h1>
-      <p className="failure-message">{failure.message}</p>
-
-      <div className="panel">
-        <header className="panel-head">
-          <h2 className="panel-title">What you can do</h2>
-          <span className="badge badge--warning">{ui.badge}</span>
+      <article className="card">
+        <header className="card-head">
+          <h1 id="failure-title" className="card-title" data-view-heading tabIndex={-1}>
+            {ui.title}
+          </h1>
+          <p className="status-line" data-tone={TONE[failure.failure]}>
+            <ui.Icon size={16} />
+            <strong>{ui.badge}</strong>
+            <span className="status-line-sub">PlainPaper stopped instead of guessing.</span>
+          </p>
+          <p className="card-summary">{failure.message}</p>
         </header>
-        <ol className="steps">
-          {failure.recovery.map((step, index) => (
-            <li className="steps-item" key={index}>
-              <p className="steps-text">{step}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
 
-      <div className="callout callout--info" style={{ marginTop: 'var(--s-4)' }}>
-        <ShieldCheckIcon className="callout-icon" size={18} />
-        <div>
-          <p className="callout-title">Stopping here is the safe answer</p>
-          <p className="callout-body">A wrong deadline or amount can cost you money or a right you still have. No answer is better than a guess.</p>
-        </div>
-      </div>
+        <section className="card-section" aria-labelledby="recover-title">
+          <header className="section-head">
+            <h2 id="recover-title" className="section-heading">
+              <CheckCircleIcon size={16} /> What you can do
+            </h2>
+          </header>
+          <ol className="steps">
+            {failure.recovery.map((step, index) => (
+              <li className="steps-item" key={index}>
+                <p className="steps-text">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="card-section" aria-labelledby="safe-title">
+          <h2 id="safe-title" className="section-heading" data-tone="success">
+            <ShieldCheckIcon size={16} /> Stopping here is the safe answer
+          </h2>
+          <p className="section-body">
+            A wrong deadline or amount can cost you money or a right you still have. No answer is better than a guess.
+          </p>
+        </section>
+      </article>
 
       <div className="actions">
         <button type="button" className="btn btn--primary" onClick={onRestart}>

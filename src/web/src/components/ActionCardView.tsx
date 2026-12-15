@@ -22,7 +22,9 @@ import {
   XCircleIcon,
 } from './icons';
 
-const URGENCY_UI: Record<Urgency, { tone: 'danger' | 'warning' | 'info' | 'neutral'; Icon: Icon; short: string }> = {
+type Tone = 'danger' | 'warning' | 'info' | 'neutral' | 'success';
+
+const URGENCY_UI: Record<Urgency, { tone: Tone; Icon: Icon; short: string }> = {
   act_now: { tone: 'danger', Icon: AlertOctagonIcon, short: 'Act now' },
   act_soon: { tone: 'warning', Icon: ClockIcon, short: 'Act soon' },
   review: { tone: 'info', Icon: EyeIcon, short: 'Review' },
@@ -45,8 +47,8 @@ function relativeDays(days: number): string {
   return `${Math.abs(days)} days ago — already passed`;
 }
 
-/** Pill tone follows the card's urgency so the two never disagree; a passed date is always danger. */
-function daysTone(days: number, urgency: Urgency): 'danger' | 'warning' | 'neutral' {
+/** Countdown tone follows the card's urgency so the two never disagree; a passed date is always danger. */
+function daysTone(days: number, urgency: Urgency): Tone {
   if (days < 0) return 'danger';
   if (urgency === 'act_now') return 'danger';
   if (urgency === 'act_soon') return 'warning';
@@ -76,19 +78,18 @@ export function SourceControl({
   }
   const active = activeId === evidenceId;
   return (
-    <button
-      type="button"
-      className="source-btn"
-      aria-pressed={active}
-      onClick={() => onEvidence(evidenceId)}
-    >
-      <HighlighterIcon size={13} />
+    <button type="button" className="source-btn" aria-pressed={active} onClick={() => onEvidence(evidenceId)}>
+      <HighlighterIcon size={14} />
       {active ? 'Showing in letter' : 'Show in letter'}
       <span className="sr-only"> — the line that supports {label}</span>
     </button>
   );
 }
 
+/**
+ * The action card: one document, read top to bottom. Sections are separated
+ * by hairlines; colour marks state only (icons and short status text).
+ */
 export function ActionCardView({
   card,
   report,
@@ -113,37 +114,37 @@ export function ActionCardView({
   const control = (id: string, label: string) => (
     <SourceControl evidenceId={id} label={label} evidence={byId.get(id)} activeId={activeId} onEvidence={onEvidence} />
   );
+  const stepCount = card.required_actions.length;
 
   return (
-    <div className="result-main enter-stagger">
+    <article className="card enter" aria-labelledby="card-title">
       {/* Summary */}
-      <header className="summary">
-        <div className="summary-meta">
-          <span className={`badge badge--lg badge--${urgency.tone}`}>
-            <UrgencyIcon size={14} /> {urgency.short}
-          </span>
-          <span className="subtle">{URGENCY_COPY[card.urgency].sub}</span>
-        </div>
-        <h1 className="summary-title" data-view-heading tabIndex={-1}>
+      <header className="card-head">
+        <h1 id="card-title" className="card-title" data-view-heading tabIndex={-1}>
           {card.document_type ?? 'An official letter I could not identify'}
         </h1>
-        <div className="summary-from">
-          <FileTextIcon size={15} />
+        <p className="status-line" data-tone={urgency.tone}>
+          <UrgencyIcon size={16} />
+          <strong>{urgency.short}</strong>
+          <span className="status-line-sub">{URGENCY_COPY[card.urgency].sub}</span>
+        </p>
+        <div className="from-line">
+          <FileTextIcon size={16} />
           <span>
             From <strong>{card.sender.name ?? 'a sender I could not identify'}</strong>
           </span>
           {control('sender', 'the sender')}
         </div>
-        <p className="summary-text">{card.summary_plain_language}</p>
+        <p className="card-summary">{card.summary_plain_language}</p>
       </header>
 
       {/* Safety notices come before any fact. */}
       {report?.injection.detected ? (
-        <div className="callout callout--danger" role="note">
-          <ShieldAlertIcon className="callout-icon" size={18} />
+        <div className="alert alert--danger" role="note">
+          <ShieldAlertIcon className="alert-icon" size={18} />
           <div>
-            <p className="callout-title">This letter contains text aimed at an AI, not at you</p>
-            <div className="callout-body">
+            <p className="alert-title">This letter contains text aimed at an AI, not at you</p>
+            <div className="alert-body">
               <p>PlainPaper reads letter text as text only. This line was not obeyed — judge it yourself:</p>
               {report.injection.matches.map((m, i) => (
                 <p key={i} className="quote">
@@ -156,11 +157,11 @@ export function ActionCardView({
       ) : null}
 
       {report && !report.accepted ? (
-        <div className="callout callout--warning" role="note">
-          <AlertTriangleIcon className="callout-icon" size={18} />
+        <div className="alert alert--warning" role="note">
+          <AlertTriangleIcon className="alert-icon" size={18} />
           <div>
-            <p className="callout-title">Check this card with a person before acting on it</p>
-            <div className="callout-body">
+            <p className="alert-title">Check this card with a person before acting on it</p>
+            <div className="alert-body">
               <p>The automatic checks found {report.issues.length === 1 ? 'a problem' : `${report.issues.length} problems`}:</p>
               <ul>
                 {report.issues.map((issue, i) => (
@@ -173,7 +174,7 @@ export function ActionCardView({
       ) : null}
 
       {/* Key facts */}
-      <section className="panel" aria-labelledby="facts-title">
+      <section className="card-facts" aria-labelledby="facts-title">
         <h2 id="facts-title" className="sr-only">
           Key facts
         </h2>
@@ -185,8 +186,8 @@ export function ActionCardView({
             <p className="keyfact-value">{deadlineDate ?? 'None found'}</p>
             {days !== null ? (
               <div className="keyfact-sub">
-                <span className={`badge badge--${daysTone(days, card.urgency)}`}>
-                  <ClockIcon size={12} /> {relativeDays(days)}
+                <span className="countdown" data-tone={daysTone(days, card.urgency)}>
+                  <ClockIcon size={14} /> {relativeDays(days)}
                 </span>
                 {card.deadline.confidence !== 'high' ? (
                   <span className="keyfact-note">{CONFIDENCE_COPY[card.deadline.confidence]}</span>
@@ -207,26 +208,23 @@ export function ActionCardView({
               <div className="keyfact-foot">{control(`amount-${i}`, amount.label.toLowerCase())}</div>
             </div>
           ))}
-
         </div>
       </section>
 
       {/* Steps */}
-      <section className="panel" aria-labelledby="todo-title">
-        <header className="panel-head">
-          <h2 id="todo-title" className="panel-title">
-            <CheckCircleIcon /> What to do
+      <section className="card-section" aria-labelledby="todo-title">
+        <header className="section-head">
+          <h2 id="todo-title" className="section-heading">
+            <CheckCircleIcon size={16} /> What to do
           </h2>
-          {card.required_actions.length > 0 ? (
-            <span className="subtle">
-              {card.required_actions.length} {card.required_actions.length === 1 ? 'step' : 'steps'}, in order
+          {stepCount > 0 ? (
+            <span className="section-meta">
+              {stepCount} {stepCount === 1 ? 'step' : 'steps'}, in order
             </span>
           ) : null}
         </header>
-        {card.required_actions.length === 0 ? (
-          <p className="panel-body muted">
-            No action is listed. If that seems wrong, ask a person to read the letter with you.
-          </p>
+        {stepCount === 0 ? (
+          <p className="muted">No action is listed. If that seems wrong, ask a person to read the letter with you.</p>
         ) : (
           <ol className="steps">
             {card.required_actions.map((action, i) => (
@@ -243,108 +241,85 @@ export function ActionCardView({
 
       {/* Do not / consequence */}
       {card.things_not_to_do.length > 0 || card.consequence_if_ignored ? (
-        <div className="split">
+        <div className="card-split">
           {card.things_not_to_do.length > 0 ? (
-            <section className="callout callout--danger" aria-labelledby="avoid-title">
-              <BanIcon className="callout-icon" size={18} />
-              <div>
-                <h2 id="avoid-title" className="callout-title">
-                  Don’t
-                </h2>
-                <div className="callout-body">
-                  <ul>
-                    {card.things_not_to_do.map((t, i) => (
-                      <li key={i}>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+            <section className="card-section" aria-labelledby="avoid-title">
+              <h2 id="avoid-title" className="section-heading" data-tone="danger">
+                <BanIcon size={16} /> Don’t
+              </h2>
+              <ul className="bullets">
+                {card.things_not_to_do.map((t, i) => (
+                  <li key={i}>{t}</li>
+                ))}
+              </ul>
             </section>
           ) : null}
           {card.consequence_if_ignored ? (
-            <section className="callout callout--warning" aria-labelledby="ignore-title">
-              <AlertTriangleIcon className="callout-icon" size={18} />
-              <div>
-                <h2 id="ignore-title" className="callout-title">
-                  If you do nothing
-                </h2>
-                <p className="callout-body">{card.consequence_if_ignored}</p>
-              </div>
+            <section className="card-section" aria-labelledby="ignore-title">
+              <h2 id="ignore-title" className="section-heading" data-tone="warning">
+                <AlertTriangleIcon size={16} /> If you do nothing
+              </h2>
+              <p className="section-body">{card.consequence_if_ignored}</p>
             </section>
           ) : null}
         </div>
       ) : null}
 
       {card.warning_signs.length > 0 ? (
-        <section className="callout callout--warning" aria-labelledby="signs-title">
-          <AlertTriangleIcon className="callout-icon" size={18} />
-          <div>
-            <h2 id="signs-title" className="callout-title">
-              Warning signs in this letter
-            </h2>
-            <div className="callout-body">
-              <ul>
-                {card.warning_signs.map((w, i) => (
-                  <li key={i}>{w}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <section className="card-section" aria-labelledby="signs-title">
+          <h2 id="signs-title" className="section-heading" data-tone="warning">
+            <AlertTriangleIcon size={16} /> Warning signs in this letter
+          </h2>
+          <ul className="bullets">
+            {card.warning_signs.map((w, i) => (
+              <li key={i}>{w}</li>
+            ))}
+          </ul>
         </section>
       ) : null}
 
       {/* Uncertainty: always present, even when empty. */}
       {card.uncertainties.length === 0 && unverified.length === 0 ? (
-        <section className="callout callout--success" aria-labelledby="unsure-title">
-          <ShieldCheckIcon className="callout-icon" size={18} />
-          <div>
-            <h2 id="unsure-title" className="callout-title">
-              Nothing left unconfirmed
-            </h2>
-            <p className="callout-body">
-              Every fact above was matched word-for-word against the original letter by separate checking
-              code — not by the model.
-            </p>
-          </div>
+        <section className="card-section" aria-labelledby="unsure-title">
+          <h2 id="unsure-title" className="section-heading" data-tone="success">
+            <ShieldCheckIcon size={16} /> Nothing left unconfirmed
+          </h2>
+          <p className="section-body">
+            Every fact above was matched word-for-word against the original letter by separate checking code — not
+            by the model.
+          </p>
         </section>
       ) : (
-        <section className="callout callout--warning" aria-labelledby="unsure-title">
-          <HelpCircleIcon className="callout-icon" size={18} />
-          <div>
-            <h2 id="unsure-title" className="callout-title">
-              What I could not confirm
-            </h2>
-            <div className="callout-body">
-              <ul>
-                {card.uncertainties.map((u, i) => (
-                  <li key={i}>
-                    <strong>{u.text}</strong> {u.suggestion}
-                  </li>
-                ))}
-                {unverified.length > 0 ? (
-                  <li>
-                    <strong>
-                      {unverified.length === 1
-                        ? 'One fact has no matching line in the letter.'
-                        : `${unverified.length} facts have no matching line in the letter.`}
-                    </strong>{' '}
-                    They are marked “Not confirmed in letter”. Check them against the paper copy.
-                  </li>
-                ) : null}
-              </ul>
-            </div>
-          </div>
+        <section className="card-section" aria-labelledby="unsure-title">
+          <h2 id="unsure-title" className="section-heading" data-tone="warning">
+            <HelpCircleIcon size={16} /> What I could not confirm
+          </h2>
+          <ul className="bullets">
+            {card.uncertainties.map((u, i) => (
+              <li key={i}>
+                <strong>{u.text}</strong> {u.suggestion}
+              </li>
+            ))}
+            {unverified.length > 0 ? (
+              <li>
+                <strong>
+                  {unverified.length === 1
+                    ? 'One fact has no matching line in the letter.'
+                    : `${unverified.length} facts have no matching line in the letter.`}
+                </strong>{' '}
+                They are marked “Not confirmed in letter”. Check them against the paper copy.
+              </li>
+            ) : null}
+          </ul>
         </section>
       )}
 
       {card.questions_for_a_human.length > 0 ? (
-        <section className="panel" aria-labelledby="ask-title">
-          <header className="panel-head">
-            <h2 id="ask-title" className="panel-title">
-              <MessageIcon /> Worth asking a person
-            </h2>
-          </header>
-          <ul className="list">
+        <section className="card-section" aria-labelledby="ask-title">
+          <h2 id="ask-title" className="section-heading">
+            <MessageIcon size={16} /> Worth asking a person
+          </h2>
+          <ul className="bullets">
             {card.questions_for_a_human.map((q, i) => (
               <li key={i}>{q}</li>
             ))}
@@ -354,33 +329,32 @@ export function ActionCardView({
 
       {/* How it was checked */}
       {report ? (
-        <details className="panel checks">
+        <details className="disclosure card-checks">
           <summary>
-            <span className="panel-title">
-              {report.accepted ? <ShieldCheckIcon /> : <ShieldAlertIcon />}
+            <span className="section-heading" data-tone={report.accepted ? 'success' : 'danger'}>
+              {report.accepted ? <ShieldCheckIcon size={16} /> : <ShieldAlertIcon size={16} />}
               How this card was checked
             </span>
-            <span className="actions">
-              <span className={`badge ${report.accepted ? 'badge--success' : 'badge--danger'}`}>
+            <span className="disclosure-meta">
+              <span className="section-meta">
                 {report.facts.filter((f) => f.status === 'verified').length}/{report.facts.length} facts matched
               </span>
               <ChevronDownIcon className="chev" />
             </span>
           </summary>
-          <div className="checks-body">
+          <div className="disclosure-body">
             <p className="muted">
-              A model read the letter and proposed these facts. Ordinary, deterministic code then checked
-              each quoted line against the original text, confirmed dates and amounts appear in it, and
-              looked for contradictions and embedded instructions. Anything it could not confirm is labeled
-              — never shown as certain.
+              A model read the letter and proposed these facts. Ordinary, deterministic code then checked each quoted
+              line against the original text, confirmed dates and amounts appear in it, and looked for contradictions
+              and embedded instructions. Anything it could not confirm is labeled — never shown as certain.
             </p>
             <ul className="check-list">
               {report.facts.map((f, i) => (
                 <li key={i}>
                   {f.status === 'verified' ? (
-                    <CheckCircleIcon className="check-ok" size={14} />
+                    <CheckCircleIcon className="check-ok" size={16} />
                   ) : (
-                    <XCircleIcon className="check-bad" size={14} />
+                    <XCircleIcon className="check-bad" size={16} />
                   )}
                   <span>
                     {f.label} — {f.status === 'verified' ? 'found word-for-word in the letter' : 'not found in the letter'}
@@ -391,7 +365,7 @@ export function ActionCardView({
                 .filter((i) => i.severity === 'warning')
                 .map((i, k) => (
                   <li key={`w-${k}`}>
-                    <AlertTriangleIcon className="check-warn" size={14} />
+                    <AlertTriangleIcon className="check-warn" size={16} />
                     <span>{i.message}</span>
                   </li>
                 ))}
@@ -399,7 +373,6 @@ export function ActionCardView({
           </div>
         </details>
       ) : null}
-    </div>
+    </article>
   );
 }
-
