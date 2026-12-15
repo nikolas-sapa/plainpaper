@@ -178,21 +178,21 @@ the submission recording.
 - Final recorded length: _pending_
 - Final upload destination checked by owner: _pending_
 
-## Stale claims to flag in the submission draft
+## Submission claim checks
 
-Review flags for the submission draft on main. Do not paste the draft into
-HackerSquad until Nikolas approves it and these are resolved.
+The [submission draft](SUBMISSION-DRAFT.md) is for owner review. Keep these
+limits when finalizing it:
 
-| Draft claim or wording | Why it is stale or unsafe | Required fix |
-| --- | --- | --- |
-| “Paste a letter” without saying text-only | Browser v1 reads pasted text and `.txt`; decision 0003 cuts browser PDF/photo. | State “paste text or upload a `.txt`” and mark PDF/photo as roadmap. |
-| “For an insurance appeal, a guided draft…” | #28 is OPEN with no KEEP; the demo cut is card-only. | Remove from the demo description or gate it explicitly on an owner KEEP. |
-| Evidence row: “Appeal workflow stops before submit” | The workflow evidence exists, but #28 is undecided and the demo cut is card-only. | Mark it roadmap until #28 KEEP, or remove it from the demo evidence index. |
-| Using the first receipt as clean extraction proof | The committed receipt proves a live call, but its stored validation block says `accepted: false` because the sender span did not match. `--replay` now passes it, so the stored block is stale relative to current validators. | Say “first live call; validator rejected an unsupported sender span; current replay passes”, or show a refreshed successful receipt/dashboard. |
-| “Live reading in the web demo… pending merge of the #22 PR” | The live-runtime work is already on main via PR #38; `docs/LIVE-RUNTIME.md` and `scripts/live-server.ts` are current. | Point to `docs/LIVE-RUNTIME.md` and the current local proxy evidence; remove the pending-merge note. |
-| “Malformed model output rejected / `evaluation/nexus/` negative control” | `evaluation/nexus/fireworks-receipt.json` is now a live receipt, not the negative control. | Cite the `--mock-malformed` command/output or a current negative-control artifact. |
-| Any claim that photo/PDF/OCR is in the browser demo | Decision 0003 and `ACCESSIBILITY-TEST-NOTES.md` both say no. | Keep local intake as separately proven tooling only. |
-| Any cost/latency claim beyond a receipt | The committed receipt is the only durable evidence. | Quote only receipt values, with the receipt path and access date. |
+- Browser intake is text only. The cropped-letter refusal is sample playback;
+  it does not demonstrate browser photo, PDF, or OCR support.
+- The demo stays card-only unless the owner records a KEEP in #28.
+- Use the [live Nexus matrix](../evaluation/nexus/matrix-live.md) for accepted
+  CLI runs and measured cost/routing. The first receipt records a rejected
+  sender citation; its offline replay is not a fresh call. Neither CLI
+  receipt proves the final browser run.
+- The keyboard and automated accessibility checks are recorded. A real
+  screen-reader test (#27) and private per-builder Nexus evidence (#25) are
+  still separate.
 
 ## Rehearsal log
 
