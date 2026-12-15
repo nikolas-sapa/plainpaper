@@ -13,6 +13,7 @@
  * Exit codes: 0 success, 1 validation failure, 2 usage/config error,
  *             3 credentials missing (expected on a clean checkout).
  */
+import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
