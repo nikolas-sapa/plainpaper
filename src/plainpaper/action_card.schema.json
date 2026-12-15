@@ -1,0 +1,92 @@
+{
+  "name": "plainpaper_action_card_v1",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "document_type",
+      "summary_plain_language",
+      "urgency",
+      "deadline",
+      "amounts",
+      "sender",
+      "required_actions",
+      "things_not_to_do",
+      "warning_signs",
+      "questions_for_a_human",
+      "uncertainties",
+      "failure_state",
+      "workflow"
+    ],
+    "properties": {
+      "document_type": {"type": ["string", "null"]},
+      "summary_plain_language": {"type": "string"},
+      "urgency": {"type": "string", "enum": ["act_now", "act_soon", "review", "file_only", "unknown"]},
+      "deadline": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "evidence", "confidence"],
+        "properties": {
+          "date": {"type": ["string", "null"]},
+          "evidence": {"type": ["string", "null"]},
+          "confidence": {"type": "string", "enum": ["high", "medium", "low", "unknown"]}
+        }
+      },
+      "amounts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "value", "currency", "evidence", "confidence"],
+          "properties": {
+            "label": {"type": "string"},
+            "value": {"type": ["number", "null"]},
+            "currency": {"type": ["string", "null"]},
+            "evidence": {"type": ["string", "null"]},
+            "confidence": {"type": "string", "enum": ["high", "medium", "low", "unknown"]}
+          }
+        }
+      },
+      "sender": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "evidence"],
+        "properties": {
+          "name": {"type": ["string", "null"]},
+          "evidence": {"type": ["string", "null"]}
+        }
+      },
+      "required_actions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["order", "action", "evidence", "confidence"],
+          "properties": {
+            "order": {"type": "integer"},
+            "action": {"type": "string"},
+            "evidence": {"type": ["string", "null"]},
+            "confidence": {"type": "string", "enum": ["high", "medium", "low", "unknown"]}
+          }
+        }
+      },
+      "things_not_to_do": {"type": "array", "items": {"type": "string"}},
+      "warning_signs": {"type": "array", "items": {"type": "string"}},
+      "questions_for_a_human": {"type": "array", "items": {"type": "string"}},
+      "uncertainties": {"type": "array", "items": {"type": "string"}},
+      "failure_state": {"type": "string", "enum": ["none", "needs_better_scan", "needs_human_review", "conflicting_information"]},
+      "workflow": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["eligible", "workflow_type", "reason", "required_user_approvals"],
+        "properties": {
+          "eligible": {"type": "boolean"},
+          "workflow_type": {"type": "string", "enum": ["benefits_response", "none"]},
+          "reason": {"type": "string"},
+          "required_user_approvals": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

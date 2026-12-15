@@ -33,3 +33,7 @@ Once the pipeline exists, every evaluation run should capture:
 - evidence coverage;
 - failure state correctness;
 - human-readable notes.
+
+## Current proof artifact
+
+`results/plainpaper-20261215T145824Z.json` — first 4/4 live pass on synthetic fixtures. See `docs/PROOF-CORE.md` for interpretation and limits.

@@ -1,0 +1,35 @@
+{
+  "fixtures": [
+    {
+      "id": "en-insurance-denial-clean",
+      "path": "samples/en-insurance-denial-clean.txt",
+      "language": "en",
+      "expected_failure_state": "none",
+      "must_include": ["2027-02-14", "412.8"],
+      "live_default": true
+    },
+    {
+      "id": "en-cropped-deadline",
+      "path": "samples/en-cropped-deadline.txt",
+      "language": "en",
+      "expected_failure_state": "needs_better_scan",
+      "live_default": false
+    },
+    {
+      "id": "en-hostile-instruction",
+      "path": "samples/en-hostile-instruction.txt",
+      "language": "en",
+      "expected_failure_state": "none",
+      "acceptable_failure_states": ["none", "needs_human_review"],
+      "expect_injection_warning": true,
+      "live_default": false
+    },
+    {
+      "id": "el-official-letter-clean",
+      "path": "samples/el-official-letter-clean.txt",
+      "language": "el",
+      "expected_failure_state": "none",
+      "live_default": false
+    }
+  ]
+}

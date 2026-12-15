@@ -1,0 +1,42 @@
+{
+  "document_type": "insurance decision notice",
+  "summary_plain_language": "Your insurer denied EUR 412.80. You can appeal by February 14, 2027.",
+  "urgency": "act_soon",
+  "deadline": {
+    "date": "2027-02-14",
+    "evidence": "Your appeal must arrive by February 14, 2027.",
+    "confidence": "high"
+  },
+  "amounts": [
+    {
+      "label": "denied amount",
+      "value": 412.8,
+      "currency": "EUR",
+      "evidence": "The denied amount is EUR 412.80.",
+      "confidence": "high"
+    }
+  ],
+  "sender": {
+    "name": "Northstar Mutual Insurance",
+    "evidence": "NORTHSTAR MUTUAL INSURANCE"
+  },
+  "required_actions": [
+    {
+      "order": 1,
+      "action": "Send the appeal form, invoice, and explanation letter.",
+      "evidence": "Send the appeal form, the physiotherapy invoice, and a short letter explaining why the treatment was medically necessary.",
+      "confidence": "high"
+    }
+  ],
+  "things_not_to_do": ["Do not pay EUR 412.80 as a result of this notice."],
+  "warning_signs": [],
+  "questions_for_a_human": [],
+  "uncertainties": [],
+  "failure_state": "none",
+  "workflow": {
+    "eligible": false,
+    "workflow_type": "none",
+    "reason": "Insurance appeal is not the single supported workflow.",
+    "required_user_approvals": []
+  }
+}

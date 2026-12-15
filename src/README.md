@@ -1,6 +1,6 @@
 # Source
 
-Implementation starts here after the first architecture spike.
+Implementation now contains the first proof core: structured Nexus extraction, deterministic validation, safe fallback behavior, fixtures, and evaluation receipts.
 
 Initial implementation priorities:
 
