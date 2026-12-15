@@ -87,6 +87,8 @@ node scripts/fireworks-extract.ts --mock-malformed
 12. [Hostile-document defenses](docs/SECURITY-HOSTILE-DOCUMENTS.md)
 13. [Runtime data path review](docs/DATA-PATH-REVIEW.md)
 14. [Fixture pack](samples/FIXTURES.md)
+15. [Team workflow](docs/TEAM-WORKFLOW.md)
+16. [Execution queue](docs/EXECUTION-QUEUE.md)
 
 ## Hard collaboration rules
 
