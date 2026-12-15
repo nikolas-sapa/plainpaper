@@ -19,7 +19,7 @@ proof.**
 ## Before recording
 
 - [ ] Read and follow [`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md).
-- [ ] One timed rehearsal passed inside 1:46–2:06.
+- [ ] One narrated timed run passed inside 1:46–2:06.
 - [ ] Owner signed off on final narration.
 - [ ] Dimos posted the #32 go/no-go.
 - [ ] Clean browser window, zoom 100%, no bookmarks bar, notifications off.
