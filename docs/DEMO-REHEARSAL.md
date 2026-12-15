@@ -47,7 +47,7 @@ show where each result came from.
 | 0:50–1:10 | Evidence | Activate “Show in letter” on Deadline; source line highlights | The deadline is checked against the exact line; the card shows its work instead of asking for trust. | Highlight and matching line visible before the narration ends. |
 | 1:10–1:30 | Safe refusal | “Cropped page, deadline missing”; “Sample playback · no AI call” | No guessed date: get a complete copy or ask a person. | Show the refusal and recovery steps. |
 | 1:30–1:32 | Restart | “Try another letter” → intake | Show the paste box and samples again. | Finish the card-only flow before switching to Nexus evidence. |
-| 1:32–1:46 | Build/Nexus proof | Redacted dashboard or refreshed successful receipt; private values covered | Coding agents used Nexus; runtime receipt records routed model, latency, tokens, and cost. | Only cite values visible in the evidence. If showing the first receipt, say the validator rejected a bad sender span. |
+| 1:32–1:46 | Design + Nexus proof | Redacted dashboard or refreshed successful receipt; private values covered | Model extracts and explains; deterministic checks verify evidence. Coding agents used Nexus and the runtime calls `model=auto`. | Only cite values visible in the evidence. If showing the first receipt, say the validator rejected a bad sender span. |
 | 1:46–1:56 | Required close | Receipt/dashboard or clean card, no new UI claim | “My favorite feature about Fireworks Nexus is…” + one concrete, evidenced effect. | Exact sentence; no extra claim after it. |
 
 Budget: 12 + 10 + 28 + 20 + 20 + 2 + 14 + 10 = **116 seconds**.
@@ -147,7 +147,8 @@ the submission recording.
 
 ## Recording checklist for the owner
 
-- [ ] The pending official rules have been rechecked, and this script matches them.
+- [ ] The pending official rules are answered, including whether synthetic
+      documents count as “real input,” and this script matches them.
 - [ ] Keep the appeal out unless Dimos shows two clean browser runs and Nikolas
       posts an explicit KEEP on #28.
 - [ ] One narrated timed run passed; timing table and elapsed time are filled in.
@@ -162,13 +163,15 @@ the submission recording.
 - [ ] Any live call is labeled live; any sample is labeled sample playback.
 - [ ] No uncommitted latency or cost number is spoken.
 - [ ] Private keys, emails, account data, and unredacted dashboard values are covered.
-- [ ] Required close is verbatim: “My favorite feature about Fireworks Nexus is…”.
+- [ ] Full close is present: the exact required sentence plus a concrete build
+      example, with no extra claim after it.
 - [ ] Owner signs off on final narration before recording.
-- [ ] Owner records and uploads; the rehearsal owner does not publish.
+- [ ] Owner saves the demo in the HackerSquad project form and submits for
+      judging; a draft is not a submission. The rehearsal owner does not publish.
 
 ## Owner sign-off
 
-- Narration approved by: _pending owner_
+- Narration approved, including the full close: _pending owner_
 - Date/time: _pending_
 - #28 decision: _pending_
 - Official video-rule confirmation: _pending_

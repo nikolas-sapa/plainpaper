@@ -19,10 +19,12 @@ update `docs/PRODUCT-SPEC.md` in the same PR.
 
 ## Event requirements (sourced 2026-12-15)
 
-- Demo video on HackerSquad.
+- Demo video saved in the HackerSquad project form and submitted for judging;
+  a saved draft is not a submission.
 - Explain the problem and who it is for.
 - Run the project on screen with a real input and show the result.
-- Show a specific way Nexus was used in the build.
+- Show what you built, explain the design, and show a specific way Nexus was
+  used with your coding agent and model option.
 - End with: “My favorite feature about Fireworks Nexus is…” followed by a
   concrete build example.
 - Length, presenter rules, languages, and captions are still pending. Recheck
@@ -44,14 +46,15 @@ requirements. No ban was found; that is not the same as permission.
 
 ## Before recording
 
-- [ ] Organizer has answered the “real input”/synthetic-document question, or
-      the owner explicitly accepts the risk and labels the fallback honestly.
+- [ ] Organizer has answered the “real input”/synthetic-document question.
+      Final submission recording stays blocked until it is answered.
 - [ ] Length, presenter, language, and caption rules have been rechecked.
 - [ ] One narrated timed run passed inside 1:46–2:06.
 - [ ] Owner signed off on final narration.
 - [ ] Clean browser window, zoom 100%, no bookmarks bar, notifications off.
 - [ ] Synthetic documents only; no real mail or personal data on screen.
-- [ ] Required closing sentence visible in the script notes.
+- [ ] Full close visible: “My favorite feature about Fireworks Nexus is…” plus
+      a concrete build example.
 
 ## Required UI states
 
@@ -137,10 +140,12 @@ to the separate Nexus evidence.
 **On screen:** redacted Nexus dashboard or committed receipt with private values
 covered.
 
-**Narrator:** “We built this with coding agents connected to Fireworks Nexus,
-and the runtime path calls an open-weight Fireworks model through Nexus Auto
-(`model=auto`). This receipt is from a separate, earlier runtime call. It shows
-which model answered and what the validator did.”
+**Narrator:** “PlainPaper keeps the model for extraction and explanation, then
+uses separate deterministic checks for dates, amounts, and evidence. We built
+it with coding agents connected to Fireworks Nexus, and the runtime calls an
+open-weight model through Nexus Auto (`model=auto`). This receipt is from a
+separate, earlier runtime call. It shows which model answered and what the
+validator did.”
 
 > If showing the current first receipt, add: “This first receipt also shows the
 > validator rejecting a sender quote that did not appear in the letter.” Do not
@@ -171,7 +176,11 @@ feature], because in this build it [one concrete, observable effect].”
 ## After recording
 
 - Watch once with sound off: is the story readable from the screen alone?
-- Confirm the closing sentence is exactly the required one.
+- Confirm the full close: the exact required sentence plus a concrete build
+  example, with no extra claim after it.
 - Re-check the final video length, format, captions, presenter, language, and
   upload destination in the [requirements note](research/VIDEO-REQUIREMENTS-2026-12-15.md).
-- Confirm whether the organizer accepts synthetic documents as “real input.”
+- Confirm the organizer’s answer on synthetic documents as “real input” before
+  recording the submission.
+- Confirm the video was saved in the HackerSquad project form and submitted for
+  judging; a draft is not a submission.
