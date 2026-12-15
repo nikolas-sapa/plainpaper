@@ -113,7 +113,7 @@ export function Intake({ onText, onFixture }: IntakeProps) {
               <CheckIcon /> Refuses to guess unclear dates
             </li>
             <li>
-              <CheckIcon /> Keyboard and screen-reader ready
+              <CheckIcon /> Keyboard controls and adjustable display
             </li>
           </ul>
         </section>
@@ -147,7 +147,7 @@ export function Intake({ onText, onFixture }: IntakeProps) {
               <div className="composer-meta" id="letter-privacy">
                 <LockIcon size={14} />{' '}
                 {live?.available
-                  ? 'Live reading on: your text goes to the Fireworks AI service for one answer, then is discarded'
+                  ? 'Live reading on: your text is sent to Fireworks AI for processing. Use fictional letters in this demo.'
                   : 'Live reading off: pasted letters stay on this device and cannot be read — try a sample'}
               </div>
               <div className="composer-actions">

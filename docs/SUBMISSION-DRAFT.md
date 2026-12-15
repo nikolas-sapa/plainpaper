@@ -3,6 +3,9 @@
 Status: **draft for owner review. Do not paste into HackerSquad until Nikolas approves.**
 Every claim below links to evidence. Anything not yet evidenced is marked.
 
+> **Demo cut:** card-only until the owner records a KEEP decision in #28.
+> See [`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md) for recording checks and known limits.
+
 ## Required form fields (from the HackerSquad builder guide)
 
 - [ ] Project name
@@ -42,20 +45,18 @@ second-language readers, low-vision and low-literacy readers — get the least
 help. Generic AI summaries make it worse: they sound certain even when the
 deadline was cut off the page.
 
-**What we built.** Paste a letter. PlainPaper returns one action card: what the
-letter is, how urgent it is, the deadline, the amount, the sender, numbered
-steps, and what not to do. Every fact has a "show in letter" control that
-highlights the exact line it came from. If the letter is cropped, blurry,
-contradictory, or contains text that tries to instruct the AI, PlainPaper
-stops and says so in plain language instead of guessing.
+**What we built.** Paste the letter’s text or upload a `.txt` file. PlainPaper
+returns one action card: what the letter is, how urgent it is, the deadline,
+the amount, the sender, and what to do next. The card links verified facts to
+source text and marks uncertainty. The demo’s cropped-letter sample shows
+what happens when a deadline cannot be confirmed.
 
 **How it works.** An open-weight model on Fireworks (Nexus `model=auto`)
 extracts and explains. Deterministic code — not the model — verifies: every
 evidence quote must appear in the letter, dates and amounts are parsed and
 cross-checked, conflicting deadlines are flagged, and prompt-injection lines
 are detected and shown, never obeyed. Only verified facts are labeled
-verified. For an insurance appeal, a guided draft on a practice form fills
-only values the user approves and always stops before sending.
+verified.
 
 **Accessibility.** Keyboard-only flow, visible focus, semantic headings,
 live announcements, high-contrast and large-text modes, no color-only
@@ -78,17 +79,16 @@ TypeScript, React 19, Vite, Node.js (native TS), Fireworks AI / Nexus (open-weig
 
 | Claim | Evidence | Type |
 | --- | --- | --- |
-| Live open-weight extraction via Nexus | `evaluation/nexus/fireworks-receipt.json` | live |
-| Live reading in the web demo, labeled | `docs/LIVE-RUNTIME.md` (pending merge of the #22 PR) | unit + mock |
+| Live extraction via Nexus | `evaluation/nexus/matrix-live.md` and `matrix-live.jsonl` (five synthetic CLI cases) | live CLI |
+| Labeled live reading in the browser | `docs/LIVE-RUNTIME.md`; synthetic browser cue run in `docs/DEMO-REHEARSAL.md` | unit + stub + live rehearsal |
 | Evidence must match the letter | `src/web/src/lib/verify.ts`, `tests/validators.test.ts` | unit |
 | Safe refusals (cropped, blurry, conflicting, empty, malformed) | `evaluation/results/latest.md` | mock |
 | Prompt-injection defense | `docs/SECURITY-HOSTILE-DOCUMENTS.md`, evaluation results | unit + mock |
-| Malformed model output rejected | `evaluation/nexus/` negative control | mock |
-| Appeal workflow stops before submit | `evaluation/workflow/README.md` | mock |
-| Accessibility | `docs/ACCESSIBILITY-TEST-NOTES.md`; automated audit _pending #26_; screen reader _pending #27_ | manual |
-| Privacy / data path | `docs/DATA-PATH-REVIEW.md` | review |
+| Malformed model output rejected | `npm run evaluate` (`Malformed output` check) and `tests/live.test.ts` | mock + unit |
+| Accessibility | `docs/ACCESSIBILITY-TEST-NOTES.md` and `evaluation/a11y/`; real screen-reader pass _pending #27_ | automated + manual keyboard |
+| Privacy / data path | `docs/LIVE-RUNTIME.md` (current live browser path); `docs/DATA-PATH-REVIEW.md` (historical sample-only review) | review |
 | Fixtures are synthetic | `samples/FIXTURES.md` | review |
-| Cost/latency across fixtures | _pending #24_ | — |
+| Cost, routing, and latency to response headers | `evaluation/nexus/matrix-live.md`; small synthetic CLI sample only | live CLI |
 | Per-builder Nexus usage | _pending #25_ | owner-private |
 
 ## Do not claim

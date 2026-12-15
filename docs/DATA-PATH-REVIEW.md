@@ -1,6 +1,11 @@
 # Runtime data path and privacy posture (issue #10)
 
-Reviewed: 2026-12-15. Scope: the hackathon build in this repository.
+Reviewed: 2026-12-15. Scope: the original **sample-only** browser build.
+
+For the current opt-in live browser path, see [Live runtime](LIVE-RUNTIME.md).
+When live reading is enabled, submitted text passes through a local proxy to
+Fireworks AI. This review does not establish Fireworks data retention. Use
+only fictional documents in the demo.
 
 ## Summary
 

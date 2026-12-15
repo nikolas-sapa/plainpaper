@@ -34,11 +34,17 @@ From the official rules and “What to submit” page
 
 Show a synthetic official letter.
 
-### 2. Input, 10 seconds
+### 2. Design and Nexus/build proof, about 15 seconds
 
-Upload or photograph the letter. Use a realistic but fictional document.
+Explain the validation design. Show redacted evidence of one specific
+coding-agent task through Nexus, separate from optional runtime measurements.
 
-### 3. Transformation, 30–45 seconds
+### 3. Input, 10 seconds
+
+Paste a realistic fictional letter’s text or upload a `.txt` file. Confirm the
+exact input path meets the organizer’s rule before recording.
+
+### 4. Transformation, 30–45 seconds
 
 Show action card:
 
@@ -50,23 +56,19 @@ Show action card:
 - what not to do;
 - plain-language explanation.
 
-### 4. Evidence, 20 seconds
+### 5. Evidence, 20 seconds
 
 Click or focus an extracted fact. Show the source line/evidence span.
 
 “This is the difference from a chatbot answer. The product shows where each important claim came from.”
 
-### 5. Failure handling, 20–30 seconds
+### 6. Failure handling, 20–30 seconds
 
-Upload cropped/blurred version.
+Select the cropped-letter sample. Label it sample playback, not live intake.
 
 Product says it cannot verify the deadline because evidence is missing and asks for a retake or human confirmation.
 
 “The safe answer is sometimes ‘I do not know.’”
-
-### 6. Nexus/build proof, 15 seconds
-
-Show redacted dashboard or runtime metadata while narrating how Nexus was used.
 
 ### 7. Required close, 10 seconds
 
