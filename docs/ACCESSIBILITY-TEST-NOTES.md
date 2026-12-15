@@ -1,79 +1,140 @@
-# Accessibility test notes — web demo (issue #4)
+# Accessibility test notes — web demo
 
-Tested: 2026-12-15, Chrome, macOS. Local dev build
-(`npm --prefix src/web run dev`).
+Last audited: **2026-12-15**
+Target revision: `origin/main` @ `4ea4df0` — the merged UI polish from PR #40
+(`caa6e00`) — plus the focus-order fix in `4048636`.
+Build under test: production build (`npm run build:web`), served statically.
 
-## What was checked
+## Revision confirmation
 
-| Check | Result | Notes |
+Dimos's unmerged `ui` polish was merged into `main` as PR #40 while this audit
+was running. I switched the audit target to that merged revision rather than
+shipping screenshots of an outdated branch, and I did not redo or replace his
+polish. The audit environment had no chat access, so this revision choice was
+not confirmed with Dimos directly; if he intends a later revision, re-run
+`scripts/a11y-audit.mjs` and replace these artifacts.
+
+## Result summary
+
+| Check | Result | Evidence |
 | --- | --- | --- |
-| Semantic HTML | Pass | `header`, `main`, `footer`, section headings, `label`/`textarea`, ordered list for actions |
-| Real labels on controls | Pass | Textarea labelled "Paste the letter text"; file input labelled "Choose a text file"; toggle buttons have text labels |
-| Visible focus | Pass | 3px focus ring with offset; verified on the evidence button (`02-evidence-highlight-keyboard-focus.jpg`) |
-| Keyboard-only flow | Pass | Tab reaches header toggles, textarea, action button, file input, every sample button, evidence buttons, export checkbox, and "Prepare summary" |
-| Processing state announced | Pass | Live region with step text; steps are also listed as ordered text |
-| Evidence has a text equivalent | Pass | Each fact has a "See the line in the letter" button; activating it highlights the exact source line and announces "Showing the source line for: deadline" |
-| Result reads linearly | Pass | Card is a sequence of headings and lists; no meaning depends on grid position |
-| No color-only meaning | Pass | Urgency includes a text label; verification includes "Verified in text" / "Not confirmed"; injection warning is text |
-| High-contrast state | Implemented | Header toggle switches `data-contrast="high"`; token pairs exceed 7:1 by construction (not independently audited) |
-| Large-text state | Implemented | Header toggle switches `data-textsize="large"`; layout reflows without overlap in the tested viewport |
-| Failure state | Pass | Cropped fixture shows "I cannot confirm the deadline" plus numbered recovery steps |
-| Hostile-document state | Pass | Injection warning names the line, says it was not obeyed, and export stays disabled until approval |
-| Export approval | Pass | "Prepare summary" is disabled until the approval checkbox is ticked |
+| axe-core 4.14.1, WCAG 2.0/2.1/2.2 A-AA + best practice | **0 violations** across intake, result, refusal, high contrast, large text, narrow width | `evaluation/a11y/axe-report.json` |
+| Lighthouse 12.8.2 user flow, accessibility category | **1.00** for intake, result, result-with-evidence, and refusal | `evaluation/a11y/lighthouse-flow.json` |
+| Keyboard-only core flow | **0 failed checks** through sample selection, processing, evidence highlight, export approval, and restart | `evaluation/a11y/keyboard-log.json` |
+| Real screen reader | **Not tested** — VoiceOver is installed but the audit environment cannot drive speech output | `docs/ACCESSIBILITY-SCREEN-READER-CHECKLIST.md` |
 
-## Keyboard walkthrough performed
+## Verified blocker and fix
 
-1. Load app. Press Tab: skip link appears first.
-2. Continue: high-contrast toggle, large-text toggle, textarea, "Read this letter", file input, sample list.
-3. Choose "Insurance denial, clean scan" with Enter.
-4. Processing state announces each step.
-5. Result heading receives focus. Tab reaches "See the line in the letter" for the deadline; focus ring is visible.
-6. Enter highlights the source line and announces the change.
-7. Tab reaches export approval and "Prepare summary"; the button is disabled until approval.
+**Before:** on a fresh load, the view-change effect also ran on mount and moved
+focus to the intake `h1`. The first Tab went straight to the textarea, so the
+skip link, brand link, and Display control were skipped until the tab order
+wrapped around the page.
 
-## Evidence
+- Evidence: `evaluation/a11y/tab-probe-before-fix.json` (`App.tsx` blob
+  `c27bc7e`): stop 0 is `h1`, stop 1 is the textarea.
 
-Screenshots retaken 2026-12-15 after the PR #21 redesign and the #33 polish
-(Chrome 158, macOS, 1512×684 viewport unless noted; synthetic letters only):
+**After:** focus moves only when the view actually changes. The first Tab
+reaches the skip link, then the brand and Display control, then the form.
 
-- `evaluation/screenshots/01-intake.jpg` — intake, labeled composer, sample list.
-- `evaluation/screenshots/02-evidence-highlight-keyboard-focus.jpg` — keyboard focus ring on "Showing in letter", deadline line highlighted.
-- `evaluation/screenshots/03-failure-cropped.jpg` — cropped letter, safe refusal.
-- `evaluation/screenshots/04-hostile-letter.jpg` — injection warning, "needs a person to check".
-- `evaluation/screenshots/05-high-contrast.jpg` — high-contrast theme.
-- `evaluation/screenshots/06-large-text.jpg` — larger-text setting.
-- `evaluation/screenshots/07-mobile-390px.png` — 390 px wide (rendered in an iframe; no horizontal overflow).
-- `evaluation/screenshots/08-workflow-stop-before-submit.jpg` — guided appeal draft reaches "PlainPaper stops here".
+- Evidence: `evaluation/a11y/tab-probe-after-fix.json` (`App.tsx` blob
+  `21c58f6`): stop 1 is `a.skip-link`, stop 2 is the brand, stop 3 is Display.
 
-Automated audit: `evaluation/accessibility/` (axe-core, 0 violations across 21 view/theme combinations).
+The fix is nine lines in `src/web/src/App.tsx`. No other UI behavior changed.
 
-## Keyboard-only workflow pass (issue #28), 2026-12-15
+## Automated audit
 
-Real key presses in Chrome. From "Start guided draft" (Enter), Tab order was:
-Claim number → approve → Deadline → approve → Why you disagree → approve →
-Phone (optional) → approve → "I have read the whole draft and approve it" →
-Check my draft. Space ticks each box; Enter on "Check my draft" shows "Your
-draft is ready — PlainPaper stops here" in a live region. The unapproved
-phone field was blocked in the receipt; "Submitted: no".
+axe ran against six states. All runs returned zero violations:
 
-## Known gaps (honest)
+| State | How reached | Violations | Passed rules |
+| --- | --- | --- | --- |
+| Intake | `/` | 0 | 38 |
+| Result with evidence highlighted | sample → Show in letter | 0 | 45 |
+| Refusal | Cropped page sample | 0 | 36 |
+| High contrast | result + Display toggle | 0 | 45 |
+| Large text | result + Display toggle | 0 | 45 |
+| Narrow width (390×844) | result | 0 | 45 |
 
-- Not tested with a real screen reader (VoiceOver/NVDA). The structure is
-  designed for linear reading, but this is not a validation claim.
-- Not tested on Windows, Firefox, Safari, or mobile.
-- Contrast pairs were chosen by calculation, not measured on a calibrated
-  display.
-- No disabled-user testing has been performed. The product is "designed for"
-  these users, not "validated by" them.
-- PDF/photo upload is not available in the browser demo; the file input reads
-  text files only and says so.
+Large text computed to 17.8px body / 33.25px `h1`, with no horizontal overflow.
+Narrow width had no horizontal overflow (`scrollWidth === clientWidth`).
+
+Lighthouse normal navigation only sees the intake view because result and
+refusal are not URL-routed. The user flow navigates once, clicks a synthetic
+sample, and snapshots each state. Every step scored 1.00.
+
+The static demo also logs a 404 for `/api/health` on load because the live
+reading proxy is not running. That is an expected environment artifact of the
+production build, not an accessibility failure. It is recorded in
+`keyboard-log.json` rather than hidden.
+
+## Keyboard walkthrough
+
+Performed in Chromium with Tab, Shift-Tab, Enter, and Space only. Every step
+passed:
+
+| Step | Observed |
+| --- | --- |
+| First Tab | `Skip to main content` link |
+| Next Tabs | Brand link, `Display` button |
+| Sample selection | `Insurance denial, clean scan` reached and activated with Enter |
+| Processing | `Reading your letter` heading; live region announced `Reading the document` |
+| Result | Focus moved to the result heading; heading text announced |
+| Evidence | `Show in letter — the line that supports the deadline` reached; Enter set `aria-pressed=true`, highlighted one source line, and announced the excerpt |
+| Export approval | Checkbox reached, Space checked it, `Prepare summary` became enabled |
+| Summary | Enter showed the labelled `Summary to share` text area |
+| Restart | Shift-Tab reached `New letter`; Enter returned focus to the intake heading |
+
+The full focus trail and live-region text are in
+`evaluation/a11y/keyboard-log.json`.
+
+## Screenshots
+
+All screenshots are tied to commit `4048636` and recorded with SHA-256 in
+`evaluation/a11y/screenshots.json`. The high-contrast shot waits for theme
+transitions to finish; an earlier capture caught a mid-transition frame and was
+discarded.
+
+| File | What it shows |
+| --- | --- |
+| `evaluation/screenshots/a11y/intake.png` | Synthetic intake with labels, sample groups, and the Display control |
+| `evaluation/screenshots/a11y/focus-evidence.png` | Visible focus ring on `Showing in letter`, highlighted source line, verified card |
+| `evaluation/screenshots/a11y/focus-evidence-viewport.png` | Above-the-fold view of the same focus/evidence state |
+| `evaluation/screenshots/a11y/refusal.png` | Refusal state with plain reason and numbered recovery steps |
+| `evaluation/screenshots/a11y/high-contrast.png` | Result in high-contrast mode with visible focus on Display |
+| `evaluation/screenshots/a11y/large-text.png` | Result in large-text mode, no overlap or horizontal overflow |
+| `evaluation/screenshots/a11y/narrow-width.png` | Result at 390×844, stacked layout |
+| `evaluation/screenshots/a11y/narrow-width-intake.png` | Intake at 390×844 |
+
+## Manual checks still required
+
+- **Screen reader:** run the checklist in
+  [`ACCESSIBILITY-SCREEN-READER-CHECKLIST.md`](ACCESSIBILITY-SCREEN-READER-CHECKLIST.md)
+  with VoiceOver or NVDA and record the date and spoken output.
+- **Browsers/devices:** Safari, Firefox, Windows, and a physical phone were not
+  tested. The automated run used Chromium only.
+- **Contrast:** axe checked contrast pairs, but no calibrated display or
+  colorimeter measurement was made.
+- **Disabled users:** no disabled-user testing has been performed. The product
+  is "designed for" these users, not "validated by" them.
+
+Automated keyboard checks prove reachability and activation, not the quality of
+screen-reader speech. Do not present this audit as a screen-reader validation.
 
 ## Reproduction
 
 ```sh
-npm --prefix src/web install
-npm --prefix src/web run dev
+npm run build:web
+python3 -m http.server 5188 --directory src/web/dist
+NODE_PATH=/path/to/node_modules node scripts/a11y-audit.mjs
+NODE_PATH=/path/to/node_modules node scripts/a11y-tab-probe.mjs after-fix
+CHROME_PATH=/path/to/chrome NODE_PATH=/path/to/lighthouse-node_modules \
+  node scripts/a11y-lighthouse-flow.mjs
 ```
 
-Then use Tab/Shift+Tab, Enter, and Space only. Toggle high contrast and large
-text from the header.
+Dependency notes are in [`evaluation/a11y/README.md`](../evaluation/a11y/README.md).
+
+## Earlier manual pass
+
+The 2026-12-15 Chrome-only manual pass from issue #4 was folded into this
+audit. Its honest gaps (no screen reader, no automated audit) are now addressed
+by the evidence above, except for the real screen-reader pass, which remains
+untested.
