@@ -140,3 +140,9 @@ test('e2e: refused document never reaches the portal', () => {
   assert.equal(r.stop.reason, 'not_eligible');
   assert.deepEqual(r.decisions, []);
 });
+
+test('receipt labels are plain language', async () => {
+  const { describeAction } = await import('../src/web/src/lib/workflow.ts');
+  assert.equal(describeAction('fill:claim_number'), 'Fill in “Claim number”');
+  assert.equal(describeAction('submit'), 'Send the appeal');
+});
