@@ -64,8 +64,8 @@ export function App() {
       <footer className="footer">
         <div className="footer-inner">
           <p>
-            All letters in this demo are synthetic. Nothing you paste is stored or sent. Not legal or
-            financial advice.
+            All sample letters are synthetic. Nothing you paste is stored; it is only sent to the AI
+            service when live reading is switched on. Not legal or financial advice.
           </p>
           <p>
             <a href="https://github.com/nikolas-sapa/plainpaper">Source on GitHub</a>
