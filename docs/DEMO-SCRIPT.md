@@ -138,17 +138,19 @@ to the separate Nexus evidence.
 
 ### 1:32–1:46 — Specific Nexus use
 
-**On screen:** redacted Nexus dashboard or committed receipt with private values
-covered.
+**On screen:** a redacted Nexus dashboard or the [committed live matrix](../evaluation/nexus/matrix-live.md).
+Keep private values out of frame.
 
 **Narrator:** “PlainPaper uses the model to extract and explain, then separate
 checks verify dates, amounts, and evidence. We built it with coding agents
-connected to Nexus, and the runtime calls `model=auto`. This receipt is from a
-separate runtime call.”
+connected to Nexus, and the runtime calls `model=auto`. These are separate
+command-line measurements, not the browser call you just saw.”
 
-> If showing the current first receipt, add: “This first receipt also shows the
+> If showing the original single-call receipt instead, add: “This first receipt also shows the
 > validator rejecting a sender quote that did not appear in the letter.” Do not
-> present that receipt as proof of a clean accepted extraction.
+> present that receipt as proof of a clean accepted extraction. If showing a
+> dashboard instead, describe the specific build usage visible there, not the
+> separate command-line measurements.
 
 ### 1:46–1:56 — Required close
 
