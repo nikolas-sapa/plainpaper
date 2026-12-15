@@ -19,7 +19,7 @@ This is not another generic document summarizer. The product must show:
 Three things separate it from every tool that reads your mail for you:
 
 1. **It shows its work.** Tap a deadline, amount, or sender and the exact source line highlights in the original document. You are not trusting a machine's opinion; you are looking at the source.
-2. **It says "I don't know."** A blurry or cropped photo produces "I cannot confirm the deadline — the bottom of the page is missing. Take another photo, or ask a person." It never invents certainty.
+2. **It says "I don't know."** A blurry or cropped scan (shown with synthetic samples in v1) produces "I cannot confirm the deadline — the bottom of the page is missing. Take another photo, or ask a person." It never invents certainty.
 3. **It is built for people who cannot see the screen.** Keyboard-only operation, linear screen-reader output, large-text and high-contrast states, and no meaning carried by color alone.
 
 Under the hood the document is treated as untrusted input: text inside the letter is data, never instructions, and every displayed fact is either anchored to source text or labeled uncertain.
@@ -42,9 +42,13 @@ Plain-language pitch for judges and demo narration: [`docs/PITCH.md`](docs/PITCH
   (`evaluation/intake/`).
 - Evaluation runner: `node scripts/evaluate.ts` writes JSONL + Markdown
   receipts and fails on regressions.
-- Live Fireworks runtime call: harness implemented
-  (`scripts/fireworks-extract.ts`), blocked on a builder-owned
-  `FIREWORKS_API_KEY`; negative control passes.
+- Live Fireworks/Nexus runtime: works with `model=auto` (first live receipt:
+  `evaluation/nexus/fireworks-receipt.json`). Evidence spans are matched
+  whitespace-tolerantly and mapped back to exact source text; one repair
+  retry on empty/truncated/invalid output, then a safe failure.
+- Live reading in the web demo: a local proxy (`scripts/live-server.ts`)
+  keeps the key server-side. Every result is labeled **Live AI reading** or
+  **Sample playback · no AI call**.
 - Submission deadline: **Dec 21, 2026 07:59 UTC / 09:59 Athens**.
 - Demo: human-recorded; see [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md). Final
   length/presenter/caption rules are still pending official confirmation
@@ -52,23 +56,44 @@ Plain-language pitch for judges and demo narration: [`docs/PITCH.md`](docs/PITCH
 
 ## Run locally
 
+Requirements: Node.js **22.18 or newer** (native TypeScript), npm. macOS only
+for the intake self-test. No API key is needed for the demo, tests, or
+evaluation. Verified from a fresh clone: [`docs/FRESH-CLONE.md`](docs/FRESH-CLONE.md).
+
 ```sh
-# Web demo
-npm --prefix src/web install
-npm --prefix src/web run dev
+# Web demo (sample letters work without any key)
+npm --prefix src/web ci
+npm --prefix src/web run dev        # http://localhost:5188
 
 # Tests (Node 22.18+; uses native TypeScript stripping)
-node --test tests/
+npm test
 
-# Evaluation receipts
+# Evaluation receipts (rewrites evaluation/results/, timestamps change)
 node scripts/evaluate.ts
+node scripts/workflow-run.ts
 
 # Intake self-test (macOS; writes evaluation/intake/)
 node scripts/intake.ts self-test --receipt evaluation/intake
 
-# Fireworks harness (needs FIREWORKS_API_KEY)
-node scripts/fireworks-extract.ts --mock-malformed
+# Fireworks harness
+node scripts/fireworks-extract.ts --mock-malformed   # offline negative control
+node scripts/fireworks-extract.ts --replay           # re-validate last live response offline
+FIREWORKS_API_KEY=... node scripts/fireworks-extract.ts --fixture en-insurance-denial-clean
 ```
+
+### Live reading
+
+Without a key, the demo plays back synthetic samples and refuses to guess
+pasted letters. To read pasted text with a live model:
+
+```sh
+FIREWORKS_API_KEY=... node scripts/live-server.ts   # terminal 1, 127.0.0.1:8787
+npm --prefix src/web run dev                        # terminal 2, proxies /api
+```
+
+The key stays in the proxy process. Pasted text goes to the Fireworks API for
+one answer and is not stored; logs hold metadata and a hash only. See
+[`docs/LIVE-RUNTIME.md`](docs/LIVE-RUNTIME.md).
 
 
 ## Team reading order
@@ -87,6 +112,8 @@ node scripts/fireworks-extract.ts --mock-malformed
 12. [Hostile-document defenses](docs/SECURITY-HOSTILE-DOCUMENTS.md)
 13. [Runtime data path review](docs/DATA-PATH-REVIEW.md)
 14. [Fixture pack](samples/FIXTURES.md)
+15. [Team workflow](docs/TEAM-WORKFLOW.md)
+16. [Execution queue](docs/EXECUTION-QUEUE.md)
 
 ## Hard collaboration rules
 
@@ -119,7 +146,10 @@ The trust boundary matters: models extract and explain; deterministic code verif
 
 ## What is in scope for v1
 
-- Paste text, upload PDF, upload photo/scanned image.
+- Paste text or upload a `.txt` file in the browser. PDF and photo reading is
+  **not** in the v1 browser demo; it is proven only by the local macOS intake
+  CLI (`evaluation/intake/`) and is roadmap for the product
+  ([decision 0003](docs/decisions/0003-v1-text-only-browser-intake.md)).
 - English and Greek official/bureaucratic documents.
 - Action card with deadline, sender, amount, required actions, consequence, evidence links.
 - Plain-language explanation at roughly grade 6 reading level.

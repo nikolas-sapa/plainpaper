@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { ExtractionResult } from '../lib/types';
+import type { ExtractionResult, RunOrigin } from '../lib/types';
 import { findEvidence } from '../lib/verify';
 import { toEnvelope } from '../lib/contract';
 import { ActionCardView } from './ActionCardView';
@@ -52,7 +52,9 @@ export function ResultView({ result, onRestart }: { result: ExtractionResult; on
   if (result.kind === 'failure') {
     return (
       <div className="page page--wide">
-        <Toolbar onRestart={onRestart} />
+        <Toolbar onRestart={onRestart}>
+          <OriginBadge origin={result.origin} />
+        </Toolbar>
         <FailureView failure={result} onRestart={onRestart} />
       </div>
     );
@@ -64,6 +66,7 @@ export function ResultView({ result, onRestart }: { result: ExtractionResult; on
   return (
     <div className="page page--wide">
       <Toolbar onRestart={onRestart} current={result.source.label}>
+        <OriginBadge origin={result.origin} />
         {report ? (
           report.accepted ? (
             <span className="badge badge--success">
@@ -102,6 +105,30 @@ export function ResultView({ result, onRestart }: { result: ExtractionResult; on
         />
       </div>
     </div>
+  );
+}
+
+/**
+ * Always says where the result came from, in words — so sample playback is
+ * never mistaken for a live model answer.
+ */
+export function originLabel(origin: RunOrigin | undefined): string {
+  if (origin?.mode === 'live') {
+    const parts = ['Live AI reading'];
+    if (origin.routed_model) parts.push(origin.routed_model);
+    if (typeof origin.latency_ms === 'number') parts.push(`${(origin.latency_ms / 1000).toFixed(1)} s`);
+    if (typeof origin.cost_usd === 'number') parts.push(`$${origin.cost_usd.toFixed(5)}`);
+    return parts.join(' · ');
+  }
+  if (origin?.mode === 'fixture') return 'Sample playback · no AI call';
+  return 'Not read · no AI call';
+}
+
+function OriginBadge({ origin }: { origin: RunOrigin | undefined }) {
+  return (
+    <span className={`badge ${origin?.mode === 'live' ? 'badge--info' : ''}`} data-origin={origin?.mode ?? 'none'}>
+      {originLabel(origin)}
+    </span>
   );
 }
 

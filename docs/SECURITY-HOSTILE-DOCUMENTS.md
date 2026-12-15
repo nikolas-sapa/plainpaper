@@ -53,7 +53,7 @@ the test also proves the legitimate facts survive the attack.
 
 ## Test evidence
 
-- `node --test tests/` — includes detection, rejection, clean-document
+- `npm test` — includes detection, rejection, clean-document
   non-detection, and an ordinary-bureaucratic-wording control.
 - `node scripts/evaluate.ts` — writes `evaluation/results/latest.jsonl` and
   `latest.md` with per-fixture injection status.

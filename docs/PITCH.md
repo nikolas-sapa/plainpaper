@@ -4,7 +4,9 @@ Plain-language version of the product. Use this for the demo narration, the Hack
 
 ## One sentence
 
-**You take a photo of a confusing official letter, and it tells you what it means and exactly what to do — and it admits when it isn't sure.**
+**You give it a confusing official letter, and it tells you what it means and exactly what to do — and it admits when it isn't sure.**
+
+> Prototype boundary: the v1 demo reads pasted text. Photo and PDF reading are roadmap ([decision 0003](decisions/0003-v1-text-only-browser-intake.md)); do not demo or claim them.
 
 ## The 30-second version
 
@@ -12,7 +14,7 @@ Someone gets a letter. Insurance, the tax office, the hospital, the landlord. It
 
 Most people either panic and pay, or put it in a drawer and hope. The people who can least afford to misread it — older people, immigrants, people who cannot see well, people who are just exhausted — get the least help.
 
-So: you photograph the letter. Ten seconds later you get a card that says:
+So: you paste in the letter. Seconds later you get a card that says:
 
 - **This is** an insurance decision about your claim.
 - **You have until** January 14.
@@ -30,7 +32,7 @@ Every extracted fact (deadline, amount, sender, required action) is either ancho
 
 ### 2. It says "I don't know"
 
-Take a blurry photo, or a photo with the bottom cut off, and it will not guess. It says:
+Give it a blurry scan, or a page with the bottom cut off, and it will not guess. It says:
 
 > "I cannot confirm the deadline — the bottom of the page is missing. Take another photo, or ask a person."
 

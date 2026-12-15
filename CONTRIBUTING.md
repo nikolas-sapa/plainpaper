@@ -2,22 +2,26 @@
 
 This is a hackathon build repository. Speed matters, but evidence and safety matter more.
 
-## Workflow
+Read the full working agreement: [`docs/TEAM-WORKFLOW.md`](docs/TEAM-WORKFLOW.md).
+
+## Minimum workflow
 
 1. Pick or create an issue.
-2. State intended scope before implementation.
-3. Make a small branch and small PR.
-4. Include verification in the PR description.
-5. Update docs if behavior or setup changes.
+2. Assign yourself and comment intended scope before implementation.
+3. Branch from latest `main`.
+4. Make a small PR.
+5. Include exact verification and evidence type in the PR description.
+6. Update docs if behavior or setup changes.
 
-## PR checklist
+## Non-negotiables
 
-- [ ] User-facing effect stated.
-- [ ] Verification commands or screenshots included.
-- [ ] Failure behavior considered.
-- [ ] No secrets or real personal documents.
-- [ ] Accessibility impact considered.
-- [ ] Docs updated if setup or behavior changed.
+- no direct commits to `main`;
+- no real personal documents;
+- no secrets;
+- no mock output represented as live model output;
+- no unsupported accessibility or capability claims;
+- no silent scope expansion;
+- one scoped action workflow maximum.
 
 ## Commit style
 
