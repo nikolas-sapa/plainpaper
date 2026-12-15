@@ -1,11 +1,13 @@
 # Demo rehearsal plan — card-only, live-first
 
-Status: **provisional until Terminal 2 confirms #32.** The local rehearsal
-capture is not the owner’s final recording or submission.
+Status: **provisional.** Official event requirements were sourced on
+2026-12-15; pending rules and the “real input” question remain. The local
+rehearsal capture is not the owner’s final recording or submission.
 Owner: Nikolas. Rehearsal owner: docs/demo-rehearsal.
-Rules recheck: Dimos owns #32. Terminal 2 relays that confirmation; it is not
-a separate approval. Use the [video requirements note](research/VIDEO-REQUIREMENTS-2026-12-15.md)
-for length, closing line, captions, format/upload, presenter, and AI rules.
+Rules recheck: Dimos owns #32. Use the [video requirements note](research/VIDEO-REQUIREMENTS-2026-12-15.md)
+and the [sourced review on PR #43](https://github.com/nikolas-sapa/plainpaper/pull/43#pullrequestreview-6355198837).
+Length, presenter, language, captions, and whether synthetic documents count as
+“real input” are pending.
 
 This plan derives the one-take demo in [`DEMO-SCRIPT.md`](DEMO-SCRIPT.md) into
 a timed run. It is **card-only**: no appeal workflow, no form tour. It is
@@ -19,12 +21,15 @@ playback is the rehearsed fallback, not proof of a live model call.
 | #28 KEEP/CUT | **OPEN, no decision** | No appeal segment. Do not show, promise, or narrate the practice form. |
 | #28 KEEP | Not approved | Optional segment only after Dimos shows two consecutive clean browser runs and Nikolas explicitly says KEEP. Re-time the cut if added. |
 | #28 CUT | Not approved | Keep the card-only cut. If an owner keep/cut decision changes v1 scope, update `docs/PRODUCT-SPEC.md` in the same PR. |
-| #32 official rules | Waiting for Terminal 2 / Dimos | Rehearse now; do not finalize the script or record the submission until Terminal 2 confirms the rules. |
+| #32 official rules | Sourced requirements recorded; pending items remain | Rehearse now. Do not finalize the script or record the submission until the pending rules are answered. |
+| “Real input” | **UNRESOLVED for synthetic documents** | A live synthetic paste is the closest path. Sample playback may not qualify. Ask the organizers; do not claim it satisfies the requirement. |
 | Live runtime | Local proxy can call Fireworks; receipt exists | Use a live call for the clean card when available. If slow/unavailable, switch to sample playback and label it. |
 | Committed receipt | First live receipt has `accepted: false` | Do not present that receipt as proof of a successful extraction. Use a refreshed successful receipt/redacted dashboard, or narrate it only as evidence that the validator rejected an unsupported sender span. |
 
-Existing reports on #28 are inputs to the decision, not a substitute for
-Dimos showing two clean browser runs and Nikolas saying KEEP. If both gates
+Team choices — human recording with no AI-generated narration/video, one take,
+a non-technical narrator, synthetic documents, and the card-only fallback — are
+not event rules. Existing reports on #28 are inputs to the decision, not a
+substitute for Dimos showing two clean browser runs and Nikolas saying KEEP. If both gates
 clear, rehearse and re-time the optional practice-form segment: show user
 approval, “PlainPaper stops here”, and the receipt’s **Submitted: no**. No real
 portal or submission.
@@ -55,6 +60,8 @@ Budget: 12 + 10 + 28 + 20 + 20 + 2 + 14 + 10 = **116 seconds**.
    badge. Exact fixture text can resolve to playback even when live is on.
    For live preflight, append a fictional footer such as “DEMO COPY —
    synthetic letter prepared for live rehearsal” without changing the facts.
+   A live synthetic paste is the closest path to “real input”; sample playback
+   is not evidence that the requirement was met.
 2. If preflight fails, start on playback. If a live take is still waiting at
    **0:22**, shows a refusal or warning instead of a verified card, or falls
    back to a fixture, stop that take. Open a fresh app tab or reload to return
@@ -145,7 +152,8 @@ the submission recording.
       posts an explicit KEEP on #28.
 - [ ] One narrated timed run passed; timing table and elapsed time are filled in.
 - [ ] Clean card is the synthetic pasted copy, labeled “Live AI reading”, or
-      the fallback sample, labeled “Sample playback · no AI call”.
+      the fallback sample, labeled “Sample playback · no AI call”. If using the
+      fallback, do not claim it satisfies the event’s “real input” requirement.
 - [ ] Source highlight is visible on screen, not only announced.
 - [ ] “Try another letter” returns to intake after the refusal.
 - [ ] Safe refusal shows “cannot confirm the deadline” and recovery steps.
@@ -255,12 +263,15 @@ before the separate Nexus evidence and closing beats in the 1:56 draft.
   attempted during this run. The intake still showed “Live reading on” because
   the proxy was on; both result badges correctly said “Sample playback”.
 - **Blockers:** Terminal 2’s rule confirmation and the owner’s narrated run
-  and sign-off are pending. On December 15, 2026 (Athens), #32 was open and #28
-  had no owner KEEP. No appeal was shown. The fixture says “cut off in this
+  and sign-off are pending. Official event requirements were sourced on
+  December 15, 2026 (Athens); length, presenter, language, captions, and the
+  synthetic “real input” question remain pending. #28 had no owner KEEP. No
+  appeal was shown. The fixture says “cut off in this
   photo” and “Take a new photo”; those describe the sample and getting a
   complete source, not support for browser photo uploads.
 - **Evidence (temporary local files, not published):**
   `/tmp/plainpaper-card-rehearsal.axOTzl/card-only-rehearsal.mp4` and
-  `run.json` alongside it. The browser automation asserted the card, the visible
+  `run.json` alongside it. This is temporary local evidence, not a durable
+  submission artifact. The browser automation asserted the card, the visible
   source mark, the refusal, and the reset. The capture does not measure human
   narration pace.
