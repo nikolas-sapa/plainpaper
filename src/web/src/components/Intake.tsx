@@ -134,9 +134,9 @@ export function Intake({ onText, onFixture }: IntakeProps) {
               aria-describedby="letter-privacy"
             />
             <div className="composer-footer">
-              <p className="composer-meta" id="letter-privacy">
+              <div className="composer-meta" id="letter-privacy">
                 <LockIcon size={14} /> Stays on this device
-              </p>
+              </div>
               <div className="composer-actions">
                 <label className="btn btn--ghost file-trigger">
                   <UploadIcon /> Upload .txt
@@ -164,7 +164,7 @@ export function Intake({ onText, onFixture }: IntakeProps) {
           <h2 id="samples-title" className="section-title">
             Or try a sample letter
           </h2>
-          <p className="subtle">Fictional documents — no real people or companies.</p>
+          <p className="note">Fictional documents — no real people or companies.</p>
         </div>
         <div className="sample-groups">
           {GROUPS.map((group) => {
@@ -174,7 +174,7 @@ export function Intake({ onText, onFixture }: IntakeProps) {
               <div key={group.tone} className="sample-group">
                 <div className="sample-group-head">
                   <h3 className="sample-group-title">{group.title}</h3>
-                  <p className="subtle">{group.note}</p>
+                  <p className="note">{group.note}</p>
                 </div>
                 <ul className="sample-grid">
                   {items.map((f) => {

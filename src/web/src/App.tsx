@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ExtractStep } from './lib/extract';
-import { extract } from './lib/extract';
+import { extract, resolveExtraction } from './lib/extract';
+import { FIXTURES } from './lib/fixtures';
 import type { ExtractionResult, IntakeInput } from './lib/types';
 import { AppHeader } from './components/AppHeader';
 import { Intake } from './components/Intake';
@@ -38,7 +39,25 @@ export function App() {
     setView({ name: 'result', result });
   }
 
-  const home = () => setView({ name: 'intake' });
+  // Deep link: ?sample=<fixture-id> opens a sample letter directly (demo links, UI checks).
+  const deepLinked = useRef(false);
+  useEffect(() => {
+    if (deepLinked.current) return;
+    deepLinked.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('sample');
+    if (!id || !FIXTURES.some((f) => f.id === id)) return;
+    // &fast=1 skips the simulated latency; same validator path as the UI.
+    if (params.get('fast') === '1') setView({ name: 'result', result: resolveExtraction({ kind: 'fixture', fixtureId: id }) });
+    else void run({ kind: 'fixture', fixtureId: id });
+    // Run once on load only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const home = () => {
+    if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
+    setView({ name: 'intake' });
+  };
 
   return (
     <>
