@@ -1,0 +1,16 @@
+{
+  "name": "plainpaper",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "PlainPaper Access — verified action cards for official documents",
+  "scripts": {
+    "test": "node --test tests/",
+    "evaluate": "node scripts/evaluate.ts",
+    "intake": "node scripts/intake.ts",
+    "build:web": "npm --prefix src/web run build"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
