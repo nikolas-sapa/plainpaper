@@ -12,8 +12,8 @@ function repeatSummary(rows: MatrixRow[]): string {
   const first = rows[0].attempts.at(-1)?.routed_model;
   const last = rows.at(-1)?.attempts.at(-1)?.routed_model;
   if (!first || !last) return 'Not measured: the two clean-English runs did not both report a final routed model.';
-  if (first === last) return `No routing change observed across these two runs (\`${first}\`). This does not establish stable routing.`;
-  return `Observed different final routes across the two runs (\`${first}\` and \`${last}\`). This is not a model distribution estimate.`;
+  if (first === last) return `Both runs ended with the same public model slug (\`${first}\`). Account namespaces are not published; this does not establish stable routing.`;
+  return `Observed different final model slugs across the two runs (\`${first}\` and \`${last}\`). This is not a model distribution estimate.`;
 }
 
 function markdown(mode: Mode, at: string, rows: MatrixRow[], basename: string): string {
@@ -26,9 +26,9 @@ function markdown(mode: Mode, at: string, rows: MatrixRow[], basename: string): 
     `- Machine-readable rows: \`${basename}.jsonl\``,
     `- Upstream attempts with returned telemetry: ${rows.reduce((sum, row) => sum + row.attempts.length, 0)}`,
     '',
-    '| Case | Fixture | Evidence | Expected | Validator accepted | Expected deadline match | Failure state | Retries / fallbacks | Check |',
-    '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
-    ...rows.map((r) => `| ${r.case} | ${r.fixture_id} | ${r.evidence} | ${r.expected} | ${display(r.validation?.accepted ?? null)} | ${display(r.validation?.deadline_matches_fixture ?? null)} | ${display(r.validation?.failure_state ?? r.intake_failure)} | ${display(r.retries)} / ${r.fallbacks} | ${r.pass === null ? 'Not run' : r.pass ? 'Pass' : r.attempt_telemetry_missing ? 'Fail (telemetry unavailable)' : 'Fail'} |`),
+    '| Case | Fixture | Evidence | Expected | Validator accepted | Expected deadline match | Date in cited span | Failure state | Retries / fallbacks | Check |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...rows.map((r) => `| ${r.case} | ${r.fixture_id} | ${r.evidence} | ${r.expected} | ${display(r.validation?.accepted ?? null)} | ${display(r.validation?.deadline_matches_fixture ?? null)} | ${display(r.validation?.deadline_citation_contains_expected_date ?? null)} | ${display(r.validation?.failure_state ?? r.intake_failure)} | ${display(r.retries)} / ${r.fallbacks} | ${r.pass === null ? 'Not run' : r.pass ? 'Pass' : r.attempt_telemetry_missing ? 'Fail (telemetry unavailable)' : 'Fail'} |`),
     '',
     '## Per-attempt measurements',
     '',
