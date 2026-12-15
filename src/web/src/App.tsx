@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ExtractStep } from './lib/extract';
 import { extract } from './lib/extract';
 import type { ExtractionResult, IntakeInput } from './lib/types';
@@ -22,8 +22,17 @@ export function App() {
   const [view, setView] = useState<View>({ name: 'intake' });
   const [step, setStep] = useState<ExtractStep['id']>('reading');
   const prefs = useDisplayPrefs();
+  const previousView = useRef<View['name'] | null>(null);
 
   useEffect(() => {
+    // Keep the browser's natural tab order on first load: the skip link and
+    // header controls must come before the intake heading. Only move focus
+    // when the view actually changes.
+    if (previousView.current === null || previousView.current === view.name) {
+      previousView.current = view.name;
+      return;
+    }
+    previousView.current = view.name;
     const id = requestAnimationFrame(() => {
       document.querySelector<HTMLElement>('[data-view-heading]')?.focus({ preventScroll: true });
       window.scrollTo({ top: 0 });
