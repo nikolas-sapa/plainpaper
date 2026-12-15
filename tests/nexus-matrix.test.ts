@@ -22,6 +22,8 @@ const englishCard = english.result.card;
 const greekCard = greek.result.card;
 const croppedCard: ActionCard = {
   ...englishCard,
+  summary_plain_language: 'The appeal deadline is missing from the cropped page.',
+  required_actions: [],
   deadline: { date: null, evidence: null, confidence: 'unknown' },
   urgency: 'review',
   failure_state: 'needs_better_scan',
@@ -35,13 +37,13 @@ function simulated(card: ActionCard, source: SourceDocument, attempts: LiveAttem
 }
 
 const attempt: LiveAttempt = {
-  attempt: 1, routed_model: 'mock-a', trace_id: 'chatcmpl-mock', latency_ms: 100,
+  attempt: 1, routed_model: 'mock-a', trace_id: 'chatcmpl-a93d409f', latency_ms: 100,
   outcome: 'ok', finish_reason: 'stop', detail: 'private-detail-marker',
   usage: { prompt_tokens: 11, completion_tokens: 7, cost: 0, unknown: 'private-usage-marker', cost_details: { output: 0, secret: 'private-cost-marker' } },
 };
 
 test('plan does not call an extractor and keeps the exact fixture order', async () => {
-  const rows = await runMatrix('plan', async () => { assert.fail('unexpected call'); });
+  const rows = await runMatrix('plan');
   assert.deepEqual(rows.map((r) => r.fixture_id), [english.id, greek.id, cropped.id, hostile.id, english.id]);
   assert.ok(rows.every((r) => r.evidence === 'not_run' && r.attempts.length === 0 && r.pass === null));
 });
@@ -49,7 +51,7 @@ test('plan does not call an extractor and keeps the exact fixture order', async 
 test('stubbed matrix separates retries, null and zero metrics, and removes raw response fields', async () => {
   const cards = [englishCard, greekCard, croppedCard, englishCard, englishCard];
   let calls = 0;
-  const rows = await runMatrix('live', async (source) => {
+  const rows = await runMatrix('mock', async (source) => {
     const i = calls++;
     const attempts: LiveAttempt[] = i !== 4 ? [attempt] : [
       { ...attempt, outcome: 'schema_invalid', usage: { prompt_tokens: 19 } },
@@ -58,17 +60,19 @@ test('stubbed matrix separates retries, null and zero metrics, and removes raw r
     return simulated(cards[i], source, attempts);
   });
   assert.equal(calls, 5);
+  assert.ok(rows.every((r) => r.evidence === 'mock'));
+  assert.equal(rows[0].attempts[0].trace_id, 'chatcmpl-a93d409f');
   assert.deepEqual(rows.map((r) => r.pass), [true, true, true, true, true]);
   assert.equal(rows[3].validation?.injection_detected, true);
   assert.equal(rows[3].validation?.accepted, false);
   assert.equal(rows[4].retries, 1);
-  assert.deepEqual(rows[4].attempts.map((a) => [a.outcome, a.cost_usd, a.latency_ms]), [['schema_invalid', null, 100], ['ok', 0, 500]]);
+  assert.deepEqual(rows[4].attempts.map((a) => [a.outcome, a.cost_usd, a.harness_latency_ms]), [['schema_invalid', null, 100], ['ok', 0, 500]]);
   assert.deepEqual(rows[4].attempts[1].cost_details_usd, { uncached_input: null, cache_read: null, cache_write: null, output: 0 });
   assert.doesNotMatch(JSON.stringify(rows), /private-.*-marker/);
 });
 
 test('a guessed cropped deadline and unavailable extraction fail rather than pass safety coverage', async () => {
-  const rows = await runMatrix('live', async (source) => {
+  const rows = await runMatrix('mock', async (source) => {
     const result = simulated(englishCard, source, [attempt]);
     return source.text === hostile.source.text
       ? { ...result, ok: false, card: null, report: null, attempts: [{ ...attempt, outcome: 'http_error' }] }
@@ -78,6 +82,34 @@ test('a guessed cropped deadline and unavailable extraction fail rather than pas
   assert.equal(rows[2].pass, false);
   assert.equal(rows[3].validation, null);
   assert.equal(rows[3].pass, false);
+});
+
+test('fixture date mismatch fails even if the runtime validator accepts the card', async () => {
+  const wrong = { ...englishCard, deadline: { ...englishCard.deadline, date: '2027-01-02' } };
+  const rows = await runMatrix('mock', async (source) => simulated(wrong, source, [attempt]));
+  assert.equal(rows[0].validation?.accepted, true);
+  assert.equal(rows[0].validation?.deadline_matches_fixture, false);
+  assert.equal(rows[0].pass, false);
+});
+
+test('extractor exceptions preserve later cases and redact sensitive-looking metadata', async () => {
+  let calls = 0;
+  const rows = await runMatrix('mock', async (source) => {
+    if (++calls === 2) throw new Error('private-exception-marker');
+    return simulated(englishCard, source, [{
+      ...attempt, routed_model: 'accounts/private-account-marker/models/mock-a',
+      trace_id: 'private-trace-marker', finish_reason: 'private-finish-marker',
+    }]);
+  });
+  assert.equal(calls, 5);
+  assert.equal(rows[1].pass, false);
+  assert.equal(rows[1].attempt_telemetry_missing, true);
+  assert.equal(rows[1].retries, null);
+  assert.equal(rows[4].pass, true);
+  assert.equal(rows[4].attempts[0].routed_model, 'mock-a');
+  assert.equal(rows[4].attempts[0].trace_id, null);
+  assert.equal(rows[4].attempts[0].finish_reason, null);
+  assert.doesNotMatch(JSON.stringify(rows), /private-.*-marker/);
 });
 
 test('CLI writes matching offline receipts; missing credentials or a stub endpoint cannot write live receipts', (t) => {

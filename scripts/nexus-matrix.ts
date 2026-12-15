@@ -24,22 +24,24 @@ function markdown(mode: Mode, at: string, rows: MatrixRow[], basename: string): 
     `- Command: \`${COMMAND} --${mode}\``,
     `- Generated (UTC): ${at}`,
     `- Machine-readable rows: \`${basename}.jsonl\``,
-    `- Upstream attempts: ${rows.reduce((sum, row) => sum + row.attempts.length, 0)}`,
+    `- Upstream attempts with returned telemetry: ${rows.reduce((sum, row) => sum + row.attempts.length, 0)}`,
     '',
-    '| Case | Fixture | Evidence | Expected | Validator accepted | Failure state | Retries / fallbacks | Check |',
-    '| --- | --- | --- | --- | --- | --- | --- | --- |',
-    ...rows.map((r) => `| ${r.case} | ${r.fixture_id} | ${r.evidence} | ${r.expected} | ${display(r.validation?.accepted ?? null)} | ${display(r.validation?.failure_state ?? r.intake_failure)} | ${r.retries} / ${r.fallbacks} | ${r.pass === null ? 'Not run' : r.pass ? 'Pass' : 'Fail'} |`),
+    '| Case | Fixture | Evidence | Expected | Validator accepted | Expected deadline match | Failure state | Retries / fallbacks | Check |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...rows.map((r) => `| ${r.case} | ${r.fixture_id} | ${r.evidence} | ${r.expected} | ${display(r.validation?.accepted ?? null)} | ${display(r.validation?.deadline_matches_fixture ?? null)} | ${display(r.validation?.failure_state ?? r.intake_failure)} | ${display(r.retries)} / ${r.fallbacks} | ${r.pass === null ? 'Not run' : r.pass ? 'Pass' : r.attempt_telemetry_missing ? 'Fail (telemetry unavailable)' : 'Fail'} |`),
     '',
     '## Per-attempt measurements',
     '',
-    '| Case / attempt | Requested | Served | Latency ms | Input tokens | Output tokens | Cost USD | Outcome |',
+    '| Case / attempt | Requested | Served | Harness latency ms | Input tokens | Output tokens | Cost USD | Outcome |',
     '| --- | --- | --- | --- | --- | --- | --- | --- |',
-    ...rows.flatMap((r) => r.attempts.map((a) => `| ${r.case} / ${a.attempt} | ${display(r.model_requested)} | ${display(a.routed_model)} | ${display(a.latency_ms)} | ${display(a.input_tokens)} | ${display(a.output_tokens)} | ${display(a.cost_usd)} | ${a.outcome} |`)),
+    ...rows.flatMap((r) => r.attempts.map((a) => `| ${r.case} / ${a.attempt} | ${display(r.model_requested)} | ${display(a.routed_model)} | ${display(a.harness_latency_ms)} | ${display(a.input_tokens)} | ${display(a.output_tokens)} | ${display(a.cost_usd)} | ${a.outcome} |`)),
     '',
     `**Repeat check:** ${repeatSummary(rows)}`,
     '',
     '- A readable cropped or hostile fixture goes through extraction in live mode; fixture playback, replay, and stub calls are not live evidence. A local intake refusal makes zero upstream attempts.',
     '- Missing provider metrics are unreported, not zero. Retries are separate rows in the per-attempt table; no averages or production cost estimates are inferred from this synthetic sample.',
+    '- Normal-response harness latency ends at response headers, not after body download or validation. On transport failure it is time until failure.',
+    '- The cropped check covers the structured deadline and failure state only; it does not verify the model’s prose.',
     '- JSONL stores allowlisted metadata, not document text, model output, or upstream error bodies.',
     '',
   ].join('\n');
@@ -69,7 +71,7 @@ async function main(args: string[]): Promise<number> {
   writeFileSync(join(OUTPUT, `${filename}.jsonl`), rows.map((r) => JSON.stringify({ generated_at: at, ...r })).join('\n') + '\n');
   writeFileSync(join(OUTPUT, `${filename}.md`), markdown(mode, at, rows, filename));
   const attempts = rows.reduce((sum, row) => sum + row.attempts.length, 0);
-  console.log(`${mode}: ${rows.length} cases, ${attempts} upstream attempts; reports in ${OUTPUT}/${filename}.{jsonl,md}`);
+  console.log(`${mode}: ${rows.length} cases, ${attempts} upstream attempts recorded; reports in ${OUTPUT}/${filename}.{jsonl,md}`);
   return rows.some((r) => r.pass === false) ? 1 : 0;
 }
 
