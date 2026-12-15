@@ -31,7 +31,7 @@ Secondary:
 
 ## Core user story
 
-A person receives a threatening-looking letter. They upload a photo or PDF. Within seconds they see:
+A person receives a threatening-looking letter. They paste its text (v1 prototype; photo and PDF are roadmap). Within seconds they see:
 
 - what it is;
 - whether it needs action;
@@ -47,9 +47,13 @@ For one supported task type, the card can lead into a guided action workflow on 
 
 ## V1 input types
 
-- pasted text;
-- PDF;
-- phone photo or scanned image.
+- pasted text or a `.txt` file (browser demo).
+
+Not in the v1 browser demo, by decision
+[0003](decisions/0003-v1-text-only-browser-intake.md):
+
+- PDF and phone photo/scanned image. Local extraction is proven by the macOS
+  intake CLI (`evaluation/intake/`) but is not wired into the browser.
 
 English and Greek fixtures first.
 
