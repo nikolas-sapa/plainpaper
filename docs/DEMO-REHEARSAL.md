@@ -42,15 +42,15 @@ show where each result came from.
 | Time | Beat | On screen | Narration intent | Hard stop |
 | --- | --- | --- | --- | --- |
 | 0:00–0:12 | Problem | Intake screen with synthetic sample visible; “Live reading on” visible if proxy is on | A letter can cost money or an appeal right; the people who need help most get the least help. | No product claims yet. |
-| 0:12–0:22 | Input | Paste a synthetic demo copy or choose “Insurance denial, clean scan” | Name the actual path; do not claim photo/PDF intake. | If no verified live card by 0:22, stop and restart with sample playback. |
-| 0:22–0:50 | Card | Clean card with its actual origin badge | Name the denial, deadline, declined amount, sender, and next step. | Do not read the whole card. |
-| 0:50–1:10 | Evidence | Activate “Show in letter” on Deadline; source line highlights | The deadline is checked against the exact line; the card shows its work instead of asking for trust. | Highlight and matching line visible before the narration ends. |
-| 1:10–1:30 | Safe refusal | “Cropped page, deadline missing”; “Sample playback · no AI call” | No guessed date: get a complete copy or ask a person. | Show the refusal and recovery steps. |
-| 1:30–1:32 | Restart | “Try another letter” → intake | Show the paste box and samples again. | Finish the card-only flow before switching to Nexus evidence. |
-| 1:32–1:46 | Design + Nexus proof | Redacted dashboard or refreshed successful receipt; private values covered | Model extracts and explains; deterministic checks verify evidence. Coding agents used Nexus and the runtime calls `model=auto`. | Only cite values visible in the evidence. If showing the first receipt, say the validator rejected a bad sender span. |
+| 0:12–0:26 | Design + Nexus proof | Redacted coding-session evidence with its matching task or commit | Model extracts; deterministic checks verify; one specific build-time Nexus example. | Runtime metrics are separate and cannot replace the coding evidence. |
+| 0:26–0:36 | Input | Paste the approved demo input | Name the actual path; browser reads text only. | If no verified live card by 0:36, stop the take. |
+| 0:36–1:04 | Card | Clean card with its actual origin badge | Name the denial, deadline, declined amount, sender, and next step. | Do not read the whole card. |
+| 1:04–1:24 | Evidence | Activate “Show in letter” on Deadline; source line highlights | Show the line the deadline comes from. | Highlight and matching line visible. |
+| 1:24–1:44 | Safe refusal | “Cropped page, deadline missing”; “Sample playback · no AI call” | No guessed date: get a complete copy or ask a person. | Show the refusal and recovery steps. |
+| 1:44–1:46 | Restart | “Try another letter” → intake | Show the paste box and samples again. | Finish the card flow before the close. |
 | 1:46–1:56 | Required close | Receipt/dashboard or clean card, no new UI claim | “My favorite feature about Fireworks Nexus is…” + one concrete, evidenced effect. | Exact sentence; no extra claim after it. |
 
-Budget: 12 + 10 + 28 + 20 + 20 + 2 + 14 + 10 = **116 seconds**.
+Budget: 12 + 14 + 10 + 28 + 20 + 20 + 2 + 10 = **116 seconds**.
 
 ## Exact fallback rules
 
@@ -62,8 +62,8 @@ Budget: 12 + 10 + 28 + 20 + 20 + 2 + 14 + 10 = **116 seconds**.
    synthetic letter prepared for live rehearsal” without changing the facts.
    A live synthetic paste is the closest path to “real input”; sample playback
    is not evidence that the requirement was met.
-2. If preflight fails, start on playback. If a live take is still waiting at
-   **0:22**, shows a refusal or warning instead of a verified card, or falls
+2. If preflight fails, playback is for practice only unless the organizers
+   confirm that it qualifies. If a live take is still waiting at **0:36**, shows a refusal or warning instead of a verified card, or falls
    back to a fixture, stop that take. Open a fresh app tab or reload to return
    to intake without waiting for the old request. Don’t reuse the live intro.
 3. Choose **Insurance denial, clean scan**. Say “This is sample playback of a
@@ -77,8 +77,8 @@ Budget: 12 + 10 + 28 + 20 + 20 + 2 + 14 + 10 = **116 seconds**.
 Approved wording if showing the current first receipt:
 
 > “This is the first live call. The model answered, and the separate validator
-> rejected the sender quote because it did not appear in the letter. That check
-> is the point.”
+> rejected a reflowed sender quote. The current validator accepts the quote
+> when we replay that response offline. This is not a new live call.”
 
 ## Dry-run setup
 
@@ -152,9 +152,11 @@ the submission recording.
 - [ ] Keep the appeal out unless Dimos shows two clean browser runs and Nikolas
       posts an explicit KEEP on #28.
 - [ ] One narrated timed run passed; timing table and elapsed time are filled in.
-- [ ] Clean card is the synthetic pasted copy, labeled “Live AI reading”, or
-      the fallback sample, labeled “Sample playback · no AI call”. If using the
-      fallback, do not claim it satisfies the event’s “real input” requirement.
+- [ ] Confirm the exact clean-card input path qualifies for the final take.
+      Until organizers approve playback as qualifying input, it is rehearsal
+      only. Keep the actual origin badge visible.
+- [ ] Prepare one redacted build-time Nexus example from #25, tied to a
+      specific coding task or commit.
 - [ ] Source highlight is visible on screen, not only announced.
 - [ ] “Try another letter” returns to intake after the refusal.
 - [ ] Safe refusal shows “cannot confirm the deadline” and recovery steps.
@@ -212,7 +214,7 @@ limits when finalizing it:
 
 ### Timed cue rehearsal — technical pass; narration pending
 
-This was a **silent cue rehearsal** with the scripted timing table; final human
+This was a **silent cue rehearsal** with the earlier beat order; final human
 narration still needs owner sign-off. It used a modified synthetic demo copy so
 the clean path would not be intercepted by fixture playback. The browser
 session was automated only to click the demo flow and capture screenshots; no
@@ -237,15 +239,12 @@ page or ask a human” unless the fixture copy is fixed before recording.
 
 Screenshots committed for rehearsal evidence:
 
-- `evaluation/screenshots/demo-rehearsal/00-intake.png`
 - `evaluation/screenshots/demo-rehearsal/01-live-clean-card.png`
 - `evaluation/screenshots/demo-rehearsal/02-source-highlight.png`
 - `evaluation/screenshots/demo-rehearsal/03-safe-refusal.png`
-- `evaluation/screenshots/demo-rehearsal/04-nexus-receipt.png`
 
-Do not treat the rehearsal badge as a committed receipt. For the final video,
-either refresh the successful receipt or show the redacted dashboard; if
-showing the existing first receipt, use the validator-rejection wording above.
+Do not treat the rehearsal badge as a committed receipt. For the final video, use the redacted build-time example for coding proof.
+If showing runtime results too, use the public matrix rather than raw output.
 
 ### Recorded card-only browser rehearsal — 2026-12-15, Athens
 

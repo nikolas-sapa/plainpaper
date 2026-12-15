@@ -51,6 +51,8 @@ requirements. No ban was found; that is not the same as permission.
 - [ ] All pending rules are answered: real-input/synthetic documents, maximum
       length, presenter, language, and captions. Final submission recording
       stays blocked until they are answered.
+- [ ] The exact on-screen input path is confirmed to meet the event rule.
+- [ ] A redacted coding-session example and its matching project task are ready.
 - [ ] One narrated timed run passed inside 1:46–2:06.
 - [ ] Owner signed off on final narration.
 - [ ] Clean browser window, zoom 100%, no bookmarks bar, notifications off.
@@ -68,7 +70,7 @@ requirements. No ban was found; that is not the same as permission.
 | Evidence highlight | Activate “Show in letter” on Deadline | Show the exact source line |
 | Safe refusal | “Cropped page, deadline missing” | Show “I cannot confirm the deadline” and recovery steps |
 | Restart | Activate “Try another letter” on the refusal | Show the intake and samples again |
-| Nexus/build proof | Redacted dashboard or committed receipt | Show the specific Nexus use without private values |
+| Nexus/build proof | Redacted coding-session evidence and its matching task | Show actual build-time Nexus use without private values |
 | Required close | End card/receipt | Say the exact required sentence |
 
 ## Script
@@ -81,7 +83,22 @@ requirements. No ban was found; that is not the same as permission.
 appeal. Older people, second-language readers, and people who cannot see the
 page clearly get the least help. This is PlainPaper Access.”
 
-### 0:12–0:22 — Input
+### 0:12–0:26 — Design and specific Nexus use
+
+**On screen:** a redacted build-time Nexus usage view for one actual coding
+session, with its matching task or commit. Pick the example from the builder’s
+#25 evidence before recording; do not use runtime metrics as coding proof.
+
+**Narrator:** “A model extracts and explains. Separate checks verify dates,
+amounts, and source quotes. I used [coding agent] through Nexus to [specific
+verified task]. The app also uses Nexus Auto for live reading.”
+
+The [live matrix](../evaluation/nexus/matrix-live.md) is optional supporting
+runtime evidence; it is not evidence of the coding session or the next browser
+call. If showing the original single-call receipt, say that the validator at
+capture rejected a reflowed sender quote; current offline replay accepts it.
+
+### 0:26–0:36 — Input
 
 **Live path:** paste a synthetic demo copy and select “Explain this letter”.
 This is the closest version to “run the project on screen with a real input”:
@@ -96,11 +113,11 @@ browser reads pasted text or a text file; photo and PDF reading is roadmap.”
 letter. No AI call is running for this sample.”
 
 > Sample playback demonstrates the product states but is not a live model run.
-> It may not satisfy the event’s “real input” requirement. Do not claim that it
-> does; ask the organizers. If there is no verified live card by 0:22, stop the
-> take and restart from intake with the sample narration.
+> Until organizers confirm it qualifies, use playback for practice only. If
+> there is no verified live card by 0:36, stop the take. Retry the approved
+> input path or finish a practice run with clearly labeled playback.
 
-### 0:22–0:50 — Result
+### 0:36–1:04 — Result
 
 **On screen:** the action card. Keep its actual origin badge visible.
 
@@ -112,7 +129,7 @@ want to appeal, it must receive the appeal in writing by that date.”
 > Do not read out a model, latency, or cost number that is not visible on the
 > badge or in a committed receipt.
 
-### 0:50–1:10 — Evidence
+### 1:04–1:24 — Evidence
 
 **Action:** activate “Show in letter” on Deadline. The source line highlights.
 
@@ -122,7 +139,7 @@ card is not asking you to trust a chatbot. It is showing you the letter.”
 
 **Action:** select “New letter”, then “Cropped page, deadline missing”.
 
-### 1:10–1:30 — Safe refusal
+### 1:24–1:44 — Safe refusal
 
 **On screen:** safe refusal card, labeled “Sample playback · no AI call”.
 
@@ -131,26 +148,9 @@ the date. It says it cannot confirm the deadline, and tells the person to get a
 complete copy of the page or ask a human. The safe answer is sometimes ‘I do
 not know.’”
 
-### 1:30–1:32 — Restart
+### 1:44–1:46 — Restart
 
-**Action:** activate “Try another letter”. Show intake again before switching
-to the separate Nexus evidence.
-
-### 1:32–1:46 — Specific Nexus use
-
-**On screen:** a redacted Nexus dashboard or the [committed live matrix](../evaluation/nexus/matrix-live.md).
-Keep private values out of frame.
-
-**Narrator:** “PlainPaper uses the model to extract and explain, then separate
-checks verify dates, amounts, and evidence. We built it with coding agents
-connected to Nexus, and the runtime calls `model=auto`. These are separate
-command-line measurements, not the browser call you just saw.”
-
-> If showing the original single-call receipt instead, add: “This first receipt also shows the
-> validator rejecting a sender quote that did not appear in the letter.” Do not
-> present that receipt as proof of a clean accepted extraction. If showing a
-> dashboard instead, describe the specific build usage visible there, not the
-> separate command-line measurements.
+**Action:** activate “Try another letter”. Show intake again before the close.
 
 ### 1:46–1:56 — Required close
 

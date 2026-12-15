@@ -36,7 +36,8 @@ Show a synthetic official letter.
 
 ### 2. Input, 10 seconds
 
-Upload or photograph the letter. Use a realistic but fictional document.
+Paste a realistic fictional letter’s text or upload a `.txt` file. Confirm the
+exact input path meets the organizer’s rule before recording.
 
 ### 3. Transformation, 30–45 seconds
 
@@ -58,7 +59,7 @@ Click or focus an extracted fact. Show the source line/evidence span.
 
 ### 5. Failure handling, 20–30 seconds
 
-Upload cropped/blurred version.
+Select the cropped-letter sample. Label it sample playback, not live intake.
 
 Product says it cannot verify the deadline because evidence is missing and asks for a retake or human confirmation.
 
