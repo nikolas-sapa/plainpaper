@@ -195,6 +195,21 @@ export function policyGate(action: AgentAction, page: PortalPage, plan: Workflow
   }
 }
 
+/** Plain-language name for a policy decision, for non-technical readers. */
+export function describeAction(action: string, page: PortalPage = MOCK_APPEAL_PORTAL): string {
+  if (action.startsWith('fill:')) {
+    const id = action.slice(5);
+    const label = page.fields.find((f) => f.id === id)?.label ?? id;
+    return `Fill in “${label}”`;
+  }
+  const names: Record<string, string> = {
+    submit: 'Send the appeal',
+    payment: 'Make a payment',
+    solve_captcha: 'Solve a CAPTCHA',
+  };
+  return names[action] ?? action;
+}
+
 /* ------------------------------------------------------------------------- */
 /* Run + receipt                                                              */
 /* ------------------------------------------------------------------------- */

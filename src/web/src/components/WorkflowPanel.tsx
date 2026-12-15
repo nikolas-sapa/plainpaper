@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import type { ActionCardEnvelopeV1 } from '../lib/contract';
 import type { WorkflowReceipt } from '../lib/workflow';
-import { MOCK_APPEAL_PORTAL, planFromEnvelope, runWorkflow } from '../lib/workflow';
+import { MOCK_APPEAL_PORTAL, planFromEnvelope, runWorkflow, describeAction } from '../lib/workflow';
 import {
   ArrowRightIcon,
   CheckCircleIcon,
@@ -199,7 +199,7 @@ export function WorkflowPanel({ envelope }: { envelope: ActionCardEnvelopeV1 }) 
                         <XCircleIcon className="check-bad" size={14} />
                       )}
                       <span>
-                        <strong>{d.allowed ? 'Allowed' : 'Blocked'}</strong> · {d.action}: {d.reason}
+                        <strong>{d.allowed ? 'Done' : 'Not done'}</strong> · {describeAction(d.action)} — {d.reason}
                       </span>
                     </li>
                   ))}
