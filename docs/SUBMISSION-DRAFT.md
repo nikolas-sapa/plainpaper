@@ -86,7 +86,7 @@ TypeScript, React 19, Vite, Node.js (native TS), Fireworks AI / Nexus (open-weig
 | Prompt-injection defense | `docs/SECURITY-HOSTILE-DOCUMENTS.md`, evaluation results | unit + mock |
 | Malformed model output rejected | `npm run evaluate` (`Malformed output` check) and `tests/live.test.ts` | mock + unit |
 | Accessibility | `docs/ACCESSIBILITY-TEST-NOTES.md` and `evaluation/a11y/`; real screen-reader pass _pending #27_ | automated + manual keyboard |
-| Privacy / data path | `docs/DATA-PATH-REVIEW.md` | review |
+| Privacy / data path | `docs/LIVE-RUNTIME.md` (current live browser path); `docs/DATA-PATH-REVIEW.md` (historical sample-only review) | review |
 | Fixtures are synthetic | `samples/FIXTURES.md` | review |
 | Cost, routing, and latency to response headers | `evaluation/nexus/matrix-live.md`; small synthetic CLI sample only | live CLI |
 | Per-builder Nexus usage | _pending #25_ | owner-private |
