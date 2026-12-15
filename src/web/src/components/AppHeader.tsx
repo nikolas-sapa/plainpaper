@@ -64,7 +64,7 @@ export function AppHeader({ prefs, onHome }: { prefs: DisplayPrefs; onHome: () =
             </button>
             {open ? (
               <div ref={panelRef} id={`${id}-display`} className="popover" role="group" aria-label="Display settings">
-                <p className="popover-label">Display</p>
+                <div className="popover-label">Display</div>
                 <button
                   type="button"
                   role="switch"
