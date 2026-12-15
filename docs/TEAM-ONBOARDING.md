@@ -12,7 +12,9 @@ The submission must be understandable to a non-technical judge in under two minu
 
 - Deadline: **Dec 21, 2026 07:59 UTC / 09:59 Athens**.
 - Public GitHub repo required.
-- Demo video must be human-recorded. AI-generated video/voice is prohibited.
+- Demo video must be human-recorded. No AI-generated video/voice — a team
+  choice, not an event rule; the official rules recheck found none (see
+  `docs/research/VIDEO-REQUIREMENTS-2026-12-15.md`).
 - Every builder must show real Nexus usage from their own registered account.
 - Judges can reproduce or inspect the repo. Documentation is scored.
 - Failure handling is explicitly inside technical execution.

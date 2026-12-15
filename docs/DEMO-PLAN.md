@@ -6,7 +6,8 @@ The video is a transformation arc, not a feature tour.
 
 - Human-recorded.
 - One-take performable by a non-technical narrator.
-- No AI-generated narration or video.
+- No AI-generated narration or video (team choice; no event rule found — see
+  `docs/research/VIDEO-REQUIREMENTS-2026-12-15.md`).
 - Must end with: “My favorite feature about Fireworks Nexus is…” followed by a concrete build example.
 - Final video length/caption requirements must be rechecked before recording because some submission specs were pending during research.
 
