@@ -1,0 +1,679 @@
+/* Components. */
+
+/* ---------- Shell ---------- */
+
+.app-header {
+  border-bottom: 2px solid var(--border-strong);
+  background: var(--bg-raised);
+}
+
+.app-header-inner {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.brand-name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: 0;
+}
+
+.brand-tag {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.display-toggles {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Toggle: a real pressed/released state, text label included. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--border-strong);
+  border-radius: 0.6rem;
+  background: var(--bg);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  min-height: 44px;
+  transition: transform 140ms var(--ease-out), background-color 140ms ease;
+}
+
+.toggle:active {
+  transform: scale(0.97);
+}
+
+.toggle[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.app-main {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+}
+
+.app-footer {
+  border-top: 2px solid var(--border-strong);
+  background: var(--bg-raised);
+}
+
+.app-footer-inner {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: var(--space-5);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  min-height: 48px;
+  border-radius: 0.6rem;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 700;
+  font-size: var(--text-base);
+  transition: transform 140ms var(--ease-out);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--bg-raised);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+/* ---------- Intake ---------- */
+
+.intake {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.intake-lead {
+  font-size: var(--text-lg);
+  max-width: 40rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.field textarea {
+  width: 100%;
+  min-height: 11rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg-raised);
+  border: 2px solid var(--border-strong);
+  border-radius: 0.6rem;
+  padding: var(--space-4);
+  resize: vertical;
+}
+
+.field .hint {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  margin: var(--space-2) 0 0;
+}
+
+.intake-actions {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.samples {
+  border: 2px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--bg-raised);
+  padding: var(--space-5);
+}
+
+.samples h2 {
+  font-size: var(--text-lg);
+}
+
+.sample-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sample-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--space-4);
+  min-height: 44px;
+  border: 2px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--bg);
+  transition: transform 140ms var(--ease-out), border-color 140ms ease;
+}
+
+.sample-btn:active {
+  transform: scale(0.98);
+}
+
+.sample-title {
+  display: block;
+  font-weight: 700;
+}
+
+.sample-blurb {
+  display: block;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  margin-top: var(--space-1);
+}
+
+/* ---------- Processing ---------- */
+
+.processing {
+  max-width: 34rem;
+}
+
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid transparent;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.step[data-state='active'] {
+  color: var(--ink);
+  font-weight: 700;
+  border-left-color: var(--primary);
+}
+
+.step[data-state='done'] {
+  color: var(--ink-muted);
+}
+
+.step-marker {
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Spinner: small, fast — perceived speed. Reduced motion handled in base.css. */
+.spinner {
+  width: 1.15em;
+  height: 1.15em;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Result layout ---------- */
+
+.result-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 56rem) {
+  .result-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}
+
+.result-actions {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+/* ---------- Action card ---------- */
+
+.card {
+  background: var(--bg-raised);
+  border: 2px solid var(--border-strong);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  display: grid;
+  gap: 0;
+}
+
+.card-section {
+  padding: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.card-section:first-child {
+  border-top: 0;
+}
+
+.card-section > h2 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+}
+
+/* Section entrances: quick, quiet, non-blocking. */
+.card-section {
+  animation: rise 240ms var(--ease-out) both;
+}
+
+.card-section:nth-child(1) { animation-delay: 0ms; }
+.card-section:nth-child(2) { animation-delay: 45ms; }
+.card-section:nth-child(3) { animation-delay: 90ms; }
+.card-section:nth-child(4) { animation-delay: 135ms; }
+.card-section:nth-child(5) { animation-delay: 180ms; }
+.card-section:nth-child(6) { animation-delay: 225ms; }
+.card-section:nth-child(7) { animation-delay: 270ms; }
+.card-section:nth-child(8) { animation-delay: 315ms; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.urgency {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  border-left: 6px solid;
+  padding: var(--space-4) var(--space-5);
+}
+
+.urgency[data-urgency='act_now'] {
+  border-color: var(--urgent);
+  background: var(--urgent-bg);
+}
+
+.urgency[data-urgency='act_soon'] {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+}
+
+.urgency[data-urgency='review'] {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.urgency[data-urgency='file_only'],
+.urgency[data-urgency='unknown'] {
+  border-color: var(--border-strong);
+  background: var(--neutral-badge-bg);
+}
+
+.injection-warning {
+  background: var(--warn-bg);
+  border-top: 4px solid var(--warn);
+}
+
+.review-warning {
+  background: var(--urgent-bg);
+  border-top: 4px solid var(--urgent);
+}
+
+.injection-warning code,
+.review-warning code {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+.urgency-icon {
+  flex: none;
+  margin-top: 0.15em;
+}
+
+.urgency-text {
+  margin: 0;
+  font-weight: 700;
+}
+
+.urgency-sub {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.summary {
+  font-size: var(--text-lg);
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+}
+
+.fact + .fact {
+  border-top: 1px solid var(--border);
+}
+
+.fact-label {
+  font-weight: 700;
+  min-width: 9em;
+}
+
+.fact-value {
+  margin: 0;
+}
+
+.evidence-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: none;
+  border: 2px solid var(--border-strong);
+  border-radius: 999px;
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  min-height: 44px;
+  transition: transform 140ms var(--ease-out), background-color 140ms ease;
+}
+
+.evidence-btn:active {
+  transform: scale(0.97);
+}
+
+.evidence-btn[data-verified='false'] {
+  border-style: dashed;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 2px solid;
+  border-radius: 999px;
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.badge-verified {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok);
+}
+
+.badge-unverified {
+  background: var(--neutral-badge-bg);
+  border-color: var(--border-strong);
+  color: var(--neutral-badge-ink);
+}
+
+.do-not {
+  color: var(--urgent);
+  font-weight: 700;
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.do-not li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.consequence {
+  border: 2px solid var(--urgent);
+  border-radius: 0.6rem;
+  background: var(--urgent-bg);
+  padding: var(--space-4);
+  margin: 0;
+  font-weight: 700;
+}
+
+.uncertainty {
+  border: 2px dashed var(--border-strong);
+  border-radius: 0.6rem;
+  padding: var(--space-4);
+}
+
+.uncertainty + .uncertainty {
+  margin-top: var(--space-3);
+}
+
+.uncertainty-text {
+  margin: 0;
+  font-weight: 700;
+}
+
+.uncertainty-suggestion {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-muted);
+}
+
+.plain-list {
+  margin: 0;
+}
+
+/* ---------- Source document ---------- */
+
+.source {
+  background: var(--bg-raised);
+  border: 2px solid var(--border-strong);
+  border-radius: 0.8rem;
+}
+
+/* Keep the letter beside the card while the card is scrolled, so the
+   highlighted line is visible the moment a fact is selected. */
+@media (min-width: 56rem) {
+  .source {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+.source-header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+  align-items: center;
+}
+
+.source-title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.source-body {
+  padding: var(--space-5);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-size: var(--text-sm);
+  max-height: 70vh;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.source-body mark {
+  background: var(--evidence-bg);
+  color: inherit;
+  border-radius: 2px;
+  box-shadow: inset 0 -2px 0 var(--evidence-underline);
+  transition: background-color 180ms var(--ease-out);
+}
+
+.source-body mark[data-active='true'] {
+  background: var(--evidence-active-bg);
+  color: var(--evidence-active-ink);
+  font-weight: 700;
+}
+
+/* Sticky scroll offset so focused evidence is never hidden under the header. */
+:root {
+  scroll-padding-top: var(--space-6);
+}
+
+/* ---------- Export gate ---------- */
+
+.export-gate {
+  background: var(--bg-raised);
+  border: 2px solid var(--border-strong);
+  border-radius: 0.8rem;
+  margin-top: var(--space-5);
+}
+
+.check-label {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  font-weight: 700;
+  max-width: 34rem;
+  cursor: pointer;
+}
+
+.check-label input[type='checkbox'] {
+  width: 1.4em;
+  height: 1.4em;
+  margin: 0.1em 0 0;
+  flex: none;
+  accent-color: var(--primary);
+}
+
+.export-text {
+  width: 100%;
+  min-height: 12rem;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 2px solid var(--border-strong);
+  border-radius: 0.6rem;
+  padding: var(--space-4);
+  resize: vertical;
+}
+
+/* ---------- Failure state ---------- */
+
+.failure {
+  max-width: 40rem;
+  border: 3px solid var(--warn);
+  border-radius: 0.8rem;
+  background: var(--bg-raised);
+  padding: var(--space-6);
+}
+
+.failure[data-failure='needs_better_scan'] {
+  border-color: var(--warn);
+}
+
+.failure[data-failure='conflicting_information'] {
+  border-color: var(--urgent);
+}
+
+.failure[data-failure='needs_human_review'] {
+  border-color: var(--border-strong);
+}
+
+.failure-head {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.failure-title {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.failure-message {
+  font-size: var(--text-lg);
+}
+
+.recovery {
+  margin-top: var(--space-5);
+}
+
+.recovery li {
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- Live regions ---------- */
+
+.announcement {
+  /* Visible to sighted users too: the evidence jump is a state change worth
+     confirming for everyone, not just screen-reader users. */
+  background: var(--neutral-badge-bg);
+  border-left: 4px solid var(--primary);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 0 0.6rem 0.6rem 0;
+  font-size: var(--text-sm);
+  margin: 0 0 var(--space-4);
+}
