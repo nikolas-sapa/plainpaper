@@ -1,108 +1,158 @@
-/* Design tokens. PlainPaper Access.
-   Light "paper" theme by default; high-contrast theme via [data-contrast="high"]
-   on <html>; large text via [data-textsize="large"]. All meaning-bearing
-   colors are paired with text labels in the UI — no color-only meaning. */
+/* PlainPaper design tokens.
+   Neutral zinc scale, one accent, quiet 1px borders. Status colors are always
+   paired with an icon and a text label — never color alone.
+   Themes: default light; [data-contrast='high'] on <html>; text scale via
+   [data-textsize='large'] (all sizes are rem, so the whole UI scales). */
 
 :root {
-  /* Type. Base is 18px, larger than the 16px norm: the primary audience
-     includes low-vision and low-literacy readers. */
-  --font-text: 'Atkinson Hyperlegible', -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
-  --text-base: 1.125rem; /* 18px */
-  --text-sm: 1rem;
-  --text-lg: 1.375rem;
-  --text-xl: 1.625rem;
-  --text-2xl: 2rem;
-  --leading: 1.6;
+  color-scheme: light;
 
-  /* Spacing */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
+  /* Type */
+  --font-sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
-  /* Light paper palette */
-  --bg: #f7f5f0;
-  --bg-raised: #fffdf9;
-  --ink: #21201c;
-  --ink-muted: #57534a;
-  --ink-faint: #6e675c;
-  --border: #c9c2b4;
-  --border-strong: #8a8271;
+  --root-size: 16px;
+  --text-xs: 0.75rem;   /* 12 */
+  --text-sm: 0.8125rem; /* 13 */
+  --text-base: 0.9375rem; /* 15 */
+  --text-md: 1rem;      /* 16 */
+  --text-lg: 1.125rem;  /* 18 */
+  --text-xl: 1.375rem;  /* 22 */
+  --text-2xl: 1.75rem;  /* 28 */
+  --text-3xl: 2.375rem; /* 38 */
 
-  --primary: #1e40af; /* interactive blue, 8.3:1 on --bg-raised */
-  --primary-ink: #ffffff;
-  --primary-visited: #4623a8;
+  /* Space (4px grid) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+  --s-16: 4rem;
 
-  --ok: #14532d;        /* verified: deep green */
-  --ok-bg: #e7f3ea;
-  --ok-border: #14532d;
-  --warn: #8a2d0f;      /* act-soon: burnt orange, 6.4:1 */
-  --warn-bg: #fdeee2;
-  --warn-border: #8a2d0f;
-  --urgent: #9f1d1d;    /* act-now / do-not: deep red */
-  --urgent-bg: #fbe9e9;
-  --urgent-border: #9f1d1d;
-  --neutral-badge-bg: #efede6;
-  --neutral-badge-ink: #3d3931;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
 
-  /* Evidence highlight in the source document */
-  --evidence-bg: #fff3c2;
-  --evidence-active-bg: #ffd84d;
-  --evidence-active-ink: #21201c;
-  --evidence-underline: #8a6d00;
+  /* Neutrals */
+  --canvas: #f6f6f7;
+  --surface: #ffffff;
+  --surface-sunken: #fafafa;
+  --surface-hover: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text: #18181b;
+  --text-2: #52525b;
+  --text-3: #6b6b74;
 
-  /* Focus. Visible on every interactive element, both themes. */
-  --focus-ring: #1e40af;
-  --focus-offset: 3px;
+  /* Accent: ink blue. Used for focus, links, and active evidence. */
+  --accent: #2348d8;
+  --accent-hover: #1c3bb8;
+  --accent-soft: #eef2ff;
+  --accent-border: #c7d2fe;
 
-  /* Motion. Used sparingly: this is a trust tool, not a toy. */
+  /* Primary action: near-black. */
+  --primary: #18181b;
+  --primary-hover: #27272a;
+  --on-primary: #ffffff;
+
+  /* Status */
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --danger-border: #fecdca;
+  --warning: #a15c07;
+  --warning-soft: #fffaeb;
+  --warning-border: #fedf89;
+  --info: #2348d8;
+  --info-soft: #eef2ff;
+  --info-border: #c7d2fe;
+  --success: #067647;
+  --success-soft: #ecfdf3;
+  --success-border: #abefc6;
+  --neutral: #3f3f46;
+  --neutral-soft: #f4f4f5;
+  --neutral-border: #e4e4e7;
+
+  /* Evidence highlights in the original letter */
+  --mark: rgba(250, 204, 21, 0.22);
+  --mark-line: rgba(202, 138, 4, 0.75);
+  --mark-active: #fde047;
+  --mark-active-line: #b45309;
+  --mark-active-text: #18181b;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 4px 8px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.04);
+  --shadow-paper: 0 1px 2px rgba(16, 24, 40, 0.06), 0 12px 32px -12px rgba(16, 24, 40, 0.18);
+
+  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+
+  /* Motion: quiet. This is a trust tool. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-}
+  --dur-fast: 120ms;
+  --dur: 180ms;
 
-/* High-contrast theme: black on white's inverse, yellow evidence, blue links.
-   Every pair here exceeds 7:1. */
-[data-contrast='high'] {
-  --bg: #000000;
-  --bg-raised: #0a0a0a;
-  --ink: #ffffff;
-  --ink-muted: #f0eee9;
-  --ink-faint: #d8d4cc;
-  --border: #ffffff;
-  --border-strong: #ffffff;
-
-  --primary: #a9c7ff;
-  --primary-ink: #000000;
-  --primary-visited: #d0bcff;
-
-  --ok: #9ae6b4;
-  --ok-bg: #00240f;
-  --ok-border: #9ae6b4;
-  --warn: #ffd8a8;
-  --warn-bg: #2d1600;
-  --warn-border: #ffd8a8;
-  --urgent: #ffb4b4;
-  --urgent-bg: #2d0000;
-  --urgent-border: #ffb4b4;
-  --neutral-badge-bg: #1a1a1a;
-  --neutral-badge-ink: #ffffff;
-
-  --evidence-bg: #4d4400;
-  --evidence-active-bg: #ffd400;
-  --evidence-active-ink: #000000;
-  --evidence-underline: #ffd400;
-
-  --focus-ring: #ffd400;
+  --header-h: 3.5rem;
 }
 
 [data-textsize='large'] {
-  --text-base: 1.45rem;
-  --text-sm: 1.3rem;
-  --text-lg: 1.7rem;
-  --text-xl: 1.95rem;
-  --text-2xl: 2.35rem;
+  --root-size: 19px;
+}
+
+/* High contrast: pure black/white, every pair above 7:1, borders visible. */
+[data-contrast='high'] {
+  color-scheme: dark;
+  --canvas: #000000;
+  --surface: #0b0b0c;
+  --surface-sunken: #000000;
+  --surface-hover: #1c1c1f;
+  --border: #a1a1aa;
+  --border-strong: #ffffff;
+  --text: #ffffff;
+  --text-2: #f4f4f5;
+  --text-3: #e4e4e7;
+
+  --accent: #9db4ff;
+  --accent-hover: #c2d0ff;
+  --accent-soft: #0e1a4a;
+  --accent-border: #9db4ff;
+
+  --primary: #ffffff;
+  --primary-hover: #e4e4e7;
+  --on-primary: #000000;
+
+  --danger: #ffb4ab;
+  --danger-soft: #2a0705;
+  --danger-border: #ffb4ab;
+  --warning: #ffd88a;
+  --warning-soft: #261a00;
+  --warning-border: #ffd88a;
+  --info: #9db4ff;
+  --info-soft: #0e1a4a;
+  --info-border: #9db4ff;
+  --success: #8ff0b4;
+  --success-soft: #00210f;
+  --success-border: #8ff0b4;
+  --neutral: #ffffff;
+  --neutral-soft: #1c1c1f;
+  --neutral-border: #a1a1aa;
+
+  --mark: rgba(255, 214, 0, 0.28);
+  --mark-line: #ffd600;
+  --mark-active: #ffd600;
+  --mark-active-line: #ffd600;
+  --mark-active-text: #000000;
+
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-paper: none;
+
+  --focus: 0 0 0 2px #000000, 0 0 0 4px #ffd600;
 }

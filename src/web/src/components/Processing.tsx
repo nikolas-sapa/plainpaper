@@ -1,49 +1,54 @@
-import { useEffect, useState } from 'react';
 import { EXTRACT_STEPS, type ExtractStep } from '../lib/extract';
-import { CheckIcon } from './icons';
+import { CheckCircleIcon, CircleDashedIcon } from './icons';
 
 /**
- * Processing state. The visible step list is also the accessible status:
- * one polite live region announces each step once, never a stream of noise.
+ * Processing state. The step list is visual; one polite live region announces
+ * the current step once per change.
  */
 export function Processing({ step }: { step: ExtractStep['id'] }) {
-  const [announcement, setAnnouncement] = useState<string>(EXTRACT_STEPS[0].label);
-
-  useEffect(() => {
-    const current = EXTRACT_STEPS.find((s) => s.id === step);
-    if (current && current.id !== 'done') setAnnouncement(current.label);
-  }, [step]);
-
+  const visible = EXTRACT_STEPS.filter((s) => s.id !== 'done');
   const currentIndex = EXTRACT_STEPS.findIndex((s) => s.id === step);
+  const progress = Math.min(1, (currentIndex + 1) / visible.length);
+  const current = EXTRACT_STEPS[currentIndex];
 
   return (
-    <section className="processing" aria-labelledby="processing-title">
-      <h1 id="processing-title" data-view-heading tabIndex={-1} style={{ outline: 'none' }}>
-        Reading your letter
-      </h1>
-      <p className="intake-lead">
-        This takes a few seconds. Every fact is checked against the original text before it is
-        shown to you.
-      </p>
-      <p className="sr-only" role="status" aria-live="polite">
-        {announcement}
-      </p>
-      <ol className="step-list" aria-hidden="false">
-        {EXTRACT_STEPS.filter((s) => s.id !== 'done').map((s, index) => {
-          const state =
-            currentIndex > index ? 'done' : currentIndex === index ? 'active' : 'pending';
-          return (
-            <li key={s.id} className="step" data-state={state}>
-              <span className="step-marker">
-                {state === 'done' ? <CheckIcon /> : state === 'active' ? <span className="spinner" /> : null}
-              </span>
-              <span>{s.label}</span>
-              {state === 'active' ? <span className="sr-only"> — in progress</span> : null}
-              {state === 'done' ? <span className="sr-only"> — finished</span> : null}
-            </li>
-          );
-        })}
-      </ol>
-    </section>
+    <div className="page">
+      <section className="panel processing enter" aria-labelledby="processing-title">
+        <div className="progress" aria-hidden="true">
+          <div className="progress-bar" style={{ transform: `scaleX(${progress})` }} />
+        </div>
+        <div className="processing-body">
+          <h1 id="processing-title" className="processing-title" data-view-heading tabIndex={-1}>
+            Reading your letter
+          </h1>
+          <p className="processing-lead">
+            Each fact is checked against the original text before you see it.
+          </p>
+          <p className="sr-only" role="status" aria-live="polite">
+            {current && current.id !== 'done' ? current.label : ''}
+          </p>
+          <ol className="step-list">
+            {visible.map((s, index) => {
+              const state = currentIndex > index ? 'done' : currentIndex === index ? 'active' : 'pending';
+              return (
+                <li key={s.id} className="step" data-state={state}>
+                  {state === 'done' ? (
+                    <CheckCircleIcon size={16} />
+                  ) : state === 'active' ? (
+                    <span className="spinner" aria-hidden="true" />
+                  ) : (
+                    <CircleDashedIcon size={16} />
+                  )}
+                  <span>{s.label}</span>
+                  <span className="sr-only">
+                    {state === 'done' ? ' — finished' : state === 'active' ? ' — in progress' : ' — waiting'}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -1,112 +1,204 @@
-import { useRef, useState } from 'react';
-import type { ChangeEvent, FormEvent } from 'react';
+import { useState } from 'react';
+import type { ChangeEvent, DragEvent, FormEvent, KeyboardEvent } from 'react';
 import { FIXTURES } from '../lib/fixtures';
-import { ClipboardIcon, UploadIcon } from './icons';
+import { AlertTriangleIcon, ArrowRightIcon, CheckIcon, LockIcon, UploadIcon } from './icons';
 
 interface IntakeProps {
   onText: (text: string) => void;
   onFixture: (fixtureId: string) => void;
 }
 
+type Fixture = (typeof FIXTURES)[number];
+
+/** Outcome tag for a sample, derived from its expected result — never hand-labeled. */
+function outcomeOf(f: Fixture): { label: string; tone: 'success' | 'warning' | 'danger' } {
+  if (f.expect?.injection) return { label: 'Hostile text', tone: 'danger' };
+  if (f.result.kind === 'failure') return { label: 'Refuses to guess', tone: 'warning' };
+  return { label: 'Full action card', tone: 'success' };
+}
+
+const GROUPS = [
+  { tone: 'success', title: 'Complete action cards', note: 'Clear letters, every fact traced to its line.' },
+  {
+    tone: 'warning',
+    title: 'Safe refusals',
+    note: 'Damaged or contradictory letters. PlainPaper stops instead of guessing.',
+  },
+  {
+    tone: 'danger',
+    title: 'Hostile documents',
+    note: 'Letters that try to instruct the AI. Flagged, never obeyed.',
+  },
+] as const;
+
+const LANG_LABEL = { en: 'English', el: 'Greek', other: 'Unknown' } as const;
+
 /**
- * Intake: paste text, choose a text file, or pick a sample letter.
- * PDF and photo intake arrive with the live extraction pipeline; this demo
+ * Intake: one composer (paste or drop a text file) and a grid of synthetic
+ * sample letters. PDF and photo intake arrive with the live pipeline; this
  * build says so instead of pretending.
  */
 export function Intake({ onText, onFixture }: IntakeProps) {
   const [text, setText] = useState('');
+  const [drag, setDrag] = useState(false);
   const [fileMessage, setFileMessage] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const canSubmit = text.trim().length > 0;
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (text.trim().length > 0) onText(text);
+    if (canSubmit) onText(text);
   }
 
-  function onFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = '';
+  function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey) && canSubmit) {
+      event.preventDefault();
+      onText(text);
+    }
+  }
+
+  function readFile(file: File | undefined) {
     if (!file) return;
     setFileMessage(null);
     const isText = file.type.startsWith('text/') || /\.(txt|md)$/i.test(file.name);
     if (!isText) {
       setFileMessage(
-        `“${file.name}” is not a text file. This demo build reads pasted text and the sample letters. PDF and photo intake is proven by the local intake receipt (evaluation/intake/), not in the browser.`,
+        `“${file.name}” isn’t a text file. This demo reads pasted text and .txt files; PDF and photo reading is proven separately in evaluation/intake/.`,
       );
       return;
     }
     file.text().then((content) => {
       setText(content);
-      onText(content);
+      setFileMessage(null);
     });
   }
 
+  function onFile(event: ChangeEvent<HTMLInputElement>) {
+    readFile(event.target.files?.[0]);
+    event.target.value = '';
+  }
+
+  function onDrop(event: DragEvent) {
+    event.preventDefault();
+    setDrag(false);
+    readFile(event.dataTransfer.files?.[0]);
+  }
+
   return (
-    <section className="intake" aria-labelledby="intake-title">
-      <div>
-        <h1 id="intake-title" data-view-heading tabIndex={-1} style={{ outline: 'none' }}>
-          What does this letter actually say?
-        </h1>
-        <p className="intake-lead">
-          Put in an official letter — insurance, tax, hospital, landlord, government — and get a
-          plain-language card that tells you what it is, what to do, and by when. Every fact shows
-          the line it came from, and anything that cannot be checked is labeled, not guessed.
-        </p>
-      </div>
-
-      <form className="field" onSubmit={submit}>
-        <label htmlFor="letter-text">Paste the letter text</label>
-        <textarea
-          id="letter-text"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Copy the letter here…"
-        />
-        <p className="hint">
-          Nothing you paste is saved or sent. In this demo, only the sample letters can be checked;
-          photo and PDF reading arrive with the live extraction pipeline.
-        </p>
-        <div className="intake-actions" style={{ marginTop: '1rem' }}>
-          <button type="submit" className="btn" disabled={text.trim().length === 0}>
-            <ClipboardIcon /> Read this letter
-          </button>
-          <div className="file-field">
-            <label htmlFor="letter-file">
-              <UploadIcon /> Or upload a text file
-            </label>
-            <input
-              ref={fileRef}
-              id="letter-file"
-              type="file"
-              accept=".txt,.md,text/plain"
-              onChange={onFile}
-            />
-          </div>
-        </div>
-        {fileMessage ? (
-          <p className="announcement" role="status">
-            {fileMessage}
+    <div className="page enter">
+      <div className="intake-top">
+        <section className="hero" aria-labelledby="intake-title">
+          <span className="badge">English and Greek letters</span>
+          <h1 id="intake-title" className="hero-title" data-view-heading tabIndex={-1}>
+            Understand an official letter, and know exactly what to do next.
+          </h1>
+          <p className="hero-lead">
+            Paste a letter from an insurer, tax office, hospital, or landlord. PlainPaper explains it in plain
+            language, links every fact to the line it came from, and says so when it can’t be sure.
           </p>
-        ) : null}
-      </form>
-
-      <div className="samples">
-        <h2 id="samples-title">Or try a sample letter</h2>
-        <p>
-          Six synthetic letters — safe, fictional, made for testing. Each one shows a different
-          situation, including the ones where PlainPaper refuses to guess.
-        </p>
-        <ul className="sample-list" aria-labelledby="samples-title">
-          {FIXTURES.map((f) => (
-            <li key={f.id}>
-              <button type="button" className="sample-btn" onClick={() => onFixture(f.id)}>
-                <span className="sample-title">{f.title}</span>
-                <span className="sample-blurb">{f.blurb}</span>
-              </button>
+          <ul className="promises">
+            <li>
+              <CheckIcon /> Every fact linked to its source
             </li>
-          ))}
-        </ul>
+            <li>
+              <CheckIcon /> Refuses to guess unclear dates
+            </li>
+            <li>
+              <CheckIcon /> Keyboard and screen-reader ready
+            </li>
+          </ul>
+        </section>
+
+        <form onSubmit={submit} aria-label="Check a letter">
+          <div
+            className="panel composer"
+            data-drag={drag}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDrag(true);
+            }}
+            onDragLeave={() => setDrag(false)}
+            onDrop={onDrop}
+          >
+            <div className="composer-head">
+              <label htmlFor="letter-text" className="label">
+                Your letter
+              </label>
+              <span className="subtle">Plain text · English or Greek</span>
+            </div>
+            <textarea
+              id="letter-text"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={onKeyDown}
+              placeholder="Paste the full text of the letter here, or drop a .txt file…"
+              aria-describedby="letter-privacy"
+            />
+            <div className="composer-footer">
+              <p className="composer-meta" id="letter-privacy">
+                <LockIcon size={14} /> Stays on this device
+              </p>
+              <div className="composer-actions">
+                <label className="btn btn--ghost file-trigger">
+                  <UploadIcon /> Upload .txt
+                  <input type="file" accept=".txt,.md,text/plain" onChange={onFile} />
+                </label>
+                <button type="submit" className="btn btn--primary" disabled={!canSubmit}>
+                  Explain this letter
+                  <span className="kbd" aria-hidden="true">
+                    ⌘↵
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+          {fileMessage ? (
+            <p className="notice" role="status">
+              <AlertTriangleIcon size={14} /> {fileMessage}
+            </p>
+          ) : null}
+        </form>
       </div>
-    </section>
+
+      <section className="section" aria-labelledby="samples-title">
+        <div className="section-head">
+          <h2 id="samples-title" className="section-title">
+            Or try a sample letter
+          </h2>
+          <p className="subtle">Fictional documents — no real people or companies.</p>
+        </div>
+        <div className="sample-groups">
+          {GROUPS.map((group) => {
+            const items = FIXTURES.filter((f) => outcomeOf(f).tone === group.tone);
+            if (items.length === 0) return null;
+            return (
+              <div key={group.tone} className="sample-group">
+                <div className="sample-group-head">
+                  <h3 className="sample-group-title">{group.title}</h3>
+                  <p className="subtle">{group.note}</p>
+                </div>
+                <ul className="sample-grid">
+                  {items.map((f) => {
+                    return (
+                      <li key={f.id}>
+                        <button type="button" className="sample-card" onClick={() => onFixture(f.id)}>
+                          <span className="sample-top">
+                            <span className="sample-tags">
+                              <span className="badge">{LANG_LABEL[f.source.language]}</span>
+                            </span>
+                            <ArrowRightIcon className="sample-go" />
+                          </span>
+                          <span className="sample-title">{f.title}</span>
+                          <span className="sample-blurb">{f.blurb}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
   );
 }

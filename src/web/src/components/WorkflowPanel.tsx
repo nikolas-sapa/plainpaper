@@ -2,6 +2,17 @@ import { useId, useMemo, useState } from 'react';
 import type { ActionCardEnvelopeV1 } from '../lib/contract';
 import type { WorkflowReceipt } from '../lib/workflow';
 import { MOCK_APPEAL_PORTAL, planFromEnvelope, runWorkflow } from '../lib/workflow';
+import {
+  ArrowRightIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
+  LockIcon,
+  PenIcon,
+  HighlighterIcon,
+  ShieldAlertIcon,
+  ShieldCheckIcon,
+  XCircleIcon,
+} from './icons';
 
 /**
  * Guided appeal draft on a local mock portal (issues #16, #17).
@@ -19,9 +30,14 @@ export function WorkflowPanel({ envelope }: { envelope: ActionCardEnvelopeV1 }) 
 
   if (!envelope.workflow.eligible || !plan) {
     return (
-      <section className="card-section" aria-labelledby={`${id}-h`} style={{ marginTop: '1.5rem' }}>
-        <h2 id={`${id}-h`}>Next step</h2>
-        <p>{envelope.workflow.reason}</p>
+      <section className="panel" aria-labelledby={`${id}-h`}>
+        <header className="panel-head">
+          <h2 id={`${id}-h`} className="panel-title">
+            <PenIcon /> Next step
+          </h2>
+          <span className="badge">Not available for this letter</span>
+        </header>
+        <p className="panel-body muted">{envelope.workflow.reason}</p>
       </section>
     );
   }
@@ -44,42 +60,51 @@ export function WorkflowPanel({ envelope }: { envelope: ActionCardEnvelopeV1 }) 
     setReceipt(runWorkflow({ envelope, page: MOCK_APPEAL_PORTAL, approved, approve_submit: approveDraft }));
   }
 
-  return (
-    <section className="card-section" aria-labelledby={`${id}-h`} style={{ marginTop: '1.5rem' }}>
-      <h2 id={`${id}-h`}>Next step: draft your appeal</h2>
-      <p>{envelope.workflow.reason}</p>
-      <p className="hint">
-        This uses a practice form, not the real insurer’s website. PlainPaper never signs in, pays, or
-        presses submit.
-      </p>
+  const ready = receipt?.stop.reason === 'ready_for_human_submission';
 
-      {!open ? (
-        <button type="button" className="btn" onClick={start}>
-          Start a guided appeal draft
-        </button>
-      ) : (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            review();
-          }}
-        >
-          <ol>
+  return (
+    <section className="panel" aria-labelledby={`${id}-h`}>
+      <header className="panel-head">
+        <h2 id={`${id}-h`} className="panel-title">
+          <PenIcon /> Next step: draft your appeal
+        </h2>
+        <span className="badge">
+          <LockIcon size={12} /> Practice form
+        </span>
+      </header>
+
+      <div className="panel-body stack">
+        <p className="muted">{envelope.workflow.reason}</p>
+        <p className="subtle">
+          This fills a practice form, not the insurer’s real website. PlainPaper never signs in, pays, or
+          presses submit — you approve every value, and it stops before sending.
+        </p>
+
+        {!open ? (
+          <div className="actions">
+            <button type="button" className="btn btn--primary" onClick={start}>
+              Start guided draft <ArrowRightIcon />
+            </button>
+          </div>
+        ) : (
+          <form
+            className="stack enter"
+            onSubmit={(e) => {
+              e.preventDefault();
+              review();
+            }}
+          >
             {plan.fields.map((f) => {
               const inputId = `${id}-${f.field_id}`;
               return (
-                <li key={f.field_id} className="field" style={{ marginBottom: '1.25rem' }}>
-                  <label htmlFor={inputId}>
-                    {f.label}
-                    {f.required ? ' (required)' : ' (optional)'}
+                <div key={f.field_id} className="field wf-field">
+                  <label htmlFor={inputId} className="label">
+                    {f.label} <span className="subtle">{f.required ? '' : '(optional)'}</span>
                   </label>
-                  <p className="hint" id={`${inputId}-help`}>
-                    {f.help}
-                    {f.provenance === 'verified_source' ? ' Suggested from a line PlainPaper verified in your letter.' : ''}
-                  </p>
                   {f.field_id === 'reason' ? (
                     <textarea
                       id={inputId}
+                      className="textarea"
                       aria-describedby={`${inputId}-help`}
                       value={values[f.field_id] ?? ''}
                       onChange={(e) => setValues((v) => ({ ...v, [f.field_id]: e.target.value }))}
@@ -88,66 +113,108 @@ export function WorkflowPanel({ envelope }: { envelope: ActionCardEnvelopeV1 }) 
                     <input
                       id={inputId}
                       type="text"
+                      className="input"
                       aria-describedby={`${inputId}-help`}
                       value={values[f.field_id] ?? ''}
                       onChange={(e) => setValues((v) => ({ ...v, [f.field_id]: e.target.value }))}
-                      style={{ width: '100%', font: 'inherit', padding: '0.5rem' }}
                     />
                   )}
-                  <label className="check-label" style={{ display: 'block', marginTop: '0.5rem' }}>
+                  <p className="help" id={`${inputId}-help`}>
+                    {f.help}
+                    {f.provenance === 'verified_source' ? (
+                      <>
+                        {' '}
+                        <span className="badge badge--success" style={{ verticalAlign: 'middle' }}>
+                          <HighlighterIcon size={11} /> From a verified line in your letter
+                        </span>
+                      </>
+                    ) : null}
+                  </p>
+                  <label className="checkbox checkbox--sm">
                     <input
                       type="checkbox"
                       checked={approvedFields[f.field_id] ?? false}
                       onChange={(e) => setApprovedFields((a) => ({ ...a, [f.field_id]: e.target.checked }))}
-                      style={{ marginRight: '0.5rem' }}
                     />
                     I approve this value for “{f.label}”
                   </label>
-                </li>
+                </div>
               );
             })}
-          </ol>
-          <label className="check-label" style={{ display: 'block', fontWeight: 700, marginBottom: '1rem' }}>
-            <input
-              type="checkbox"
-              checked={approveDraft}
-              onChange={(e) => setApproveDraft(e.target.checked)}
-              style={{ marginRight: '0.5rem' }}
-            />
-            I have read the whole draft and approve it.
-          </label>
-          <div className="intake-actions">
-            <button type="submit" className="btn">
-              Check my draft
-            </button>
-            <button type="button" className="btn btn-secondary" onClick={() => setOpen(false)}>
-              Cancel and keep the card
-            </button>
-          </div>
-        </form>
-      )}
 
-      {receipt ? (
-        <div role="status" aria-live="polite" style={{ marginTop: '1.25rem' }}>
-          <h3>
-            {receipt.stop.reason === 'ready_for_human_submission' ? 'Your draft is ready — PlainPaper stops here' : 'Stopped safely'}
-          </h3>
-          <p className={receipt.stop.reason === 'ready_for_human_submission' ? undefined : 'consequence'}>
-            {receipt.stop.message}
-          </p>
-          <details>
-            <summary>Receipt (trace {receipt.trace_id})</summary>
-            <ul>
-              {receipt.decisions.map((d, i) => (
-                <li key={`${d.action}-${i}`}>
-                  {d.allowed ? 'Allowed' : 'Blocked'} — {d.action}: {d.reason}
-                </li>
-              ))}
-              <li>Submitted: no</li>
-            </ul>
-          </details>
-        </div>
-      ) : null}
+            <div className="callout">
+              <ShieldCheckIcon className="callout-icon" size={18} />
+              <label className="checkbox">
+                <input type="checkbox" checked={approveDraft} onChange={(e) => setApproveDraft(e.target.checked)} />
+                <span>
+                  <strong>I have read the whole draft and approve it.</strong>
+                  <span className="subtle" style={{ display: 'block' }}>
+                    PlainPaper will still stop before anything is sent. You submit it yourself.
+                  </span>
+                </span>
+              </label>
+            </div>
+
+            <div className="actions">
+              <button type="submit" className="btn btn--primary">
+                Check my draft
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={() => setOpen(false)}>
+                Cancel
+              </button>
+            </div>
+          </form>
+        )}
+
+        {receipt ? (
+          <div role="status" aria-live="polite" className="stack enter">
+            <div className={`callout ${ready ? 'callout--success' : 'callout--warning'}`}>
+              {ready ? (
+                <CheckCircleIcon className="callout-icon" size={18} />
+              ) : (
+                <ShieldAlertIcon className="callout-icon" size={18} />
+              )}
+              <div>
+                <h3 className="callout-title">
+                  {ready ? 'Your draft is ready — PlainPaper stops here' : 'Stopped safely'}
+                </h3>
+                <p className="callout-body">{receipt.stop.message}</p>
+              </div>
+            </div>
+            <details className="panel checks">
+              <summary>
+                <span className="panel-title">Receipt</span>
+                <span className="actions">
+                  <span className="subtle">Trace {receipt.trace_id}</span>
+                  <ChevronDownIcon className="chev" />
+                </span>
+              </summary>
+              <div className="checks-body">
+                <ul className="check-list">
+                  {receipt.decisions.map((d, i) => (
+                    <li key={`${d.action}-${i}`}>
+                      {d.allowed ? (
+                        <CheckCircleIcon className="check-ok" size={14} />
+                      ) : (
+                        <XCircleIcon className="check-bad" size={14} />
+                      )}
+                      <span>
+                        <strong>{d.allowed ? 'Allowed' : 'Blocked'}</strong> · {d.action}: {d.reason}
+                      </span>
+                    </li>
+                  ))}
+                  <li>
+                    <LockIcon className="check-ok" size={14} />
+                    <span>
+                      <strong>Submitted:</strong> no
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

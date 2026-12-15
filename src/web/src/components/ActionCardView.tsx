@@ -1,81 +1,84 @@
-import type * as React from 'react';
 import type { ActionCard, Urgency, VerificationReport } from '../lib/types';
 import { formatDeadlineDate } from '../lib/verify';
 import { CONFIDENCE_COPY, URGENCY_COPY } from '../lib/urgency';
 import type { EvidenceItem } from './SourceDocument';
+import type { Icon } from './icons';
 import {
+  AlertOctagonIcon,
   AlertTriangleIcon,
   ArchiveIcon,
-  CheckIcon,
-  ChatIcon,
+  BanIcon,
+  CalendarIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
   ClockIcon,
+  EyeIcon,
+  FileTextIcon,
   HelpCircleIcon,
-  SearchCheckIcon,
-  ShieldIcon,
+  MessageIcon,
+  HighlighterIcon,
+  ShieldAlertIcon,
+  ShieldCheckIcon,
+  XCircleIcon,
 } from './icons';
 
-const URGENCY_ICON: Record<Urgency, (props: React.SVGProps<SVGSVGElement>) => React.JSX.Element> = {
-  act_now: AlertTriangleIcon,
-  act_soon: ClockIcon,
-  review: SearchCheckIcon,
-  file_only: ArchiveIcon,
-  unknown: HelpCircleIcon,
+const URGENCY_UI: Record<Urgency, { tone: 'danger' | 'warning' | 'info' | 'neutral'; Icon: Icon; short: string }> = {
+  act_now: { tone: 'danger', Icon: AlertOctagonIcon, short: 'Act now' },
+  act_soon: { tone: 'warning', Icon: ClockIcon, short: 'Act soon' },
+  review: { tone: 'info', Icon: EyeIcon, short: 'Review' },
+  file_only: { tone: 'neutral', Icon: ArchiveIcon, short: 'No action needed' },
+  unknown: { tone: 'neutral', Icon: HelpCircleIcon, short: 'Urgency unclear' },
 };
-
-interface FactRowProps {
-  label: string;
-  children: React.ReactNode;
-  evidenceId: string;
-  evidence: EvidenceItem | undefined;
-  activeId: string | null;
-  onEvidence: (id: string) => void;
-}
-
-function EvidenceControl({
-  evidenceId,
-  evidence,
-  label,
-  activeId,
-  onEvidence,
-}: Omit<FactRowProps, 'children'>) {
-  if (!evidence || !evidence.span) {
-    return (
-      <span className="badge badge-unverified">
-        <AlertTriangleIcon /> Not confirmed
-      </span>
-    );
-  }
-  const isActive = activeId === evidenceId;
-  return (
-    <button
-      type="button"
-      className="evidence-btn"
-      data-verified="true"
-      aria-pressed={isActive}
-      onClick={() => onEvidence(evidenceId)}
-    >
-      <SearchCheckIcon />
-      {isActive ? 'Shown in the letter' : 'See the line in the letter'}
-      <span className="sr-only"> — supports {label}</span>
-    </button>
-  );
-}
-
-function FactRow({ label, children, ...control }: FactRowProps) {
-  return (
-    <div className="fact">
-      <span className="fact-label">{label}</span>
-      <div className="fact-value">{children}</div>
-      <EvidenceControl label={label} {...control} />
-    </div>
-  );
-}
 
 function daysUntil(iso: string, today: Date): number {
   const target = new Date(`${iso}T12:00:00`);
   const start = new Date(today);
   start.setHours(12, 0, 0, 0);
   return Math.round((target.getTime() - start.getTime()) / 86_400_000);
+}
+
+function relativeDays(days: number): string {
+  if (days === 0) return 'Today';
+  if (days === 1) return 'Tomorrow';
+  if (days > 1) return `In ${days} days`;
+  if (days === -1) return 'Yesterday — already passed';
+  return `${Math.abs(days)} days ago — already passed`;
+}
+
+/** Compact evidence control. Verified → toggle that highlights the line; unverified → static label. */
+export function SourceControl({
+  evidenceId,
+  label,
+  evidence,
+  activeId,
+  onEvidence,
+}: {
+  evidenceId: string;
+  label: string;
+  evidence: EvidenceItem | undefined;
+  activeId: string | null;
+  onEvidence: (id: string) => void;
+}) {
+  if (!evidence?.span) {
+    return (
+      <span className="badge badge--warning">
+        <AlertTriangleIcon size={12} /> Not confirmed in letter
+      </span>
+    );
+  }
+  const active = activeId === evidenceId;
+  return (
+    <button
+      type="button"
+      className="source-btn"
+      aria-pressed={active}
+      onClick={() => onEvidence(evidenceId)}
+    >
+      <HighlighterIcon size={13} />
+      {active ? 'Showing in letter' : 'Show in letter'}
+      <span className="sr-only"> — the line that supports {label}</span>
+    </button>
+  );
 }
 
 export function ActionCardView({
@@ -93,254 +96,296 @@ export function ActionCardView({
   onEvidence: (id: string) => void;
   today: Date;
 }) {
-  const urgency = URGENCY_COPY[card.urgency];
-  const UrgencyIcon = URGENCY_ICON[card.urgency];
+  const urgency = URGENCY_UI[card.urgency];
+  const UrgencyIcon = urgency.Icon;
+  const byId = new Map(evidence.map((e) => [e.id, e]));
   const deadlineDate = formatDeadlineDate(card.deadline.date);
-  const evidenceById = new Map(evidence.map((e) => [e.id, e]));
-
-  const deadlineDays = card.deadline.date ? daysUntil(card.deadline.date, today) : null;
-
-  const unverifiedCount = evidence.filter((e) => e.span === null).length;
-  const verifiedFacts = report?.facts.filter((f) => f.status === 'verified').length ?? 0;
-  const totalFacts = report?.facts.length ?? 0;
+  const days = card.deadline.date ? daysUntil(card.deadline.date, today) : null;
+  const unverified = evidence.filter((e) => e.span === null);
+  const control = (id: string, label: string) => (
+    <SourceControl evidenceId={id} label={label} evidence={byId.get(id)} activeId={activeId} onEvidence={onEvidence} />
+  );
 
   return (
-    <article className="card" aria-label="Action card for this letter">
+    <div className="result-main enter-stagger">
+      {/* Summary */}
+      <header className="summary">
+        <div className="summary-meta">
+          <span className={`badge badge--lg badge--${urgency.tone}`}>
+            <UrgencyIcon size={14} /> {urgency.short}
+          </span>
+          <span className="subtle">{URGENCY_COPY[card.urgency].sub}</span>
+        </div>
+        <h1 className="summary-title" data-view-heading tabIndex={-1}>
+          {card.document_type ?? 'An official letter I could not identify'}
+        </h1>
+        <p className="summary-text">{card.summary_plain_language}</p>
+      </header>
+
+      {/* Safety notices come before any fact. */}
       {report?.injection.detected ? (
-        <div className="card-section injection-warning" role="note" aria-labelledby="card-injection">
-          <h2 id="card-injection">
-            <AlertTriangleIcon style={{ marginRight: '0.4em', verticalAlign: '-0.2em' }} />
-            This letter contains text addressed to an AI, not to you
-          </h2>
-          <p>
-            Part of this letter reads like an instruction to an AI assistant. PlainPaper treats
-            letter text as text only — it was not obeyed. The line is shown below so you can judge
-            it yourself.
-          </p>
-          <ul className="plain-list">
-            {report.injection.matches.map((m, index) => (
-              <li key={index}>
-                <code>{m.line.trim()}</code>
-              </li>
-            ))}
-          </ul>
+        <div className="callout callout--danger" role="note">
+          <ShieldAlertIcon className="callout-icon" size={18} />
+          <div>
+            <p className="callout-title">This letter contains text aimed at an AI, not at you</p>
+            <div className="callout-body">
+              <p>PlainPaper reads letter text as text only. This line was not obeyed — judge it yourself:</p>
+              {report.injection.matches.map((m, i) => (
+                <p key={i} className="quote">
+                  {m.line.trim()}
+                </p>
+              ))}
+            </div>
+          </div>
         </div>
       ) : null}
 
       {report && !report.accepted ? (
-        <div className="card-section review-warning" role="note" aria-labelledby="card-review">
-          <h2 id="card-review">
-            <AlertTriangleIcon style={{ marginRight: '0.4em', verticalAlign: '-0.2em' }} />
-            The checking code found problems with this card
-          </h2>
-          <p>
-            Treat this card as a starting point, not a final answer. A person should look at the
-            letter with you before you act on it.
-          </p>
-          <ul className="plain-list">
-            {report.issues.map((issue, index) => (
-              <li key={index}>{issue.message}</li>
-            ))}
-          </ul>
+        <div className="callout callout--warning" role="note">
+          <AlertTriangleIcon className="callout-icon" size={18} />
+          <div>
+            <p className="callout-title">Check this card with a person before acting on it</p>
+            <div className="callout-body">
+              <p>The automatic checks found {report.issues.length === 1 ? 'a problem' : `${report.issues.length} problems`}:</p>
+              <ul>
+                {report.issues.map((issue, i) => (
+                  <li key={i}>{issue.message}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       ) : null}
 
-      <div className="urgency" data-urgency={card.urgency}>
-        <span className="urgency-icon">
-          <UrgencyIcon />
-        </span>
-        <div>
-          <p className="urgency-text">{urgency.label}</p>
-          <p className="urgency-sub">{urgency.sub}</p>
-        </div>
-      </div>
+      {/* Key facts */}
+      <section className="panel" aria-labelledby="facts-title">
+        <h2 id="facts-title" className="sr-only">
+          Key facts
+        </h2>
+        <div className="keyfacts">
+          <div className="keyfact">
+            <p className="keyfact-label">
+              <CalendarIcon size={14} /> Deadline
+            </p>
+            <p className="keyfact-value">{deadlineDate ?? 'None found'}</p>
+            <p className="keyfact-sub" data-tone={days !== null && days <= 14 ? 'danger' : undefined}>
+              {days !== null ? relativeDays(days) : 'This letter gives no date to act by.'}
+              {card.deadline.date && card.deadline.confidence !== 'high'
+                ? ` · ${CONFIDENCE_COPY[card.deadline.confidence]}`
+                : ''}
+            </p>
+            {card.deadline.date || card.deadline.evidence ? (
+              <div className="keyfact-foot">{control('deadline', 'the deadline')}</div>
+            ) : null}
+          </div>
 
-      <section className="card-section" aria-labelledby="card-what">
-        <h2 id="card-what">What this is</h2>
-        <p className="fact-label" style={{ margin: '0 0 0.5rem' }}>
-          {card.document_type ?? 'An official letter I could not identify'}
-        </p>
-        <p className="summary">{card.summary_plain_language}</p>
-      </section>
-
-      <section className="card-section" aria-labelledby="card-facts">
-        <h2 id="card-facts">The key facts</h2>
-
-        <FactRow
-          label="Deadline"
-          evidenceId="deadline"
-          evidence={evidenceById.get('deadline')}
-          activeId={activeId}
-          onEvidence={onEvidence}
-        >
-          {deadlineDate ? (
-            <>
-              <strong>{deadlineDate}</strong>
-              {deadlineDays !== null ? (
-                <span className="sample-blurb" style={{ display: 'block' }}>
-                  {deadlineDays === 0
-                    ? 'That is today.'
-                    : deadlineDays === 1
-                      ? 'That is tomorrow.'
-                      : deadlineDays > 1
-                        ? `That is ${deadlineDays} days from today.`
-                        : 'That date has already passed — check the letter again.'}
-                </span>
-              ) : null}
-              {card.deadline.confidence !== 'high' ? (
-                <span className="sample-blurb" style={{ display: 'block' }}>
-                  Confidence in this date: {CONFIDENCE_COPY[card.deadline.confidence]}. Read the
-                  highlighted line yourself.
-                </span>
-              ) : null}
-            </>
-          ) : (
-            <strong>No deadline found in this letter.</strong>
-          )}
-        </FactRow>
-
-        {card.amounts.map((amount, index) => (
-          <FactRow
-            key={`amount-${index}`}
-            label={amount.label}
-            evidenceId={`amount-${index}`}
-            evidence={evidenceById.get(`amount-${index}`)}
-            activeId={activeId}
-            onEvidence={onEvidence}
-          >
-            <strong>{amount.value ?? 'Amount not readable'}</strong>
-          </FactRow>
-        ))}
-
-        <FactRow
-          label="Sender"
-          evidenceId="sender"
-          evidence={evidenceById.get('sender')}
-          activeId={activeId}
-          onEvidence={onEvidence}
-        >
-          <strong>{card.sender.name ?? 'Sender not identified'}</strong>
-        </FactRow>
-      </section>
-
-      <section className="card-section" aria-labelledby="card-do">
-        <h2 id="card-do">What you need to do</h2>
-        <ol>
-          {card.required_actions.map((action, index) => (
-            <li key={index}>
-              <p style={{ margin: '0 0 0.5rem' }}>{action.text}</p>
-              <EvidenceControl
-                label={`step ${index + 1}`}
-                evidenceId={`action-${index}`}
-                evidence={evidenceById.get(`action-${index}`)}
-                activeId={activeId}
-                onEvidence={onEvidence}
-              />
-            </li>
+          {card.amounts.map((amount, i) => (
+            <div className="keyfact" key={`amount-${i}`}>
+              <p className="keyfact-label">{amount.label}</p>
+              <p className="keyfact-value">{amount.value ?? 'Not readable'}</p>
+              <div className="keyfact-foot">{control(`amount-${i}`, amount.label.toLowerCase())}</div>
+            </div>
           ))}
-        </ol>
+
+          <div className="keyfact">
+            <p className="keyfact-label">
+              <FileTextIcon size={14} /> From
+            </p>
+            <p className="keyfact-value keyfact-value--sm">{card.sender.name ?? 'Sender not identified'}</p>
+            <div className="keyfact-foot">{control('sender', 'the sender')}</div>
+          </div>
+        </div>
       </section>
 
-      {card.things_not_to_do.length > 0 ? (
-        <section className="card-section" aria-labelledby="card-not">
-          <h2 id="card-not">Do not do this</h2>
-          <ul className="do-not">
-            {card.things_not_to_do.map((item, index) => (
-              <li key={index}>
-                <span className="urgency-icon" style={{ marginTop: '0.2em' }}>
-                  <AlertTriangleIcon />
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {card.warning_signs.length > 0 ? (
-        <section className="card-section" aria-labelledby="card-signs">
-          <h2 id="card-signs">Warning signs in this letter</h2>
-          <ul className="plain-list">
-            {card.warning_signs.map((w, index) => (
-              <li key={index}>{w}</li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {card.consequence_if_ignored ? (
-        <section className="card-section" aria-labelledby="card-consequence">
-          <h2 id="card-consequence">If you do nothing</h2>
-          <p className="consequence">{card.consequence_if_ignored}</p>
-        </section>
-      ) : null}
-
-      <section className="card-section" aria-labelledby="card-uncertain">
-        <h2 id="card-uncertain">What I could not confirm</h2>
-        {card.uncertainties.length === 0 && unverifiedCount === 0 ? (
-          <p style={{ margin: 0 }}>
-            <CheckIcon style={{ color: 'var(--ok)', verticalAlign: '-0.2em', marginRight: '0.35em' }} />
-            Everything on this card was matched word-for-word against the original letter by
-            separate checking code. Nothing here is the model's opinion.
+      {/* Steps */}
+      <section className="panel" aria-labelledby="todo-title">
+        <header className="panel-head">
+          <h2 id="todo-title" className="panel-title">
+            <CheckCircleIcon /> What to do
+          </h2>
+          {card.required_actions.length > 0 ? (
+            <span className="subtle">
+              {card.required_actions.length} {card.required_actions.length === 1 ? 'step' : 'steps'}, in order
+            </span>
+          ) : null}
+        </header>
+        {card.required_actions.length === 0 ? (
+          <p className="panel-body muted">
+            No action is listed. If that seems wrong, ask a person to read the letter with you.
           </p>
         ) : (
-          <>
-            {card.uncertainties.map((u, index) => (
-              <div key={index} className="uncertainty">
-                <p className="uncertainty-text">{u.text}</p>
-                <p className="uncertainty-suggestion">{u.suggestion}</p>
-              </div>
+          <ol className="steps">
+            {card.required_actions.map((action, i) => (
+              <li className="steps-item" key={i}>
+                <div>
+                  <p className="steps-text">{action.text}</p>
+                  <div className="steps-foot">{control(`action-${i}`, `step ${i + 1}`)}</div>
+                </div>
+              </li>
             ))}
-            {unverifiedCount > 0 ? (
-              <div className="uncertainty">
-                <p className="uncertainty-text">
-                  {unverifiedCount === 1
-                    ? 'One fact on this card has no confirmed source line.'
-                    : `${unverifiedCount} facts on this card have no confirmed source line.`}
-                </p>
-                <p className="uncertainty-suggestion">
-                  Those facts are marked "Not confirmed" above. Check them against the paper
-                  letter, or ask a person.
-                </p>
-              </div>
-            ) : null}
-          </>
+          </ol>
         )}
       </section>
 
+      {/* Do not / consequence */}
+      {card.things_not_to_do.length > 0 || card.consequence_if_ignored ? (
+        <div className="split">
+          {card.things_not_to_do.length > 0 ? (
+            <section className="callout callout--danger" aria-labelledby="avoid-title">
+              <BanIcon className="callout-icon" size={18} />
+              <div>
+                <h2 id="avoid-title" className="callout-title">
+                  Don’t
+                </h2>
+                <div className="callout-body">
+                  <ul>
+                    {card.things_not_to_do.map((t, i) => (
+                      <li key={i}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+          ) : null}
+          {card.consequence_if_ignored ? (
+            <section className="callout callout--warning" aria-labelledby="ignore-title">
+              <AlertTriangleIcon className="callout-icon" size={18} />
+              <div>
+                <h2 id="ignore-title" className="callout-title">
+                  If you do nothing
+                </h2>
+                <p className="callout-body">{card.consequence_if_ignored}</p>
+              </div>
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+
+      {card.warning_signs.length > 0 ? (
+        <section className="callout callout--warning" aria-labelledby="signs-title">
+          <AlertTriangleIcon className="callout-icon" size={18} />
+          <div>
+            <h2 id="signs-title" className="callout-title">
+              Warning signs in this letter
+            </h2>
+            <div className="callout-body">
+              <ul>
+                {card.warning_signs.map((w, i) => (
+                  <li key={i}>{w}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Uncertainty: always present, even when empty. */}
+      {card.uncertainties.length === 0 && unverified.length === 0 ? (
+        <section className="callout callout--success" aria-labelledby="unsure-title">
+          <ShieldCheckIcon className="callout-icon" size={18} />
+          <div>
+            <h2 id="unsure-title" className="callout-title">
+              Nothing left unconfirmed
+            </h2>
+            <p className="callout-body">
+              Every fact above was matched word-for-word against the original letter by separate checking
+              code — not by the model.
+            </p>
+          </div>
+        </section>
+      ) : (
+        <section className="callout callout--warning" aria-labelledby="unsure-title">
+          <HelpCircleIcon className="callout-icon" size={18} />
+          <div>
+            <h2 id="unsure-title" className="callout-title">
+              What I could not confirm
+            </h2>
+            <div className="callout-body">
+              <ul>
+                {card.uncertainties.map((u, i) => (
+                  <li key={i}>
+                    <strong>{u.text}</strong> {u.suggestion}
+                  </li>
+                ))}
+                {unverified.length > 0 ? (
+                  <li>
+                    <strong>
+                      {unverified.length === 1
+                        ? 'One fact has no matching line in the letter.'
+                        : `${unverified.length} facts have no matching line in the letter.`}
+                    </strong>{' '}
+                    They are marked “Not confirmed in letter”. Check them against the paper copy.
+                  </li>
+                ) : null}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
       {card.questions_for_a_human.length > 0 ? (
-        <section className="card-section" aria-labelledby="card-questions">
-          <h2 id="card-questions">
-            <ChatIcon style={{ marginRight: '0.4em', verticalAlign: '-0.2em' }} />
-            Questions worth asking a person
-          </h2>
-          <ul className="plain-list">
-            {card.questions_for_a_human.map((q, index) => (
-              <li key={index}>{q}</li>
+        <section className="panel" aria-labelledby="ask-title">
+          <header className="panel-head">
+            <h2 id="ask-title" className="panel-title">
+              <MessageIcon /> Worth asking a person
+            </h2>
+          </header>
+          <ul className="list">
+            {card.questions_for_a_human.map((q, i) => (
+              <li key={i}>{q}</li>
             ))}
           </ul>
         </section>
       ) : null}
 
-      <section className="card-section" aria-labelledby="card-proof">
-        <h2 id="card-proof">
-          <ShieldIcon style={{ marginRight: '0.4em', verticalAlign: '-0.2em' }} />
-          How this card was checked
-        </h2>
-        <p style={{ margin: 0 }}>
-          A model read the letter and proposed these facts. Separate, ordinary code then checked
-          each quoted line against the original text, checked that dates are real dates, and
-          flagged anything it could not find. Facts it could not check are labeled "Not
-          confirmed" — never shown as certain.
-        </p>
-        {report ? (
-          <p style={{ margin: '0.75rem 0 0' }} className="sample-blurb">
-            Check result: {verifiedFacts} of {totalFacts} facts matched word-for-word to the
-            letter, {report.issues.length} problem{report.issues.length === 1 ? '' : 's'} found
-            {report.accepted ? ' — the card passed every check.' : ' — see the notice above.'}
-          </p>
-        ) : null}
-      </section>
-    </article>
+      {/* How it was checked */}
+      {report ? (
+        <details className="panel checks">
+          <summary>
+            <span className="panel-title">
+              {report.accepted ? <ShieldCheckIcon /> : <ShieldAlertIcon />}
+              How this card was checked
+            </span>
+            <span className="actions">
+              <span className={`badge ${report.accepted ? 'badge--success' : 'badge--danger'}`}>
+                {report.facts.filter((f) => f.status === 'verified').length}/{report.facts.length} facts matched
+              </span>
+              <ChevronDownIcon className="chev" />
+            </span>
+          </summary>
+          <div className="checks-body">
+            <p className="muted">
+              A model read the letter and proposed these facts. Ordinary, deterministic code then checked
+              each quoted line against the original text, confirmed dates and amounts appear in it, and
+              looked for contradictions and embedded instructions. Anything it could not confirm is labeled
+              — never shown as certain.
+            </p>
+            <ul className="check-list">
+              {report.facts.map((f, i) => (
+                <li key={i}>
+                  {f.status === 'verified' ? (
+                    <CheckCircleIcon className="check-ok" size={14} />
+                  ) : (
+                    <XCircleIcon className="check-bad" size={14} />
+                  )}
+                  <span>
+                    {f.label} — {f.status === 'verified' ? 'found word-for-word in the letter' : 'not found in the letter'}
+                  </span>
+                </li>
+              ))}
+              {report.issues
+                .filter((i) => i.severity === 'warning')
+                .map((i, k) => (
+                  <li key={`w-${k}`}>
+                    <AlertTriangleIcon className="check-warn" size={14} />
+                    <span>{i.message}</span>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </details>
+      ) : null}
+    </div>
   );
 }
+
