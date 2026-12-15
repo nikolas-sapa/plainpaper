@@ -69,12 +69,12 @@ export function ResultView({ result, onRestart }: { result: ExtractionResult; on
         <OriginBadge origin={result.origin} />
         {report ? (
           report.accepted ? (
-            <span className="badge badge--success">
-              <ShieldCheckIcon size={13} /> Verified · {matched}/{report.facts.length} facts
+            <span className="toolbar-status" data-tone="success">
+              <ShieldCheckIcon size={16} /> Verified · {matched}/{report.facts.length} facts
             </span>
           ) : (
-            <span className="badge badge--danger">
-              <ShieldAlertIcon size={13} /> Needs a person to check
+            <span className="toolbar-status" data-tone="danger">
+              <ShieldAlertIcon size={16} /> Needs a person to check
             </span>
           )
         ) : null}
@@ -85,7 +85,7 @@ export function ResultView({ result, onRestart }: { result: ExtractionResult; on
       </p>
 
       <div className="result-layout">
-        <div className="stack">
+        <div className="result-main">
           <ActionCardView
             card={result.card}
             report={report}
@@ -126,7 +126,7 @@ export function originLabel(origin: RunOrigin | undefined): string {
 
 function OriginBadge({ origin }: { origin: RunOrigin | undefined }) {
   return (
-    <span className={`badge ${origin?.mode === 'live' ? 'badge--info' : ''}`} data-origin={origin?.mode ?? 'none'}>
+    <span className="toolbar-origin" data-origin={origin?.mode ?? 'none'}>
       {originLabel(origin)}
     </span>
   );
@@ -156,7 +156,7 @@ function Toolbar({
           </>
         ) : null}
       </div>
-      {children}
+      <div className="toolbar-meta">{children}</div>
     </nav>
   );
 }

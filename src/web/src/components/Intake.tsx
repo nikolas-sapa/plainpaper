@@ -3,7 +3,15 @@ import type { ChangeEvent, DragEvent, FormEvent, KeyboardEvent } from 'react';
 import { FIXTURES } from '../lib/fixtures';
 import { liveStatus } from '../lib/extract';
 import type { LiveStatus } from '../lib/extract';
-import { AlertTriangleIcon, ArrowRightIcon, CheckIcon, LockIcon, UploadIcon } from './icons';
+import {
+  AlertTriangleIcon,
+  ArrowRightIcon,
+  CheckIcon,
+  LockIcon,
+  ShieldAlertIcon,
+  ShieldCheckIcon,
+  UploadIcon,
+} from './icons';
 
 interface IntakeProps {
   onText: (text: string) => void;
@@ -32,6 +40,8 @@ const GROUPS = [
     note: 'Letters that try to instruct the AI. Flagged, never obeyed.',
   },
 ] as const;
+
+const GROUP_ICON = { success: ShieldCheckIcon, warning: AlertTriangleIcon, danger: ShieldAlertIcon } as const;
 
 const LANG_LABEL = { en: 'English', el: 'Greek', other: 'Unknown' } as const;
 
@@ -97,7 +107,6 @@ export function Intake({ onText, onFixture }: IntakeProps) {
     <div className="page enter">
       <div className="intake-top">
         <section className="hero" aria-labelledby="intake-title">
-          <span className="badge">English and Greek letters</span>
           <h1 id="intake-title" className="hero-title" data-view-heading tabIndex={-1}>
             Understand an official letter, and know exactly what to do next.
           </h1>
@@ -114,6 +123,9 @@ export function Intake({ onText, onFixture }: IntakeProps) {
             </li>
             <li>
               <CheckIcon /> Keyboard controls and adjustable display
+            </li>
+            <li>
+              <CheckIcon /> Reads English and Greek letters
             </li>
           </ul>
         </section>
@@ -183,29 +195,29 @@ export function Intake({ onText, onFixture }: IntakeProps) {
           {GROUPS.map((group) => {
             const items = FIXTURES.filter((f) => outcomeOf(f).tone === group.tone);
             if (items.length === 0) return null;
+            const GroupIcon = GROUP_ICON[group.tone];
+            const headingId = `samples-${group.tone}`;
             return (
-              <div key={group.tone} className="sample-group">
+              <div key={group.tone} className="sample-group" data-tone={group.tone}>
                 <div className="sample-group-head">
-                  <h3 className="sample-group-title">{group.title}</h3>
-                  <p className="note">{group.note}</p>
+                  <h3 id={headingId} className="sample-group-title">
+                    <GroupIcon size={16} /> {group.title}
+                  </h3>
+                  <p className="sample-group-note">{group.note}</p>
                 </div>
-                <ul className="sample-grid">
-                  {items.map((f) => {
-                    return (
-                      <li key={f.id}>
-                        <button type="button" className="sample-card" onClick={() => onFixture(f.id)}>
-                          <span className="sample-top">
-                            <span className="sample-tags">
-                              <span className="badge">{LANG_LABEL[f.source.language]}</span>
-                            </span>
-                            <ArrowRightIcon className="sample-go" />
-                          </span>
+                <ul className="sample-list" aria-labelledby={headingId}>
+                  {items.map((f) => (
+                    <li key={f.id}>
+                      <button type="button" className="sample-card" onClick={() => onFixture(f.id)}>
+                        <span className="sample-main">
                           <span className="sample-title">{f.title}</span>
                           <span className="sample-blurb">{f.blurb}</span>
-                        </button>
-                      </li>
-                    );
-                  })}
+                        </span>
+                        <span className="sample-lang">{LANG_LABEL[f.source.language]}</span>
+                        <ArrowRightIcon className="sample-go" />
+                      </button>
+                    </li>
+                  ))}
                 </ul>
               </div>
             );
