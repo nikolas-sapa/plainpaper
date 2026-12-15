@@ -90,9 +90,23 @@ export interface VerifiedSpan {
   end: number;
 }
 
+/**
+ * Where a result came from. The UI must always show this, so fixture playback
+ * is never mistaken for live model output.
+ */
+export interface RunOrigin {
+  mode: 'live' | 'fixture' | 'none';
+  routed_model?: string | null;
+  latency_ms?: number | null;
+  cost_usd?: number | null;
+  trace_id?: string | null;
+  retries?: number;
+}
+
 export type ExtractionResult =
   | {
       kind: 'card';
+      origin?: RunOrigin;
       card: ActionCard;
       source: SourceDocument;
       /** Deterministic checks. Absent only in static fixture data. */
@@ -100,6 +114,7 @@ export type ExtractionResult =
     }
   | {
       kind: 'failure';
+      origin?: RunOrigin;
       failure: FailureStateValue;
       source: SourceDocument | null;
       message: string;
