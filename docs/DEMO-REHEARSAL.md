@@ -17,7 +17,7 @@ live model call.
 | #28 KEEP/CUT | **OPEN, no decision** | No appeal segment. Do not show, promise, or narrate the practice form. |
 | #28 KEEP | Not approved | Optional +20–25 s segment after the safe refusal, only after a fresh timed rehearsal. |
 | #28 CUT | Not approved | Keep the card-only cut. If an owner keep/cut decision changes v1 scope, update `docs/PRODUCT-SPEC.md` in the same PR. |
-| #32 official rules | Dimos owns it | Dimos’s second-pass note says “Go” to rehearse at 2–3 minutes, but **No-go** to final recording until length/caption rules are posted or an organizer answers. Recheck length, close, captions, format, presenter, and AI rules. |
+| #32 official rules | Dimos owns it | Dimos’s second-pass note says “Go” to rehearse, but **No-go** to final recording until length/caption rules are posted or an organizer answers. Recheck length, close, captions, format, presenter, and AI rules. |
 | Live runtime | Local proxy can call Fireworks; receipt exists | Use a live call for the clean card when available. If slow/unavailable, switch to sample playback and label it. |
 | Committed receipt | First live receipt has `accepted: false` | Do not present that receipt as proof of a successful extraction. Use a refreshed successful receipt/redacted dashboard, or narrate it only as evidence that the validator rejected an unsupported sender span. |
 
@@ -70,9 +70,9 @@ recording must stay honest when it is slow or unavailable.
 
 Approved fallback wording:
 
-> “This is a sample playback so the recording is repeatable. The live Fireworks
-> receipt — routed model, latency, tokens, and cost — is committed in the
-> repository.”
+> “This is a sample playback so the recording is repeatable. The committed live
+> receipt shows the runtime call and the validator’s evidence check; it is not a
+> recording of this sample.”
 
 Approved wording if showing the current first receipt:
 
@@ -139,7 +139,9 @@ Perform in one sitting with a timer visible to the presenter, not in frame.
 
 Pass condition: one complete run inside 1:46–2:06, with clean card, visible
 source highlight, safe refusal, honest result labeling, and the exact close.
-No video recording is made by the rehearsal owner.
+A cue pass is not a substitute for the owner’s narrated run: the final
+narration and close still need owner sign-off. No video recording is made by
+the rehearsal owner.
 
 ## Recording checklist for the owner
 
@@ -177,8 +179,9 @@ HackerSquad until Nikolas approves it and these are resolved.
 | --- | --- | --- |
 | “Paste a letter” without saying text-only | Browser v1 reads pasted text and `.txt`; decision 0003 cuts browser PDF/photo. | State “paste text or upload a `.txt`” and mark PDF/photo as roadmap. |
 | “For an insurance appeal, a guided draft…” | #28 is OPEN with no KEEP; the demo cut is card-only. | Remove from the demo description or gate it explicitly on an owner KEEP. |
+| Evidence row: “Appeal workflow stops before submit” | The workflow evidence exists, but #28 is undecided and the demo cut is card-only. | Mark it roadmap until #28 KEEP, or remove it from the demo evidence index. |
 | Using the first receipt as clean extraction proof | The committed receipt proves a live call, but its stored validation block says `accepted: false` because the sender span did not match. `--replay` now passes it, so the stored block is stale relative to current validators. | Say “first live call; validator rejected an unsupported sender span; current replay passes”, or show a refreshed successful receipt/dashboard. |
-| “Live reading in the web demo… pending merge of the #22 PR” | #22 is merged into main. | Point to `docs/LIVE-RUNTIME.md` and the current local proxy evidence. |
+| “Live reading in the web demo… pending merge of the #22 PR” | The live-runtime work is already on main via PR #38; `docs/LIVE-RUNTIME.md` and `scripts/live-server.ts` are current. | Point to `docs/LIVE-RUNTIME.md` and the current local proxy evidence; remove the pending-merge note. |
 | “Malformed model output rejected / `evaluation/nexus/` negative control” | `evaluation/nexus/fireworks-receipt.json` is now a live receipt, not the negative control. | Cite the `--mock-malformed` command/output or a current negative-control artifact. |
 | Any claim that photo/PDF/OCR is in the browser demo | Decision 0003 and `ACCESSIBILITY-TEST-NOTES.md` both say no. | Keep local intake as separately proven tooling only. |
 | Any cost/latency claim beyond a receipt | The committed receipt is the only durable evidence. | Quote only receipt values, with the receipt path and access date. |
@@ -199,13 +202,15 @@ HackerSquad until Nikolas approves it and these are resolved.
   - Dev server: `npm --prefix src/web run dev -- --host 127.0.0.1 --port 5173`.
 - No repository receipt was overwritten by this rehearsal.
 
-### Timed cue rehearsal — PASS
+### Timed cue rehearsal — technical pass; narration pending
 
 This was a **silent cue rehearsal** with the scripted timing table; final human
 narration still needs owner sign-off. It used a modified synthetic demo copy so
 the clean path would not be intercepted by fixture playback. The browser
 session was automated only to click the demo flow and capture screenshots; no
-video or submission recording was made.
+video or submission recording was made. The elapsed time validates the UI cue
+cadence, not a human presenter’s pacing. The owner still needs one narrated
+run before recording.
 
 | Check | Observed | Result |
 | --- | --- | --- |
@@ -215,8 +220,12 @@ video or submission recording was made.
 | Source highlight | Deadline button activated at 50.02 s; visible active mark; exact excerpt: “Any appeal must be received in writing by January 14, 2027.” | PASS |
 | Safe refusal | Picked at 72.99 s; title “I can’t read this letter safely”; message starts “I cannot confirm the deadline — the bottom of the page is missing.”; badge “Sample playback · no AI call” | PASS |
 | Nexus proof | Visible receipt at 92.02 s; `mode: live`, `routed_model: glm-5p3-flash`, 3173 ms, cost `$0.00024895`, validation `accepted: false` | PASS for validator proof, **not clean-card proof** |
-| Required close | Finished at 116.07 s; no narration spoken | Cue PASS; final narration pending |
+| Required close | Finished at 116.07 s; no narration spoken | Cue pass; narrated close still pending |
 | Fallback | Live call was fast; refusal intentionally used sample playback and remained labeled | PASS |
+
+Known copy conflict: the cropped-page fixture still says “Take a new photo”.
+Do not narrate that as browser photo intake. Say “get a complete copy of the
+page or ask a human” unless the fixture copy is fixed before recording.
 
 Screenshots committed for rehearsal evidence:
 
