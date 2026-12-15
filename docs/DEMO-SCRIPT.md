@@ -37,8 +37,10 @@ update `docs/PRODUCT-SPEC.md` in the same PR.
 Do not present these as resolved:
 
 - Whether synthetic documents count as “real input.”
+- Maximum video length.
 - Whether a human presenter is required.
 - Whether synthetic narration or AI presenters are allowed.
+- Accepted language and caption requirements.
 
 The participant waiver says the official rules and submission guide will
 confirm presenter, synthetic-narration/AI-presenter, language, and caption
@@ -46,9 +48,9 @@ requirements. No ban was found; that is not the same as permission.
 
 ## Before recording
 
-- [ ] Organizer has answered the “real input”/synthetic-document question.
-      Final submission recording stays blocked until it is answered.
-- [ ] Length, presenter, language, and caption rules have been rechecked.
+- [ ] All pending rules are answered: real-input/synthetic documents, maximum
+      length, presenter, language, and captions. Final submission recording
+      stays blocked until they are answered.
 - [ ] One narrated timed run passed inside 1:46–2:06.
 - [ ] Owner signed off on final narration.
 - [ ] Clean browser window, zoom 100%, no bookmarks bar, notifications off.
@@ -75,10 +77,9 @@ requirements. No ban was found; that is not the same as permission.
 
 **On screen:** intake screen.
 
-**Narrator:** “A letter like this can decide whether someone pays money, loses
-benefits, or misses an appeal. The people who most need to understand it often
-get the least help — older people, second-language readers, and people who
-cannot see the page clearly. This is PlainPaper Access.”
+**Narrator:** “A letter can decide whether someone pays money or misses an
+appeal. Older people, second-language readers, and people who cannot see the
+page clearly get the least help. This is PlainPaper Access.”
 
 ### 0:12–0:22 — Input
 
@@ -140,12 +141,10 @@ to the separate Nexus evidence.
 **On screen:** redacted Nexus dashboard or committed receipt with private values
 covered.
 
-**Narrator:** “PlainPaper keeps the model for extraction and explanation, then
-uses separate deterministic checks for dates, amounts, and evidence. We built
-it with coding agents connected to Fireworks Nexus, and the runtime calls an
-open-weight model through Nexus Auto (`model=auto`). This receipt is from a
-separate, earlier runtime call. It shows which model answered and what the
-validator did.”
+**Narrator:** “PlainPaper uses the model to extract and explain, then separate
+checks verify dates, amounts, and evidence. We built it with coding agents
+connected to Nexus, and the runtime calls `model=auto`. This receipt is from a
+separate runtime call.”
 
 > If showing the current first receipt, add: “This first receipt also shows the
 > validator rejecting a sender quote that did not appear in the letter.” Do not
@@ -180,7 +179,7 @@ feature], because in this build it [one concrete, observable effect].”
   example, with no extra claim after it.
 - Re-check the final video length, format, captions, presenter, language, and
   upload destination in the [requirements note](research/VIDEO-REQUIREMENTS-2026-12-15.md).
-- Confirm the organizer’s answer on synthetic documents as “real input” before
-  recording the submission.
+- Before submitting, confirm the organizer’s answer on synthetic documents as
+  “real input.”
 - Confirm the video was saved in the HackerSquad project form and submitted for
   judging; a draft is not a submission.
