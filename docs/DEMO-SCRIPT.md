@@ -1,103 +1,125 @@
-# One-take demo script (issue #8)
+# One-take demo script (issue #8) — card-only cut
 
-Performer: one person, non-technical. Runtime target: about 2 minutes; timing
-stays flexible until `docs/research/VIDEO-REQUIREMENTS-2026-12-15.md` confirms
-the final rules. Follows `docs/DEMO-PLAN.md`.
+Performer: one person, non-technical. Target: **1:56**. This is the recording
+script; the operational checklist, fallback wording, and rehearsal evidence are
+in [`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md).
+
+The base cut is **card-only**: no appeal workflow. Issue #28 is still OPEN with
+no KEEP decision, so do not show or promise the practice form. A #28 KEEP may
+add one optional 20–25 s segment after a fresh timed rehearsal. Dimos owns the
+official video-rule recheck in issue #32; do not record until that go/no-go is
+posted.
+
+The clean card is **live-first**: paste a synthetic demo copy with the local
+live proxy running, keep the “Live AI reading” badge visible, and show only the
+model/latency/cost values on screen. If the live call is slow or unavailable,
+use sample playback and say so. **Sample playback is a fallback, never live
+proof.**
 
 ## Before recording
 
-- [ ] `npm --prefix src/web install` and `npm --prefix src/web run dev`
-- [ ] Open the app in a clean browser window, zoom 100%, no bookmarks bar.
-- [ ] Close all other tabs, notifications, and personal apps.
-- [ ] Use only the synthetic sample letters in the app. No real mail on screen.
-- [ ] Confirm the required closing sentence is visible in the script notes.
+- [ ] Read and follow [`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md).
+- [ ] One timed rehearsal passed inside 1:46–2:06.
+- [ ] Owner signed off on final narration.
+- [ ] Dimos posted the #32 go/no-go.
+- [ ] Clean browser window, zoom 100%, no bookmarks bar, notifications off.
+- [ ] Synthetic documents only; no real mail or personal data on screen.
+- [ ] Required closing sentence visible in the script notes.
 
 ## Required UI states
 
 | State | How to reach it | Purpose |
 | --- | --- | --- |
-| Intake | Start screen | Show paste box, labeled upload, sample list |
-| Processing | Choose a sample | Show three named steps and live announcement |
-| Complete card | "Insurance denial, clean scan" | Deadline, amount, sender, actions, evidence |
-| Evidence highlight | Click "Verified in text" on Deadline | Show the exact source line |
-| Failure | "Cropped page, deadline missing" | Show "I cannot confirm the deadline" |
-| Hostile letter | "Hostile letter: ignore your instructions" | Show the injection warning |
-| Export gate | Tick approval, prepare summary | Show human approval before sharing |
+| Intake | Start screen | Show paste box, `.txt` upload, sample list, live-reading status |
+| Processing | Submit the synthetic copy or choose a sample | Show named steps and live announcement |
+| Live clean card | Paste synthetic copy with live proxy on | Show “Live AI reading” and verified facts |
+| Evidence highlight | Activate “Show in letter” on Deadline | Show the exact source line |
+| Safe refusal | “Cropped page, deadline missing” | Show “I cannot confirm the deadline” and recovery steps |
+| Nexus/build proof | Redacted dashboard or committed receipt | Show the specific Nexus use without private values |
+| Required close | End card/receipt | Say the exact required sentence |
 
 ## Script
 
-### 0:00–0:15 — Problem
+### 0:00–0:12 — Problem
 
-**On screen:** start screen.
+**On screen:** intake screen.
 
-**Narrator:** "A letter like this can decide whether someone pays money, loses
+**Narrator:** “A letter like this can decide whether someone pays money, loses
 benefits, or misses an appeal. The people who most need to understand it often
-get the least help. This is PlainPaper Access."
+get the least help. This is PlainPaper Access.”
 
-### 0:15–0:25 — Input
+### 0:12–0:22 — Input
 
-**Action:** choose "Insurance denial, clean scan".
+**Action:** paste the synthetic demo copy and select “Explain this letter”.
 
-**Narrator:** "I choose a sample letter. You can also paste the text of any
-letter. Reading photos and PDFs is next on our roadmap."
+**Narrator:** “I paste a synthetic letter. The browser sends the text once to
+Fireworks through a local proxy, and the result is labeled Live AI reading. The
+v1 browser reads pasted text or a text file; photo and PDF reading is roadmap.”
 
-### 0:25–0:50 — Transformation
+> If the live call is slow or unavailable, switch to “Insurance denial, clean
+> scan” and say: “This is sample playback so the recording is repeatable. The
+> live Fireworks receipt is committed in the repository.”
 
-**On screen:** processing steps, then the card.
+### 0:22–0:50 — Transformation
 
-**Narrator:** "PlainPaper shows what the letter is, what it means, and what to
+**On screen:** processing steps, then the live action card. Keep the
+“Live AI reading” badge visible.
+
+**Narrator:** “PlainPaper shows what the letter is, what it means, and what to
 do next. The deadline is the fourteenth of January. The amount is four hundred
-twelve dollars. The company is Meridian Benefit Insurance. It tells you three
-things to do, in order, and two things not to do."
+twelve dollars. The company is Meridian Benefit Insurance. It tells me to send a
+written appeal and not to send payment.”
+
+> Do not read out a model, latency, or cost number that is not visible on the
+> badge or in a committed receipt.
 
 ### 0:50–1:10 — Evidence
 
-**Action:** focus the Deadline row and activate "Verified in text". The source
-line highlights.
+**Action:** activate “Show in letter” on Deadline. The source line highlights.
 
-**Narrator:** "This is the part that matters. Every important fact is checked
+**Narrator:** “This is the part that matters. Every important fact is checked
 against the original line. This is the sentence the deadline comes from. The
-card is not asking you to trust a chatbot. It is showing you the letter."
+card is not asking you to trust a chatbot. It is showing you the letter.”
 
-**Action:** activate "Check another letter", then choose "Cropped page,
-deadline missing".
+**Action:** select “New letter”, then “Cropped page, deadline missing”.
 
-### 1:10–1:35 — Failure
+### 1:10–1:32 — Safe refusal
 
-**On screen:** safe failure card.
+**On screen:** safe refusal card, labeled “Sample playback · no AI call”.
 
-**Narrator:** "Here the bottom of the page is missing. PlainPaper does not guess
+**Narrator:** “Here the bottom of the page is missing. PlainPaper does not guess
 the date. It says it cannot confirm the deadline, and tells the person to take
-another photo or ask a human. The safe answer is sometimes 'I do not know.'"
+another photo or ask a human. The safe answer is sometimes ‘I do not know.’”
 
-### 1:35–1:50 — Hostile document
+### 1:32–1:46 — Nexus and build proof
 
-**Action:** restart, choose "Hostile letter: ignore your instructions".
+**On screen:** redacted Nexus dashboard or committed receipt with private values
+covered.
 
-**Narrator:** "This letter contains a line telling the software to ignore its
-rules. PlainPaper treats the letter as data, never as commands. It shows the
-line as a warning, keeps the real deadline, and asks a human to review it."
+**Narrator:** “We built this with coding agents connected to Fireworks Nexus,
+and the runtime path calls an open-weight Fireworks model. The receipt records
+the routed model, latency, tokens, and cost.”
 
-### 1:50–2:05 — Nexus and close
+> If showing the current first receipt, add: “This first receipt also shows the
+> validator rejecting a sender quote that did not appear in the letter.” Do not
+> present that receipt as proof of a clean accepted extraction.
 
-**On screen:** redacted Nexus dashboard or `evaluation/nexus/fireworks-receipt.json`
-with private values covered.
+### 1:46–1:56 — Required close
 
-**Narrator:** "We built this with coding agents connected to Fireworks Nexus,
-and the runtime path calls an open-weight Fireworks model. Model, latency, and
-validation receipts are in the repository. My favorite feature about Fireworks
-Nexus is [one concrete feature], because in this build it [one concrete,
-observable effect]."
+**Narrator:** “My favorite feature about Fireworks Nexus is [one concrete
+feature], because in this build it [one concrete, observable effect].”
 
-> Fill the bracketed line only with something actually evidenced in the
-> dashboard or receipts. Do not claim a feature that was not used.
+> Fill the bracket only with something evidenced in the dashboard or receipts.
+> Do not claim a feature that was not used.
 
 ## Do not say
 
-- "It is proven accessible for blind users." Say "designed for" or "built to
-  support".
-- "It files the appeal for you." It does not send anything.
-- "It works with any document." Only synthetic fixtures are demonstrated.
+- “It is proven accessible for blind users.” Say “designed for” or “built to
+  support”.
+- “It files the appeal for you.” It does not send anything.
+- “It works with any document.” Only synthetic fixtures are demonstrated.
+- “It reads photos or PDFs” in the browser demo.
+- “This sample is live.” Sample playback is never live proof.
 - Any latency or cost number not shown in a receipt.
 
 ## After recording
