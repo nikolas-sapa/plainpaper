@@ -186,7 +186,8 @@ The demo must be performable by a non-technical narrator.
 - use synthetic documents only;
 - rehearse before recording;
 - keep a card-only fallback cut;
-- do not use AI-generated voice/video;
+- do not use AI-generated voice/video (team choice; no event rule found — see
+  `docs/research/VIDEO-REQUIREMENTS-2026-12-15.md`);
 - do not claim capabilities not shown or evidenced;
 - show failure handling intentionally.
 
