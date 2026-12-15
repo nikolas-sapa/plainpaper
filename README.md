@@ -14,25 +14,30 @@ This is not another generic document summarizer. The product must show:
 4. what evidence supports each extracted fact,
 5. what the system cannot verify.
 
+## Current phase
+
+**Idea selection, not committed implementation.** Read and compare `docs/IDEAS.md` before treating any build issue as active.
+
 ## Current status
 
 - Phase 1 research: complete.
-- Concept direction: selected for implementation planning.
-- Product build: starting.
+- Concept direction: under team decision in issue #12.
+- Product build: not started; implementation issues are parked in the build backlog.
 - Submission deadline: **Dec 21, 2026 07:59 UTC / 09:59 Athens**.
 - Demo: human-recorded, one take. AI-generated video/voice is prohibited by the event rules.
 
 ## Team reading order
 
-1. [Team onboarding](docs/TEAM-ONBOARDING.md)
-2. [Product spec](docs/PRODUCT-SPEC.md)
-3. [Data safety](docs/DATA-SAFETY.md)
-4. [Accessibility commitments](docs/ACCESSIBILITY.md)
-5. [Nexus evidence requirements](docs/NEXUS-EVIDENCE.md)
-6. [Nexus implementation plan](docs/NEXUS-IMPLEMENTATION.md)
-7. [Demo plan](docs/DEMO-PLAN.md)
-8. [Research synthesis](docs/research/INTEL-2026-12-15.md)
-9. [Arcy adaptation analysis](docs/research/ARCY-ADAPTATION-ANALYSIS.md)
+1. [Idea catalog and decision matrix](docs/IDEAS.md)
+2. [Team onboarding](docs/TEAM-ONBOARDING.md)
+3. [Product spec](docs/PRODUCT-SPEC.md)
+4. [Data safety](docs/DATA-SAFETY.md)
+5. [Accessibility commitments](docs/ACCESSIBILITY.md)
+6. [Nexus evidence requirements](docs/NEXUS-EVIDENCE.md)
+7. [Nexus implementation plan](docs/NEXUS-IMPLEMENTATION.md)
+8. [Demo plan](docs/DEMO-PLAN.md)
+9. [Research synthesis](docs/research/INTEL-2026-12-15.md)
+10. [Arcy adaptation analysis](docs/research/ARCY-ADAPTATION-ANALYSIS.md)
 
 ## Hard collaboration rules
 
