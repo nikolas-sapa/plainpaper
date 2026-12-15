@@ -29,8 +29,9 @@ This is not another generic document summarizer. The product must show:
 3. [Data safety](docs/DATA-SAFETY.md)
 4. [Accessibility commitments](docs/ACCESSIBILITY.md)
 5. [Nexus evidence requirements](docs/NEXUS-EVIDENCE.md)
-6. [Demo plan](docs/DEMO-PLAN.md)
-7. [Research synthesis](docs/research/INTEL-2026-12-15.md)
+6. [Nexus implementation plan](docs/NEXUS-IMPLEMENTATION.md)
+7. [Demo plan](docs/DEMO-PLAN.md)
+8. [Research synthesis](docs/research/INTEL-2026-12-15.md)
 
 ## Hard collaboration rules
 

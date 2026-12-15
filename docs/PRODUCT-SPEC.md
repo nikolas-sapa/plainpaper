@@ -79,6 +79,8 @@ Exact schema can evolve, but `unknown` must be representable. Do not force the m
 
 ## Trust architecture
 
+Documents are untrusted input. They can contain misleading instructions, malformed text, OCR artifacts, or adversarial content. The system must not let document text override product instructions.
+
 1. Model performs extraction and plain-language drafting.
 2. Deterministic validators check:
    - date parsing and deadline arithmetic;
