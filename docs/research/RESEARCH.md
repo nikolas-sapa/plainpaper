@@ -29,7 +29,10 @@ Analyze which to enter. Note: Nexus Auto CAN be restricted to open-weight models
 Ultra-fast models (DeepSeek V4.1 Flash, 1200 tok/s) are open-weight — so open-only loses little.
 
 ## HARD REQUIREMENTS (disqualification risks)
-1. **AI-generated video/voices PROHIBITED** — human-recorded demo, owner performs it live
+1. **AI video/voice: no official prohibition found** (recheck 2026-12-15) —
+   the waiver says the rules will confirm whether synthetic narration or AI
+   presenters are allowed; we still choose a human-recorded demo. See
+   `docs/research/VIDEO-REQUIREMENTS-2026-12-15.md`.
 2. **Public GitHub repo required** — judges review code; docs must reproduce results (5%)
 3. **Private Nexus usage proof from EACH builder's registered account** — redacted dashboard
    screenshots (Analytics + Savings), models used, usage/spend in window, estimated savings,

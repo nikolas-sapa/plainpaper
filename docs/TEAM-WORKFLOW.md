@@ -181,13 +181,19 @@ The scoped workflow is stretch. If it threatens the core, cut it.
 
 ## 9. Demo rules
 
-The demo must be performable by a non-technical narrator.
+Event requirement: the demo video must explain the problem, run the project on
+screen with a real input, and show a specific way Nexus was used. Video length,
+presenter rules, languages, and captions are pending.
 
-- use synthetic documents only;
+Our choices (not event rules):
+
+- record the demo ourselves with a human narrator; no AI-generated voice/video
+  (no official rule requires or bans this — see
+  `docs/research/VIDEO-REQUIREMENTS-2026-12-15.md`);
+- one-take performable by a non-technical narrator;
+- use synthetic documents only; confirm whether this meets “real input”;
 - rehearse before recording;
 - keep a card-only fallback cut;
-- do not use AI-generated voice/video (team choice; no event rule found — see
-  `docs/research/VIDEO-REQUIREMENTS-2026-12-15.md`);
 - do not claim capabilities not shown or evidenced;
 - show failure handling intentionally.
 
