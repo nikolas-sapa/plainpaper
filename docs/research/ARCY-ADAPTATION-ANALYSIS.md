@@ -43,7 +43,7 @@ A hackathon win in one sponsor context does not make the same risk profile appro
 
 ### 4. Demo performance risk
 
-The required demo here is human-recorded, one-take performable, with no AI-generated video/voice. A live account automation demo has too many uncontrollable dependencies: login state, anti-bot systems, network reliability, changing page structure, payment confirmation, and platform throttling.
+Our chosen demo is human-recorded, one-take performable, with no AI-generated video/voice; the official rules do not require or ban this (recheck 2026-12-15). A live account automation demo has too many uncontrollable dependencies: login state, anti-bot systems, network reliability, changing page structure, payment confirmation, and platform throttling.
 
 PlainPaper’s demo can be controlled with synthetic documents while still showing real inference and real failure handling.
 

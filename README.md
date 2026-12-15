@@ -50,8 +50,9 @@ Plain-language pitch for judges and demo narration: [`docs/PITCH.md`](docs/PITCH
   keeps the key server-side. Every result is labeled **Live AI reading** or
   **Sample playback · no AI call**.
 - Submission deadline: **Dec 21, 2026 07:59 UTC / 09:59 Athens**.
-- Demo: human-recorded; see [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md). Final
-  length/presenter/caption rules are still pending official confirmation
+- Demo: we choose human-recorded; the event does not require it. See
+  [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md). Final length/presenter/caption
+  rules are still pending official confirmation
   ([research note](docs/research/VIDEO-REQUIREMENTS-2026-12-15.md)).
 
 ## Run locally

@@ -15,7 +15,7 @@ status: locked-pending-user-confirmation
 ## Why this direction won (research-backed)
 
 1. **Indie judging: user value 40%** — breadth of who it helps is the biggest single criterion. Dev tools help devs; this helps everyone.
-2. **Rules discovery: AI video/voice PROHIBITED** — demo must be human-recorded. A document explanation is performable in one take: upload real insurance denial, read the explanation aloud.
+2. **Rules assumption (later corrected): AI video/voice prohibited** — the official recheck found no such rule; we still choose a human-recorded demo. A document explanation is performable in one take: upload a synthetic insurance denial, read the explanation aloud.
 3. **Nexus is the build tool, not a product constraint** — any product qualifies. But PlainPaper's runtime inference ALSO runs on Fireworks (same key path as Provenance's extract.js), so the Analytics dashboard shows both build-time AND runtime usage — the strongest possible evidence story.
 4. **No collision with ClearAnswer** (MongoDB Build Lab: scam detection). Different problem domain: comprehension, not fraud.
 
@@ -48,7 +48,7 @@ Nobody else in the buildathon can tell that story.
 - Daily Nexus dashboard screenshots (issue #2)
 - All coding through Nexus-connected harnesses (issue #3)
 - Every material change declared via `provenance declare` + gated by `provenance check`
-- Human-recorded demo, one take (issue #5)
+- Human-recorded demo, one take (team choice; issue #5)
 
 ## Repo plan
 - plainpaper/ — the product (this folder, will become github.com/nikolas-sapa/plainpaper)
