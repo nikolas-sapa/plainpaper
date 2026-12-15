@@ -27,7 +27,8 @@ For new measurements, use the single runner already on `main` with your own
 builder key in the environment:
 
 ```sh
-node scripts/live-matrix.ts --repeat 2
+FIREWORKS_BASE_URL=https://api.fireworks.ai/inference/v1 FIREWORKS_MODEL=auto \
+  node scripts/live-matrix.ts --repeat 2
 ```
 
 That runner writes a fresh report under `evaluation/live-matrix/`, not over
