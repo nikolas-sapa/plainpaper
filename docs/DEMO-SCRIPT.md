@@ -58,7 +58,8 @@ v1 browser reads pasted text or a text file; photo and PDF reading is roadmap.�
 
 > If the live call is slow or unavailable, switch to “Insurance denial, clean
 > scan” and say: “This is sample playback so the recording is repeatable. The
-> live Fireworks receipt is committed in the repository.”
+> committed live receipt shows the runtime call and the validator’s evidence
+> check; it is not a recording of this sample.”
 
 ### 0:22–0:50 — Transformation
 
@@ -88,8 +89,9 @@ card is not asking you to trust a chatbot. It is showing you the letter.”
 **On screen:** safe refusal card, labeled “Sample playback · no AI call”.
 
 **Narrator:** “Here the bottom of the page is missing. PlainPaper does not guess
-the date. It says it cannot confirm the deadline, and tells the person to take
-another photo or ask a human. The safe answer is sometimes ‘I do not know.’”
+the date. It says it cannot confirm the deadline, and tells the person to get a
+complete copy of the page or ask a human. The safe answer is sometimes ‘I do
+not know.’”
 
 ### 1:32–1:46 — Nexus and build proof
 
