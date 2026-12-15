@@ -30,15 +30,15 @@ Plain-language pitch for judges and demo narration: [`docs/PITCH.md`](docs/PITCH
 
 ## Current phase
 
-**Idea selection, not committed implementation.** Read and compare `docs/IDEAS.md` before treating any build issue as active.
+**Direction locked:** PlainPaper core plus one scoped action workflow ([decision 0002](docs/decisions/0002-plainpaper-plus-action.md)). `docs/IDEAS.md` remains the comparison record; build issues are active.
 
 ## Current status
 
 - Phase 1 research: complete.
-- Concept direction: under team decision in issue #12.
-- Product build: not started; implementation issues are parked in the build backlog.
+- Concept direction: decided in [decision 0002](docs/decisions/0002-plainpaper-plus-action.md).
+- Product build: not started; core issues are active, the action workflow is stretch scope with a Dec 18 kill criterion.
 - Submission deadline: **Dec 21, 2026 07:59 UTC / 09:59 Athens**.
-- Demo: human-recorded, one take. AI-generated video/voice is prohibited by the event rules.
+- Demo: human-recorded; AI-generated video/voice is prohibited by the event rules. Our plan targets a one-take performable flow, but final length/presenter rules are still pending official confirmation.
 
 ## Team reading order
 
@@ -72,7 +72,12 @@ open-weight Fireworks model: structured extraction + plain-language explanation
         ↓
 deterministic validators: dates, amounts, evidence spans, missing fields, conflicts
         ↓
-accessible action card + uncertainty/failure state + optional reply/checklist artifacts
+accessible action card + uncertainty/failure state
+        ↓
+one scoped action workflow (permissioned or mock portal)
+        - draft only user-approved values
+        - stop before submit, human approves
+        - receipt of what happened
 ```
 
 The trust boundary matters: models extract and explain; deterministic code verifies. Humans approve anything that will be sent.
@@ -85,12 +90,14 @@ The trust boundary matters: models extract and explain; deterministic code verif
 - Plain-language explanation at roughly grade 6 reading level.
 - Explicit uncertainty and retake/manual-review states.
 - Accessible output: semantic HTML, keyboard-only operation, high contrast, large text, screen-reader-friendly order.
+- One guided action workflow on a permissioned or mock portal, stopping before submission.
 - Evaluation receipts on a small fixed fixture set.
 
 ## What is out of scope for v1
 
 - Legal, medical, or financial advice presented as professional advice.
-- Automatic submission to insurers, agencies, courts, banks, or government portals.
+- Automatic or silent submission, payment, or filing anywhere.
+- Arbitrary third-party websites or general browser automation.
 - Accounts, cloud document storage, family sharing, or reminder infrastructure unless the core is finished early.
 - A general-purpose chatbot.
 - Claims of blindness-community validation that we have not actually performed.

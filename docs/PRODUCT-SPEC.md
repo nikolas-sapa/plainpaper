@@ -41,6 +41,10 @@ A person receives a threatening-looking letter. They upload a photo or PDF. With
 - which lines in the original support those facts;
 - anything the system could not verify.
 
+### Optional next step
+
+For one supported task type, the card can lead into a guided action workflow on a permissioned or mock portal: explain each field, draft only values the user approves, stop before submission, and show a receipt. This is stretch scope with explicit kill criteria; see [`decisions/0002-plainpaper-plus-action.md`](decisions/0002-plainpaper-plus-action.md).
+
 ## V1 input types
 
 - pasted text;
@@ -134,12 +138,25 @@ A build is not demo-ready unless:
 - malformed model output is caught and shown as a recoverable failure;
 - every displayed extracted fact has either source evidence or an uncertainty label;
 - keyboard-only flow reaches upload, result, and restart;
+- one action workflow reaches a review state and refuses to submit without explicit approval;
+- a changed-page fixture produces a safe stop with a plain-language explanation;
 - setup steps in README allow a fresh evaluator to run locally.
+
+## Action workflow boundaries
+
+- permissioned or mock portals only;
+- no credentials, card numbers, or session cookies entered by the agent;
+- no CAPTCHA or anti-bot bypassing;
+- no silent or automatic submission, payment, or filing;
+- a deterministic policy gate decides whether an action is allowed;
+- a human approves every consequential step.
 
 ## Non-goals for v1
 
 - professional legal/medical/financial advice;
 - automatic filing or sending;
+- arbitrary third-party websites or general browser automation;
+- more than one action workflow;
 - broad document-chat capability;
 - account system;
 - persistent storage of sensitive documents;
