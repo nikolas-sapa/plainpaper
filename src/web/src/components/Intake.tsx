@@ -108,24 +108,24 @@ export function Intake({ onText, onFixture }: IntakeProps) {
       <div className="intake-top">
         <section className="hero" aria-labelledby="intake-title">
           <h1 id="intake-title" className="hero-title" data-view-heading tabIndex={-1}>
-            Understand an official letter, and know exactly what to do next.
+            Understand an official letter, and know exactly <span className="hl">what to do next.</span>
           </h1>
           <p className="hero-lead">
-            Paste a letter from an insurer, tax office, hospital, or landlord. PlainPaper explains it in plain
-            language, links every fact to the line it came from, and says so when it can’t be sure.
+            Paste a letter from an insurer, tax office, hospital, or landlord. You get one card: what it is, what
+            to do, and by when — every fact linked to its line, or a clear “I can’t tell”.
           </p>
           <ul className="promises">
             <li>
-              <CheckIcon /> Every fact linked to its source
+              <CheckIcon size={14} /> Every fact shows its source
             </li>
             <li>
-              <CheckIcon /> Refuses to guess unclear dates
+              <CheckIcon size={14} /> Says when it can’t be sure
             </li>
             <li>
-              <CheckIcon /> Keyboard controls and adjustable display
+              <CheckIcon size={14} /> Keyboard-only, adjustable display
             </li>
             <li>
-              <CheckIcon /> Reads English and Greek letters
+              <CheckIcon size={14} /> English and Greek
             </li>
           </ul>
         </section>

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generatedAt": "2026-12-15T16:01:16.196Z",
-    "commit": "4048636",
-    "branch": "test/accessibility-audit-main",
-    "baseUrl": "http://localhost:5188",
+    "generatedAt": "2026-12-15T17:40:18.816Z",
+    "commit": "cbc12d5",
+    "branch": "ui/redesign-polish",
+    "baseUrl": "http://localhost:5199",
     "axeVersion": "4.14.1",
-    "playwrightVersion": "1.65.2",
+    "playwrightVersion": "1.66.0",
     "axeTags": [
       "wcag2a",
       "wcag2aa",
@@ -27,7 +27,7 @@
         "tag": "body",
         "role": null,
         "type": null,
-        "name": "Skip to main contentPlainPaperOfficial letters, made clearDemo · synthetic letters only DisplayEnglish and Greek lettersUnderstand an official letter, and know exactly what to do next.Paste a letter f",
+        "name": "Skip to main contentPlainPaperOfficial letters, made clearDemo · synthetic letters only DisplayUnderstand an official letter, and know exactly what to do next.Paste a letter from an insurer, tax offic",
         "className": "",
         "disabled": false,
         "pressed": null,
@@ -86,7 +86,7 @@
         "tag": "button",
         "role": null,
         "type": "button",
-        "name": "EnglishInsurance denial, clean scanEnglish insurance letter refusing a claim, with an appeal deadline. Shows a complete action card.",
+        "name": "Insurance denial, clean scanEnglish insurance letter refusing a claim, with an appeal deadline. Shows a complete action card.English",
         "className": "sample-card",
         "disabled": false,
         "pressed": null,
@@ -97,15 +97,15 @@
     {
       "step": "processing",
       "focus": {
-        "tag": "body",
+        "tag": "h1",
         "role": null,
         "type": null,
-        "name": "Skip to main contentPlainPaperOfficial letters, made clearDemo · synthetic letters only DisplayReading your letterEach fact is checked against the original text before you see it.Reading the documentR",
-        "className": "",
+        "name": "Reading your letter",
+        "className": "processing-title",
         "disabled": false,
         "pressed": null,
         "expanded": null,
-        "heading": false
+        "heading": true
       },
       "live": "Reading the document"
     },
@@ -116,7 +116,7 @@
         "role": null,
         "type": null,
         "name": "Insurance claim decision (denial) from Meridian Benefit Insurance Co.",
-        "className": "summary-title",
+        "className": "card-title",
         "disabled": false,
         "pressed": null,
         "expanded": null,
@@ -127,7 +127,7 @@
     },
     {
       "step": "evidence-control-reached",
-      "steps": 1,
+      "steps": 2,
       "focus": {
         "tag": "button",
         "role": null,
@@ -151,7 +151,7 @@
     },
     {
       "step": "approval-reached",
-      "steps": 8,
+      "steps": 7,
       "focus": {
         "tag": "input",
         "role": null,
@@ -223,35 +223,35 @@
   ],
   "consoleErrors": [
     {
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
     },
     {
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
     },
     {
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
     },
     {
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
     },
     {
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
     },
     {
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
     },
     {
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
     },
     {
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
     }
   ]

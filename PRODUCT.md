@@ -51,3 +51,7 @@ Synthetic fixtures in `src/web/src/lib/fixtures.ts` and `samples/`. Evaluation r
 ## Accessibility & Inclusion
 
 Keyboard-only core flow; linear-text readable result; never color alone; high contrast and large text as first-class states; visible focus; plain language around grade 6; 16px reading floor. Do not claim validation by disabled users.
+
+## Design Direction
+
+"Paper & Ink" (2026-12-15). A sheet of paper and a highlighter: warm paper ground (`--canvas`), white surfaces, ink-black actions and text, and one accent — highlighter yellow (`--highlight`) — spent only on evidence and the intake headline's promise. Two faces: Geist for the interface, a system book serif (`--font-serif`) for the letter. Selecting a fact draws a highlighter stroke across its source line; motion is limited to that, the live-status dot, and view entrances, all off under reduced motion. Tokens live in `src/web/src/styles/tokens.css`.
