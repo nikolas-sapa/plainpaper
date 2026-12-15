@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-15T16:01:16.196Z",
+    "commit": "4048636",
+    "branch": "test/accessibility-audit-main",
+    "baseUrl": "http://localhost:5188",
+    "axeVersion": "4.14.1",
+    "playwrightVersion": "1.65.2",
+    "axeTags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa",
+      "best-practice"
+    ],
+    "viewports": {
+      "desktop": "1280x900",
+      "narrow": "390x844"
+    },
+    "screenReader": "not run — see docs/ACCESSIBILITY-SCREEN-READER-CHECKLIST.md"
+  },
+  "screenshots": [
+    {
+      "name": "intake",
+      "file": "evaluation/screenshots/a11y/intake.png",
+      "commit": "4048636",
+      "sha256": "04ee81abd27712d3f622ccd767a36d6c80ab7e28332b755e33e1d8f4a1b0343d"
+    },
+    {
+      "name": "focus-evidence",
+      "file": "evaluation/screenshots/a11y/focus-evidence.png",
+      "commit": "4048636",
+      "sha256": "96ece22f958982039391a4b76f37859eb6d1cdd8734659b9017531d9abeabc74"
+    },
+    {
+      "name": "focus-evidence-viewport",
+      "file": "evaluation/screenshots/a11y/focus-evidence-viewport.png",
+      "commit": "4048636",
+      "sha256": "b0d985710373426f275ffe52e3abbdfc133e43f34ebbfc4f23c743de52697c70"
+    },
+    {
+      "name": "refusal",
+      "file": "evaluation/screenshots/a11y/refusal.png",
+      "commit": "4048636",
+      "sha256": "e2d7cfb1cfd716ca2044f0491b0b91ce2a50f19f30df524198f7cdf96b1fb65b"
+    },
+    {
+      "name": "high-contrast",
+      "file": "evaluation/screenshots/a11y/high-contrast.png",
+      "commit": "4048636",
+      "sha256": "b5e127a8637782045f07f8f120a5178e20d72c3877311d50c7d64ffa030b366d"
+    },
+    {
+      "name": "large-text",
+      "file": "evaluation/screenshots/a11y/large-text.png",
+      "commit": "4048636",
+      "sha256": "71ec017a94bc15e1ccae37653af750ccb03accef54672fdeb588a6fe9082996b"
+    },
+    {
+      "name": "narrow-width",
+      "file": "evaluation/screenshots/a11y/narrow-width.png",
+      "commit": "4048636",
+      "sha256": "6247b40117b91989e6497ff73fb25ff5478fd61e4e2c00d2b5fa3c0dc4d91a20"
+    },
+    {
+      "name": "narrow-width-intake",
+      "file": "evaluation/screenshots/a11y/narrow-width-intake.png",
+      "commit": "4048636",
+      "sha256": "6c7630e571f0cbeaa455732f0874ab756bed9699f32d64d7637f3763149c4ed1"
+    }
+  ]
+}

@@ -2,13 +2,29 @@
 
 The video is a transformation arc, not a feature tour.
 
-## Constraints
+## Event requirements (sourced)
 
-- Human-recorded.
+From the official rules and “What to submit” page
+(<https://ultra-fast-buildathon.fireworks.ai/rules>,
+<https://ultra-fast-buildathon.fireworks.ai/what-to-submit>):
+
+- Submit a demo video on HackerSquad.
+- Explain the problem and who it is for.
+- Run the project on screen with a real input and show the result.
+- Show a specific way Nexus was used in the build.
+- End with: “My favorite feature about Fireworks Nexus is…” followed by a concrete build example.
+- Video length, presenter rules, languages, and captions are **pending**.
+  Recheck before recording.
+
+## Our choices (not event rules)
+
+- We record the demo ourselves with a human narrator and no AI-generated
+  narration or video. We found no official rule that requires or bans this; it
+  is our choice for control and honesty. See
+  `docs/research/VIDEO-REQUIREMENTS-2026-12-15.md`.
 - One-take performable by a non-technical narrator.
-- No AI-generated narration or video.
-- Must end with: “My favorite feature about Fireworks Nexus is…” followed by a concrete build example.
-- Final video length/caption requirements must be rechecked before recording because some submission specs were pending during research.
+- Use synthetic documents on screen. Whether synthetic input satisfies “real
+  input” is an open question for the organizers; see the research note.
 
 ## Demo spine
 
