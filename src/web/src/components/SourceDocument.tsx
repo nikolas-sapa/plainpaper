@@ -139,7 +139,7 @@ export function SourceDocument({
           <h2 id="source-title" className="panel-title">
             <FileTextIcon /> Original letter
           </h2>
-          <p className="viewer-sub">{source.label}</p>
+          <div className="viewer-sub">{source.label}</div>
         </div>
         <span className="badge">{LANG[source.language]}</span>
       </header>
