@@ -143,7 +143,15 @@ export function SourceDocument({
         </div>
         <span className="badge">{LANG[source.language]}</span>
       </header>
-      <div className="viewer-canvas" ref={canvasRef} style={compact ? { maxHeight: '28rem' } : undefined}>
+      {/* Scrollable region: focusable so keyboard users can scroll the letter (axe: scrollable-region-focusable). */}
+      <div
+        className="viewer-canvas"
+        ref={canvasRef}
+        style={compact ? { maxHeight: '28rem' } : undefined}
+        tabIndex={0}
+        role="region"
+        aria-label={`Original letter text: ${source.label}`}
+      >
         <div className="paper" lang={source.language === 'other' ? undefined : source.language}>
           {segments.map((seg, index) => {
             const text = source.text.slice(seg.start, seg.end);
