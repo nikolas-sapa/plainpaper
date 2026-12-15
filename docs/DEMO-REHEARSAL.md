@@ -177,9 +177,9 @@ HackerSquad until Nikolas approves it and these are resolved.
 | --- | --- | --- |
 | “Paste a letter” without saying text-only | Browser v1 reads pasted text and `.txt`; decision 0003 cuts browser PDF/photo. | State “paste text or upload a `.txt`” and mark PDF/photo as roadmap. |
 | “For an insurance appeal, a guided draft…” | #28 is OPEN with no KEEP; the demo cut is card-only. | Remove from the demo description or gate it explicitly on an owner KEEP. |
-| “Live open-weight extraction via Nexus” with only the first receipt | The receipt proves a live call, but `accepted: false` because the sender evidence span did not match. | Say “first live call; validator rejected an unsupported sender span” or add a refreshed successful receipt before using it as clean proof. |
+| Using the first receipt as clean extraction proof | The committed receipt proves a live call, but its stored validation block says `accepted: false` because the sender span did not match. `--replay` now passes it, so the stored block is stale relative to current validators. | Say “first live call; validator rejected an unsupported sender span; current replay passes”, or show a refreshed successful receipt/dashboard. |
 | “Live reading in the web demo… pending merge of the #22 PR” | #22 is merged into main. | Point to `docs/LIVE-RUNTIME.md` and the current local proxy evidence. |
-| “Malformed model output rejected | `evaluation/nexus/` negative control” | `evaluation/nexus/fireworks-receipt.json` is now a live receipt, not the negative control. | Cite the `--mock-malformed` command/output or a current negative-control artifact. |
+| “Malformed model output rejected / `evaluation/nexus/` negative control” | `evaluation/nexus/fireworks-receipt.json` is now a live receipt, not the negative control. | Cite the `--mock-malformed` command/output or a current negative-control artifact. |
 | Any claim that photo/PDF/OCR is in the browser demo | Decision 0003 and `ACCESSIBILITY-TEST-NOTES.md` both say no. | Keep local intake as separately proven tooling only. |
 | Any cost/latency claim beyond a receipt | The committed receipt is the only durable evidence. | Quote only receipt values, with the receipt path and access date. |
 
