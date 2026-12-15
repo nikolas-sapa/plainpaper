@@ -32,6 +32,7 @@ This is not another generic document summarizer. The product must show:
 6. [Nexus implementation plan](docs/NEXUS-IMPLEMENTATION.md)
 7. [Demo plan](docs/DEMO-PLAN.md)
 8. [Research synthesis](docs/research/INTEL-2026-12-15.md)
+9. [Arcy adaptation analysis](docs/research/ARCY-ADAPTATION-ANALYSIS.md)
 
 ## Hard collaboration rules
 
