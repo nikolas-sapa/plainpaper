@@ -42,9 +42,13 @@ Plain-language pitch for judges and demo narration: [`docs/PITCH.md`](docs/PITCH
   (`evaluation/intake/`).
 - Evaluation runner: `node scripts/evaluate.ts` writes JSONL + Markdown
   receipts and fails on regressions.
-- Live Fireworks runtime call: harness implemented
-  (`scripts/fireworks-extract.ts`), blocked on a builder-owned
-  `FIREWORKS_API_KEY`; negative control passes.
+- Live Fireworks/Nexus runtime: works with `model=auto` (first live receipt:
+  `evaluation/nexus/fireworks-receipt.json`). Evidence spans are matched
+  whitespace-tolerantly and mapped back to exact source text; one repair
+  retry on empty/truncated/invalid output, then a safe failure.
+- Live reading in the web demo: a local proxy (`scripts/live-server.ts`)
+  keeps the key server-side. Every result is labeled **Live AI reading** or
+  **Sample playback · no AI call**.
 - Submission deadline: **Dec 21, 2026 07:59 UTC / 09:59 Athens**.
 - Demo: human-recorded; see [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md). Final
   length/presenter/caption rules are still pending official confirmation
@@ -66,9 +70,25 @@ node scripts/evaluate.ts
 # Intake self-test (macOS; writes evaluation/intake/)
 node scripts/intake.ts self-test --receipt evaluation/intake
 
-# Fireworks harness (needs FIREWORKS_API_KEY)
-node scripts/fireworks-extract.ts --mock-malformed
+# Fireworks harness
+node scripts/fireworks-extract.ts --mock-malformed   # offline negative control
+node scripts/fireworks-extract.ts --replay           # re-validate last live response offline
+FIREWORKS_API_KEY=... node scripts/fireworks-extract.ts --fixture en-insurance-denial-clean
 ```
+
+### Live reading
+
+Without a key, the demo plays back synthetic samples and refuses to guess
+pasted letters. To read pasted text with a live model:
+
+```sh
+FIREWORKS_API_KEY=... node scripts/live-server.ts   # terminal 1, 127.0.0.1:8787
+npm --prefix src/web run dev                        # terminal 2, proxies /api
+```
+
+The key stays in the proxy process. Pasted text goes to the Fireworks API for
+one answer and is not stored; logs hold metadata and a hash only. See
+[`docs/LIVE-RUNTIME.md`](docs/LIVE-RUNTIME.md).
 
 
 ## Team reading order
