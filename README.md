@@ -19,7 +19,7 @@ This is not another generic document summarizer. The product must show:
 Three things separate it from every tool that reads your mail for you:
 
 1. **It shows its work.** Tap a deadline, amount, or sender and the exact source line highlights in the original document. You are not trusting a machine's opinion; you are looking at the source.
-2. **It says "I don't know."** A blurry or cropped photo produces "I cannot confirm the deadline — the bottom of the page is missing. Take another photo, or ask a person." It never invents certainty.
+2. **It says "I don't know."** A blurry or cropped scan (shown with synthetic samples in v1) produces "I cannot confirm the deadline — the bottom of the page is missing. Take another photo, or ask a person." It never invents certainty.
 3. **It is built for people who cannot see the screen.** Keyboard-only operation, linear screen-reader output, large-text and high-contrast states, and no meaning carried by color alone.
 
 Under the hood the document is treated as untrusted input: text inside the letter is data, never instructions, and every displayed fact is either anchored to source text or labeled uncertain.
@@ -52,16 +52,21 @@ Plain-language pitch for judges and demo narration: [`docs/PITCH.md`](docs/PITCH
 
 ## Run locally
 
+Requirements: Node.js **22.18 or newer** (native TypeScript), npm. macOS only
+for the intake self-test. No API key is needed for the demo, tests, or
+evaluation. Verified from a fresh clone: [`docs/FRESH-CLONE.md`](docs/FRESH-CLONE.md).
+
 ```sh
-# Web demo
-npm --prefix src/web install
-npm --prefix src/web run dev
+# Web demo (sample letters work without any key)
+npm --prefix src/web ci
+npm --prefix src/web run dev        # http://localhost:5188
 
 # Tests (Node 22.18+; uses native TypeScript stripping)
-node --test tests/
+npm test
 
-# Evaluation receipts
+# Evaluation receipts (rewrites evaluation/results/, timestamps change)
 node scripts/evaluate.ts
+node scripts/workflow-run.ts
 
 # Intake self-test (macOS; writes evaluation/intake/)
 node scripts/intake.ts self-test --receipt evaluation/intake
@@ -121,7 +126,10 @@ The trust boundary matters: models extract and explain; deterministic code verif
 
 ## What is in scope for v1
 
-- Paste text, upload PDF, upload photo/scanned image.
+- Paste text or upload a `.txt` file in the browser. PDF and photo reading is
+  **not** in the v1 browser demo; it is proven only by the local macOS intake
+  CLI (`evaluation/intake/`) and is roadmap for the product
+  ([decision 0003](docs/decisions/0003-v1-text-only-browser-intake.md)).
 - English and Greek official/bureaucratic documents.
 - Action card with deadline, sender, amount, required actions, consequence, evidence links.
 - Plain-language explanation at roughly grade 6 reading level.
