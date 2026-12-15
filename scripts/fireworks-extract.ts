@@ -24,10 +24,11 @@ import { validateCard, validateSchema } from '../src/web/src/lib/verify.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE_URL = process.env.FIREWORKS_BASE_URL ?? 'https://api.fireworks.ai/inference/v1';
-// Open-weight-only routing. Override with FIREWORKS_MODEL to test another
-// Fireworks-hosted open-weight model; keep the evidence receipt in sync.
-const DEFAULT_MODEL =
-  process.env.FIREWORKS_MODEL ?? 'accounts/fireworks/models/llama-v3p3-70b-instruct';
+// Nexus Auto routes to Fireworks-hosted open-weight models and is the only
+// routing the current Nexus plan allows: explicit open-model IDs return
+// 403/404 (see docs/NEXUS-IMPLEMENTATION.md). Override FIREWORKS_MODEL only
+// on an account that permits explicit IDs; keep the evidence receipt in sync.
+const DEFAULT_MODEL = process.env.FIREWORKS_MODEL ?? 'auto';
 
 const SYSTEM_PROMPT = `You extract facts from a bureaucratic document for PlainPaper Access.
 
