@@ -1,31 +1,30 @@
-/* PlainPaper design tokens.
-   Identity: a calm, precise product surface. Cool neutral ground, white
-   surfaces, 1px hairlines, one ink-blue accent for actions, selection and
-   evidence. Colour is spent on state only; every status pairs an icon and a
-   text label, never colour alone.
+/* PlainPaper design tokens — "Paper & Ink".
+   Identity: a sheet of paper and a highlighter. Warm paper ground, white
+   surfaces, ink-black actions and text, and ONE accent: highlighter yellow,
+   spent only on evidence (the proof that a fact came from the letter).
+   Two faces: Geist for the interface, a book serif for the letter itself.
+   Status colours mark state only; every status pairs an icon and a word.
    Themes: default light; [data-contrast='high'] on <html>; text scale via
    [data-textsize='large'] (all sizes are rem, so the whole UI scales).
-   Reading text never drops below 16px: hierarchy comes from weight, colour
-   and spacing, not from shrinking type. */
+   Reading text never drops below 16px. */
 
 :root {
   color-scheme: light;
 
-  /* Type */
+  /* Type: interface sans + letter serif (system serif, no download). */
   --font-sans: 'Geist Variable', Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  /* Letter text uses the same face: one family across the product (issue #33). */
-  --font-serif: var(--font-sans);
+  --font-serif: 'Iowan Old Style', 'New York', ui-serif, Charter, 'Bitstream Charter', Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
   --root-size: 16px;
   --text-xs: 0.75rem;    /* 12 — tags only */
   --text-sm: 0.875rem;   /* 14 — labels, buttons, captions */
   --text-base: 1rem;     /* 16 — body */
-  --text-md: 1.0625rem;  /* 17 — lead body */
+  --text-md: 1.0625rem;  /* 17 — lead body, letter text */
   --text-lg: 1.1875rem;  /* 19 */
   --text-xl: 1.375rem;   /* 22 */
-  --text-2xl: 1.875rem;  /* 30 */
-  --text-3xl: 2.625rem;  /* 42 */
+  --text-2xl: 1.75rem;   /* 28 */
+  --text-3xl: 2.75rem;   /* 44 */
 
   /* Space (4px grid) */
   --s-1: 0.25rem;
@@ -40,32 +39,35 @@
   --s-16: 4rem;
 
   --radius-sm: 6px;
-  --radius: 8px;
-  --radius-lg: 10px;
+  --radius: 10px;
+  --radius-lg: 16px;
   --radius-full: 999px;
 
-  /* Cool neutrals. text-3 keeps ≥ 5:1 on canvas. */
-  --canvas: #f7f8fa;
+  /* Warm paper neutrals. text-3 keeps ≥ 5.5:1 on canvas. */
+  --canvas: #f5f4ef;
   --surface: #ffffff;
-  --surface-sunken: #f9fafb;
-  --surface-hover: #f2f4f7;
-  --border: #e4e7ec;
-  --border-strong: #d0d5dd;
-  --text: #0d1117;
-  --text-2: #3a414d;
-  --text-3: #5a6270;
+  --surface-sunken: #fafaf7;
+  --surface-hover: #f0efe9;
+  --border: #e7e5dd;
+  --border-strong: #d2cfc4;
+  --text: #16150f;
+  --text-2: #3c3a33;
+  --text-3: #5d5a50;
 
-  /* Brand: ink blue. Primary actions, focus, links, selection, evidence. */
-  --brand: #3146d6;
-  --brand-hover: #2636b5;
-  --brand-soft: #eef0fd;
-  --brand-border: #c7cdf6;
+  /* Ink: primary actions, focus, links, selection. */
+  --brand: #16150f;
+  --brand-hover: #34322b;
+  --brand-soft: #f0efe9;
+  --brand-border: #d2cfc4;
   --on-brand: #ffffff;
+
+  /* The one accent: highlighter yellow. Evidence only. */
+  --highlight: #ffd43b;
 
   /* Aliases used by components */
   --accent: var(--brand);
   --accent-hover: var(--brand-hover);
-  --accent-text: var(--brand-hover);
+  --accent-text: var(--brand);
   --accent-soft: var(--brand-soft);
   --accent-border: var(--brand-border);
 
@@ -74,34 +76,35 @@
   --on-primary: var(--on-brand);
 
   /* Status: icons and short status text; tinted fills only for safety alerts. */
-  --danger: #bf2a1e;
+  --danger: #b42318;
   --danger-soft: #fef3f2;
   --danger-border: #f6cdc8;
-  --warning: #935c00;
-  --warning-soft: #fffaeb;
-  --warning-border: #f3dfa8;
+  --warning: #8a5300;
+  --warning-soft: #fff8e6;
+  --warning-border: #f1dca6;
   --info: var(--brand);
   --info-soft: var(--brand-soft);
   --info-border: var(--brand-border);
-  --success: #0f7346;
-  --success-soft: #f0f9f4;
-  --success-border: #c3e6d2;
-  --neutral: #3a414d;
-  --neutral-soft: #f2f4f7;
-  --neutral-border: #e4e7ec;
+  --success: #0b6b40;
+  --success-soft: #eff8f2;
+  --success-border: #bfe2cd;
+  --live: #12a150;
+  --neutral: #3c3a33;
+  --neutral-soft: #f0efe9;
+  --neutral-border: #e7e5dd;
 
-  /* Evidence: highlighter yellow in the letter. */
-  --mark: rgba(255, 214, 51, 0.28);
-  --mark-line: #c99a06;
-  --mark-active: #ffe066;
-  --mark-active-line: #b07d00;
-  --mark-active-text: #0d1117;
+  /* Evidence: highlighter marks in the letter. */
+  --mark: rgba(255, 212, 59, 0.3);
+  --mark-line: #d4a106;
+  --mark-active: var(--highlight);
+  --mark-active-line: #b98a00;
+  --mark-active-text: #16150f;
 
-  /* Elevation: one hairline shadow; one soft lift for overlays. */
-  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.04);
-  --shadow-md: 0 12px 32px -8px rgba(16, 24, 40, 0.16), 0 2px 6px -2px rgba(16, 24, 40, 0.06);
-  --shadow-paper: 0 1px 2px rgba(16, 24, 40, 0.05);
+  /* Elevation: hairline shadow; soft lift for overlays; real paper for the letter. */
+  --shadow-xs: 0 1px 2px rgba(22, 21, 15, 0.04);
+  --shadow-sm: 0 1px 2px rgba(22, 21, 15, 0.04), 0 2px 8px -2px rgba(22, 21, 15, 0.06);
+  --shadow-md: 0 16px 40px -12px rgba(22, 21, 15, 0.2), 0 2px 6px -2px rgba(22, 21, 15, 0.06);
+  --shadow-paper: 0 1px 1px rgba(22, 21, 15, 0.04), 0 12px 32px -16px rgba(22, 21, 15, 0.22);
 
   --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand);
 
@@ -109,9 +112,10 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-fast: 120ms;
   --dur: 180ms;
+  --dur-draw: 520ms;
 
-  --header-h: 3.5rem;
-  --page-max: 76rem;
+  --header-h: 3.75rem;
+  --page-max: 78rem;
 }
 
 [data-textsize='large'] {
@@ -159,6 +163,8 @@
   --mark-active: #ffd600;
   --mark-active-line: #ffd600;
   --mark-active-text: #000000;
+  --highlight: #ffd600;
+  --live: #8ff0b4;
 
   --shadow-xs: none;
   --shadow-sm: none;
