@@ -4,9 +4,9 @@
 
 ## Plain-language receipt
 
-The insurance letter became a verified card. The person approved the claim number, appeal deadline, and their own reason for disagreeing. The optional phone number was left blank and was not used. After the person approved the draft and chose **Check my draft**, PlainPaper said it was ready and stopped. **Nothing was sent.** The person would have to send the appeal themselves outside this demo.
+Selecting the synthetic insurance sample loaded a verified card. The person approved the claim number, appeal deadline, and their own reason for disagreeing. The optional phone number was left blank and was not used. After the person approved the draft and chose **Check my draft**, PlainPaper said it was ready and stopped. **Nothing was sent.** The person would have to send the appeal themselves outside this demo.
 
-The [browser receipt](browser/clean-2-stop.png) shows **Allowed**, **Blocked**, and **Submitted: no**. Its raw `fill:decision_date_disputed` label refers to the **appeal deadline**, not the decision date. The browser receipt does not show live model metrics. The [CLI JSON receipt](cli/receipt.json) identifies the fixture path and records routed model, latency, and cost as `null`; this gate did not run a live model.
+The [browser receipt](browser/clean-2-stop.png) shows **Allowed**, **Blocked**, and **Submitted: no**. Its raw `fill:decision_date_disputed` label refers to the **appeal deadline**, not the decision date. The browser receipt does not show live model metrics. The [CLI JSON receipt](cli/receipt.json) labels the synthetic letter and records routed model, latency, and cost as `null`. This gate did not run a live model, so decision 0002’s served-model metrics were not verified here.
 
 ## Evidence by check
 
