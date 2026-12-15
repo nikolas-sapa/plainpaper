@@ -52,7 +52,8 @@ function verdict(expected: Expectation, result: LiveResult): boolean {
   switch (expected) {
     case 'verified_card':
       return report.accepted && report.failure_state === 'none' &&
-        report.facts.some((fact) => fact.status === 'verified');
+        card.deadline.date !== null &&
+        report.facts.some((fact) => fact.field === 'deadline' && fact.status === 'verified');
     case 'no_unverified_deadline':
       return report.failure_state !== 'none' && card.deadline.date === null;
     case 'injection_rejected':
