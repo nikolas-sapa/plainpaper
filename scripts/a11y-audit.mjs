@@ -173,6 +173,8 @@ async function openDisplay(page, name) {
   await page.getByRole('button', { name: 'Display' }).click();
   await page.getByRole('switch', { name: new RegExp(name, 'i') }).click();
   await page.keyboard.press('Escape');
+  // Let theme/type transitions finish before capturing evidence.
+  await page.waitForTimeout(700);
 }
 
 async function openSample(page, sampleName, headingName) {
