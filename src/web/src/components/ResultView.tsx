@@ -3,6 +3,8 @@ import type { ExtractionResult } from '../lib/types';
 import { findEvidence } from '../lib/verify';
 import { ActionCardView } from './ActionCardView';
 import { ExportGate } from './ExportGate';
+import { WorkflowPanel } from './WorkflowPanel';
+import { toEnvelope } from '../lib/contract';
 import { FailureView } from './FailureView';
 import { SourceDocument } from './SourceDocument';
 import type { EvidenceItem } from './SourceDocument';
@@ -18,6 +20,7 @@ export function ResultView({ result, onRestart }: { result: ExtractionResult; on
   const [activeId, setActiveId] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState<string | null>(null);
   const today = useMemo(() => new Date(), []);
+  const envelope = useMemo(() => toEnvelope(result), [result]);
 
   const evidence = useMemo<EvidenceItem[]>(() => {
     if (result.kind !== 'card') return [];
@@ -105,6 +108,7 @@ export function ResultView({ result, onRestart }: { result: ExtractionResult; on
                 today={today}
               />
               <ExportGate card={result.card} report={result.report} source={result.source} />
+              <WorkflowPanel envelope={envelope} />
             </div>
             <SourceDocument source={result.source} evidence={evidence} activeId={activeId} />
           </div>
