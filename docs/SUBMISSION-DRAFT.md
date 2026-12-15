@@ -3,6 +3,12 @@
 Status: **draft for owner review. Do not paste into HackerSquad until Nikolas approves.**
 Every claim below links to evidence. Anything not yet evidenced is marked.
 
+> **Demo rehearsal review flags (2026-12-15):** resolve the stale-claim table in
+> [`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md#stale-claims-to-flag-in-the-submission-draft)
+> before submitting. It covers text-only intake, the OPEN #28 card-only cut,
+> the merged #22 live-reading note, malformed-output evidence, and the first
+> receipt’s stored `accepted: false` versus the current replay.
+
 ## Required form fields (from the HackerSquad builder guide)
 
 - [ ] Project name
