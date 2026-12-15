@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ExtractStep } from './lib/extract';
 import { extract } from './lib/extract';
 import type { ExtractionResult, IntakeInput } from './lib/types';
+import { AppHeader } from './components/AppHeader';
 import { Intake } from './components/Intake';
 import { Processing } from './components/Processing';
 import { ResultView } from './components/ResultView';
@@ -14,8 +15,8 @@ type View =
 
 /**
  * App shell. One linear flow: intake → processing → result.
- * Keyboard-only users reach every state; focus moves to the view heading on
- * each transition so screen-reader users hear where they are.
+ * Focus moves to the new view's heading on each transition so keyboard and
+ * screen-reader users hear where they are.
  */
 export function App() {
   const [view, setView] = useState<View>({ name: 'intake' });
@@ -23,10 +24,9 @@ export function App() {
   const prefs = useDisplayPrefs();
 
   useEffect(() => {
-    // Move focus to the new view's heading after a transition, so keyboard and
-    // screen-reader users hear where they are.
     const id = requestAnimationFrame(() => {
-      document.querySelector<HTMLElement>('[data-view-heading]')?.focus();
+      document.querySelector<HTMLElement>('[data-view-heading]')?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
     });
     return () => cancelAnimationFrame(id);
   }, [view.name]);
@@ -38,40 +38,17 @@ export function App() {
     setView({ name: 'result', result });
   }
 
+  const home = () => setView({ name: 'intake' });
+
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
 
-      <header className="app-header">
-        <div className="app-header-inner">
-          <div className="brand">
-            <p className="brand-name">PlainPaper Access</p>
-            <p className="brand-tag">Letters, explained and checked</p>
-          </div>
-          <div className="display-toggles" role="group" aria-label="Display settings">
-            <button
-              type="button"
-              className="toggle"
-              aria-pressed={prefs.highContrast}
-              onClick={prefs.toggleContrast}
-            >
-              High contrast
-            </button>
-            <button
-              type="button"
-              className="toggle"
-              aria-pressed={prefs.largeText}
-              onClick={prefs.toggleLargeText}
-            >
-              Large text
-            </button>
-          </div>
-        </div>
-      </header>
+      <AppHeader prefs={prefs} onHome={home} />
 
-      <main className="app-main" id="main">
+      <main id="main">
         {view.name === 'intake' ? (
           <Intake
             onText={(text) => run({ kind: 'text', text })}
@@ -81,21 +58,17 @@ export function App() {
 
         {view.name === 'processing' ? <Processing step={step} /> : null}
 
-        {view.name === 'result' ? (
-          <ResultView result={view.result} onRestart={() => setView({ name: 'intake' })} />
-        ) : null}
+        {view.name === 'result' ? <ResultView result={view.result} onRestart={home} /> : null}
       </main>
 
-      <footer className="app-footer">
-        <div className="app-footer-inner">
-          <p style={{ margin: 0 }}>
-            Demo build for the Fireworks Ultra-fast Buildathon. Every letter here is a synthetic
-            fixture — fictional names, amounts, and identifiers. Do not use real medical, legal, or
-            financial documents in a public demo.
+      <footer className="footer">
+        <div className="footer-inner">
+          <p>
+            All letters in this demo are synthetic. Nothing you paste is stored or sent. Not legal or
+            financial advice.
           </p>
-          <p style={{ margin: '0.5rem 0 0' }}>
-            Nothing you type leaves your device in this build. Source:{' '}
-            <a href="https://github.com/nikolas-sapa/plainpaper">github.com/nikolas-sapa/plainpaper</a>
+          <p>
+            <a href="https://github.com/nikolas-sapa/plainpaper">Source on GitHub</a>
           </p>
         </div>
       </footer>

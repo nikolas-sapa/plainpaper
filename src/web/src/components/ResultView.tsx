@@ -1,119 +1,135 @@
 import { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { ExtractionResult } from '../lib/types';
 import { findEvidence } from '../lib/verify';
+import { toEnvelope } from '../lib/contract';
 import { ActionCardView } from './ActionCardView';
 import { ExportGate } from './ExportGate';
-import { WorkflowPanel } from './WorkflowPanel';
-import { toEnvelope } from '../lib/contract';
 import { FailureView } from './FailureView';
 import { SourceDocument } from './SourceDocument';
 import type { EvidenceItem } from './SourceDocument';
-import { ArrowLeftIcon } from './icons';
+import { WorkflowPanel } from './WorkflowPanel';
+import { ArrowLeftIcon, ShieldAlertIcon, ShieldCheckIcon } from './icons';
 
 /**
- * Result view: action card and original letter side by side (stacked on
- * small screens). Selecting a fact's evidence button highlights the exact
- * line in the original and announces it — sighted, keyboard, and screen
- * reader users get the same answer.
+ * Result: action card beside the original letter (stacked on small screens).
+ * A fact's "Show in letter" control highlights its exact source line and
+ * announces it — sighted, keyboard, and screen-reader users get the same answer.
  */
 export function ResultView({ result, onRestart }: { result: ExtractionResult; onRestart: () => void }) {
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [announcement, setAnnouncement] = useState<string | null>(null);
+  const [announcement, setAnnouncement] = useState('');
   const today = useMemo(() => new Date(), []);
   const envelope = useMemo(() => toEnvelope(result), [result]);
 
   const evidence = useMemo<EvidenceItem[]>(() => {
     if (result.kind !== 'card') return [];
     const { card, source } = result;
-    const items: EvidenceItem[] = [];
-    const deadline = findEvidence(source, card.deadline.evidence);
-    if (deadline.kind === 'verified') {
-      items.push({ id: 'deadline', label: 'the deadline', span: deadline.span });
-    } else {
-      items.push({ id: 'deadline', label: 'the deadline', span: null });
-    }
-    card.amounts.forEach((a, i) => {
-      const s = findEvidence(source, a.evidence);
-      items.push({
-        id: `amount-${i}`,
-        label: a.label.toLowerCase(),
-        span: s.kind === 'verified' ? s.span : null,
-      });
-    });
-    card.required_actions.forEach((r, i) => {
-      const s = findEvidence(source, r.evidence);
-      items.push({
-        id: `action-${i}`,
-        label: `step ${i + 1}`,
-        span: s.kind === 'verified' ? s.span : null,
-      });
-    });
-    const sender = findEvidence(source, card.sender.evidence);
-    items.push({
-      id: 'sender',
-      label: 'the sender',
-      span: sender.kind === 'verified' ? sender.span : null,
-    });
-    return items;
+    const span = (excerpt: string | null) => {
+      const s = findEvidence(source, excerpt);
+      return s.kind === 'verified' ? s.span : null;
+    };
+    return [
+      { id: 'deadline', label: 'the deadline', span: span(card.deadline.evidence) },
+      ...card.amounts.map((a, i) => ({ id: `amount-${i}`, label: a.label.toLowerCase(), span: span(a.evidence) })),
+      ...card.required_actions.map((r, i) => ({ id: `action-${i}`, label: `step ${i + 1}`, span: span(r.evidence) })),
+      { id: 'sender', label: 'the sender', span: span(card.sender.evidence) },
+    ];
   }, [result]);
 
   function onEvidence(id: string) {
     const item = evidence.find((e) => e.id === id);
-    if (!item) return;
-    setActiveId(id);
-    if (item.span) {
-      setAnnouncement(
-        `Shown in the original letter: “${item.span.excerpt}” — this is the line that supports ${item.label}.`,
-      );
-    } else {
-      setAnnouncement(
-        `No confirmed source line for ${item.label}. This fact is marked “Not confirmed”.`,
-      );
+    if (!item?.span) return;
+    if (activeId === id) {
+      setActiveId(null);
+      setAnnouncement('Highlight cleared.');
+      return;
     }
+    setActiveId(id);
+    setAnnouncement(`Highlighted in the original letter: “${item.span.excerpt}” — the line that supports ${item.label}.`);
   }
 
-  return (
-    <div>
-      <div className="result-actions">
-        <button type="button" className="btn btn-secondary" onClick={onRestart}>
-          <ArrowLeftIcon /> Start over with another letter
-        </button>
-      </div>
-
-      {result.kind === 'card' ? (
-        <p className="announcement" role="status" aria-live="polite">
-          {announcement ?? 'Every fact below is checked against the original letter beside it.'}
-        </p>
-      ) : null}
-
-      {result.kind === 'failure' ? (
+  if (result.kind === 'failure') {
+    return (
+      <div className="page page--wide">
+        <Toolbar onRestart={onRestart} />
         <FailureView failure={result} onRestart={onRestart} />
-      ) : (
-        <div>
-          <h1
-            data-view-heading
-            tabIndex={-1}
-            style={{ outline: 'none', marginBottom: '1rem' }}
-          >
-            Your letter, in plain language
-          </h1>
-          <div className="result-grid">
-            <div>
-              <ActionCardView
-                card={result.card}
-                report={result.report}
-                evidence={evidence}
-                activeId={activeId}
-                onEvidence={onEvidence}
-                today={today}
-              />
-              <ExportGate card={result.card} report={result.report} source={result.source} />
-              <WorkflowPanel envelope={envelope} />
-            </div>
-            <SourceDocument source={result.source} evidence={evidence} activeId={activeId} />
-          </div>
+      </div>
+    );
+  }
+
+  const report = result.report;
+  const matched = report?.facts.filter((f) => f.status === 'verified').length ?? 0;
+
+  return (
+    <div className="page page--wide">
+      <Toolbar onRestart={onRestart} current={result.source.label}>
+        {report ? (
+          report.accepted ? (
+            <span className="badge badge--success">
+              <ShieldCheckIcon size={13} /> Verified · {matched}/{report.facts.length} facts
+            </span>
+          ) : (
+            <span className="badge badge--danger">
+              <ShieldAlertIcon size={13} /> Needs a person to check
+            </span>
+          )
+        ) : null}
+      </Toolbar>
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {announcement}
+      </p>
+
+      <div className="result-layout">
+        <div className="stack">
+          <ActionCardView
+            card={result.card}
+            report={report}
+            evidence={evidence}
+            activeId={activeId}
+            onEvidence={onEvidence}
+            today={today}
+          />
+          <WorkflowPanel envelope={envelope} />
+          <ExportGate card={result.card} report={report} source={result.source} />
         </div>
-      )}
+        <SourceDocument
+          source={result.source}
+          evidence={evidence}
+          activeId={activeId}
+          flaggedLines={report?.injection.matches.map((m) => m.line) ?? []}
+        />
+      </div>
     </div>
+  );
+}
+
+function Toolbar({
+  onRestart,
+  current,
+  children,
+}: {
+  onRestart: () => void;
+  current?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <nav className="result-toolbar" aria-label="Result">
+      <div className="crumbs">
+        <button type="button" className="btn btn--ghost btn--sm" onClick={onRestart}>
+          <ArrowLeftIcon size={14} /> New letter
+        </button>
+        {current ? (
+          <>
+            <span className="crumbs-sep" aria-hidden="true">
+              /
+            </span>
+            <span className="crumbs-current">{current}</span>
+          </>
+        ) : null}
+      </div>
+      {children}
+    </nav>
   );
 }
