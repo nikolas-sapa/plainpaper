@@ -1,21 +1,18 @@
 /**
- * Extraction pipeline adapter (mock).
- * In the real build this calls a Fireworks-hosted open-weight model for
- * structured extraction + plain-language drafting, then runs the same
- * deterministic verification. The UI only knows this interface, so the mock
- * can be swapped for the live adapter without touching a component.
+ * Extraction pipeline adapter.
  *
- * Mock behavior, honestly disclosed to the user:
- * - Sample fixtures return their pre-verified result (with simulated latency).
- * - Arbitrary pasted text is NOT guessed. The mock says it cannot read it and
- *   returns a needs_human_review state — the same behavior the product
- *   promises for unsupported input.
+ * - Sample fixtures: deterministic playback, labeled `origin.mode = 'fixture'`.
+ * - Pasted text: sent to the local live proxy (`scripts/live-server.ts`, via
+ *   the Vite `/api` proxy) when it is running with a key. The proxy calls
+ *   Fireworks/Nexus server-side; the key never reaches the browser. Results
+ *   are labeled `origin.mode = 'live'`.
+ * - No proxy: pasted text is NOT guessed; a needs_human_review state says so.
  *
  * Every card, fixture or live, passes through `validateCard` before the UI
  * sees it. The model never decides what counts as verified.
  */
 import { FIXTURES, getFixture } from './fixtures.ts';
-import type { ExtractionResult, IntakeInput, VerificationReport } from './types.ts';
+import type { ExtractionResult, IntakeInput, RunOrigin, VerificationReport } from './types.ts';
 import { validateCard } from './verify.ts';
 
 export interface ExtractStep {
@@ -47,14 +44,15 @@ function normalize(text: string): string {
  */
 export function resolveExtraction(input: IntakeInput, today: Date = new Date()): ExtractionResult {
   const raw = resolveRaw(input);
-  if (raw.kind === 'failure') return raw;
+  const origin: RunOrigin = { mode: raw === UNKNOWN ? 'none' : 'fixture' };
+  if (raw.kind === 'failure') return { ...raw, origin };
   const report = validateCard(raw.card, raw.source, { today });
-  return { ...raw, report };
+  return { ...raw, report, origin };
 }
 
 function resolveRaw(input: IntakeInput): ExtractionResult {
   if (input.kind === 'fixture') {
-    return getFixture(input.fixtureId)?.result ?? unknownInputResult();
+    return getFixture(input.fixtureId)?.result ?? UNKNOWN;
   }
 
   // Pasted or uploaded text: match verbatim against known fixtures.
@@ -63,7 +61,52 @@ function resolveRaw(input: IntakeInput): ExtractionResult {
     const match = FIXTURES.find((f) => normalize(f.source.text).includes(pasted));
     if (match) return match.result;
   }
-  return unknownInputResult();
+  return UNKNOWN;
+}
+
+export interface LiveStatus {
+  available: boolean;
+  model?: string;
+}
+
+/** Ask the local proxy whether live reading is on. Never throws. */
+export async function liveStatus(): Promise<LiveStatus> {
+  try {
+    const res = await fetch('/api/health', { headers: { accept: 'application/json' } });
+    if (!res.ok) return { available: false };
+    const body = (await res.json()) as { live?: boolean; model?: string };
+    return { available: body.live === true, model: body.model };
+  } catch {
+    return { available: false };
+  }
+}
+
+async function extractViaProxy(text: string): Promise<ExtractionResult | null> {
+  let res: Response;
+  try {
+    res = await fetch('/api/extract', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+  } catch {
+    return null;
+  }
+  // Proxy absent (Vite answers 404/5xx), no key (503), or request rejected:
+  // fall back to the honest "live reading is off" refusal.
+  if (!res.ok) return null;
+  try {
+    return (await res.json()) as ExtractionResult;
+  } catch {
+    return {
+      kind: 'failure',
+      failure: 'needs_human_review',
+      source: null,
+      message: 'The reading service sent back something PlainPaper could not check, so nothing is shown. Nothing was guessed.',
+      recovery: ['Try again in a moment.', 'Or use one of the sample letters.'],
+      origin: { mode: 'live' },
+    };
+  }
 }
 
 export async function extract(
@@ -71,6 +114,20 @@ export async function extract(
   callbacks: ExtractCallbacks = {},
 ): Promise<ExtractionResult> {
   const { onStep } = callbacks;
+
+  if (input.kind === 'text') {
+    const playback = resolveExtraction(input);
+    if (playback.origin?.mode !== 'fixture') {
+      onStep?.('reading');
+      onStep?.('extracting');
+      const live = await extractViaProxy(input.text);
+      if (live) {
+        onStep?.('verifying');
+        onStep?.('done');
+        return live;
+      }
+    }
+  }
 
   await wait(STEP_MS.reading);
   onStep?.('reading');
@@ -84,18 +141,20 @@ export async function extract(
 }
 
 export function unknownInputResult(): ExtractionResult {
-  return {
-    kind: 'failure',
-    failure: 'needs_human_review',
-    source: null,
-    message:
-      'I cannot read this document yet. This demo build only understands the sample letters listed on the start screen. I will not guess what an unknown letter means — a wrong guess about a deadline or an amount is worse than no answer.',
-    recovery: [
-      'Use one of the sample letters below to see how PlainPaper works.',
-      'In the full product, this is where a real extraction would run.',
-    ],
-  };
+  return { ...UNKNOWN, origin: { mode: 'none' } };
 }
+
+const UNKNOWN: ExtractionResult = {
+  kind: 'failure',
+  failure: 'needs_human_review',
+  source: null,
+  message:
+    'Live reading is not switched on in this copy of PlainPaper, so I cannot read a new letter. I will not guess what it means — a wrong guess about a deadline or an amount is worse than no answer.',
+  recovery: [
+    'Use one of the sample letters to see how PlainPaper works.',
+    'To read your own text, start the local live server (see README: "Live reading").',
+  ],
+};
 
 export function reportIsSafe(report: VerificationReport | undefined): boolean {
   return report?.accepted === true;

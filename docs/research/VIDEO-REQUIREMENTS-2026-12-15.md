@@ -70,3 +70,36 @@ Ask the event team on Discord or at submission office hours:
   tooling allows, uploaded through the HackerSquad project form.
 - Use only synthetic documents on screen.
 - End with the exact required sentence.
+
+## Re-check — 2026-12-15 (second pass, issue #32)
+
+Same four sources, re-read the same day. No change in the official rules.
+
+| Item | Status | Exact wording (source) |
+| --- | --- | --- |
+| Length | Still pending | "Video length, presenter rules, languages, and captions are pending." (rules) |
+| Presenter / team visibility | Still pending | same sentence (rules) |
+| Captions / language | Still pending | same sentence (rules) |
+| File format / upload | Not specified; upload inside the HackerSquad project form | "record and save a video demo in the project form" (HackerSquad) |
+| Required closing sentence | Confirmed | Say "My favorite feature about Fireworks Nexus is…" and finish with an example from your build (What to submit) |
+| Real input on screen | Confirmed | "Run the project on screen with a real input." (What to submit) |
+| Nexus shown specifically | Confirmed | "show a specific way you used Nexus" (rules) |
+| AI video/voice | **No rule found** on any official page | — |
+| Deadline | Confirmed on official site; HackerSquad still says "Not announced yet" | "Submissions close Monday, December 21 at 07:59 UTC." (rules) |
+| Draft vs submitted | Confirmed | "Saving a draft does not submit it." (HackerSquad) |
+
+### Consequences for our docs
+
+- `docs/DEMO-PLAN.md` and `docs/TEAM-WORKFLOW.md` say AI-generated video/voice
+  is prohibited. We found no such rule. Keep the human-recorded plan (it is
+  safe either way), but cite it as a **team choice**, not an event rule.
+- "Real input": showing only pre-written sample playback may not satisfy
+  this. Prefer a live reading of a pasted synthetic letter (PR for #22) with
+  the "Live AI reading" badge visible, then use samples for failure states.
+
+### Go / no-go
+
+- **Go** to rehearse with a 2–3 minute target.
+- **No-go** to final recording until length/caption rules are posted or an
+  organizer answers. Ask on Discord / submission office hours (Dec 20, 18:00
+  UTC) and re-run this check immediately before recording.

@@ -30,16 +30,63 @@ export function findEvidence(
     return { kind: 'unverified', reason: 'No source line was given for this fact.' };
   }
   const start = source.text.indexOf(excerpt);
-  if (start === -1) {
+  if (start !== -1) {
     return {
-      kind: 'unverified',
-      reason: 'The line the model cited does not appear in the original document.',
+      kind: 'verified',
+      span: { excerpt, start, end: start + excerpt.length },
     };
   }
+  // Models often join a multi-line quote with spaces or straighten quotes.
+  // Match on whitespace/punctuation-normalized text, then map back to exact
+  // offsets so the highlighted span is always the original source text.
+  const span = findNormalized(source.text, excerpt);
+  if (span) return { kind: 'verified', span };
   return {
-    kind: 'verified',
-    span: { excerpt, start, end: start + excerpt.length },
+    kind: 'unverified',
+    reason: 'The line the model cited does not appear in the original document.',
   };
+}
+
+const CHAR_EQUIV: Record<string, string> = {
+  '‘': "'", '’': "'", '“': '"', '”': '"',
+  '–': '-', '—': '-', ' ': ' ',
+};
+
+/** Collapse whitespace runs to one space and fold typographic punctuation, keeping an index map. */
+function normalizeWithMap(text: string): { norm: string; map: number[] } {
+  let norm = '';
+  const map: number[] = [];
+  let inSpace = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = CHAR_EQUIV[text[i]] ?? text[i];
+    if (/\s/.test(ch)) {
+      if (!inSpace && norm.length > 0) {
+        norm += ' ';
+        map.push(i);
+      }
+      inSpace = true;
+      continue;
+    }
+    inSpace = false;
+    norm += ch;
+    map.push(i);
+  }
+  if (norm.endsWith(' ')) {
+    norm = norm.slice(0, -1);
+    map.pop();
+  }
+  return { norm, map };
+}
+
+function findNormalized(text: string, excerpt: string): VerifiedSpan | null {
+  const needle = normalizeWithMap(excerpt).norm;
+  if (needle.length < 8) return null; // too short to be meaningful evidence
+  const { norm, map } = normalizeWithMap(text);
+  const at = norm.indexOf(needle);
+  if (at === -1) return null;
+  const start = map[at];
+  const end = map[at + needle.length - 1] + 1;
+  return { excerpt: text.slice(start, end), start, end };
 }
 
 export interface VerifiedDeadline {

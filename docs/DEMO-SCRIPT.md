@@ -38,8 +38,8 @@ get the least help. This is PlainPaper Access."
 
 **Action:** choose "Insurance denial, clean scan".
 
-**Narrator:** "I choose a sample letter. In the real product you would paste it,
-upload a PDF, or take a photo."
+**Narrator:** "I choose a sample letter. You can also paste the text of any
+letter. Reading photos and PDFs is next on our roadmap."
 
 ### 0:25–0:50 — Transformation
 

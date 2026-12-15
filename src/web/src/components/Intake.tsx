@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ChangeEvent, DragEvent, FormEvent, KeyboardEvent } from 'react';
 import { FIXTURES } from '../lib/fixtures';
+import { liveStatus } from '../lib/extract';
+import type { LiveStatus } from '../lib/extract';
 import { AlertTriangleIcon, ArrowRightIcon, CheckIcon, LockIcon, UploadIcon } from './icons';
 
 interface IntakeProps {
@@ -42,6 +44,14 @@ export function Intake({ onText, onFixture }: IntakeProps) {
   const [text, setText] = useState('');
   const [drag, setDrag] = useState(false);
   const [fileMessage, setFileMessage] = useState<string | null>(null);
+  const [live, setLive] = useState<LiveStatus | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void liveStatus().then((s) => alive && setLive(s));
+    return () => {
+      alive = false;
+    };
+  }, []);
   const canSubmit = text.trim().length > 0;
 
   function submit(event: FormEvent) {
@@ -135,7 +145,10 @@ export function Intake({ onText, onFixture }: IntakeProps) {
             />
             <div className="composer-footer">
               <div className="composer-meta" id="letter-privacy">
-                <LockIcon size={14} /> Stays on this device
+                <LockIcon size={14} />{' '}
+                {live?.available
+                  ? 'Live reading on: your text goes to the Fireworks AI service for one answer, then is discarded'
+                  : 'Live reading off: pasted letters stay on this device and cannot be read — try a sample'}
               </div>
               <div className="composer-actions">
                 <label className="btn btn--ghost file-trigger">

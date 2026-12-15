@@ -1,31 +1,41 @@
 {
   "issue": 2,
-  "generated_at": "2026-12-15T14:51:33.239Z",
-  "mode": "mock-malformed",
-  "model_requested": "none (negative control)",
-  "routed_model": null,
-  "trace_id": null,
-  "latency_ms": 0,
-  "usage": null,
+  "generated_at": "2026-12-15T15:17:30.376Z",
+  "mode": "live",
+  "model_requested": "auto",
+  "routed_model": "glm-5p3-flash",
+  "trace_id": "chatcmpl-ef12a867",
+  "latency_ms": 3173,
+  "usage": {
+    "completion_tokens": 449,
+    "prompt_tokens": 675,
+    "total_tokens": 1124,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 640
+    },
+    "cost": 0.00024894999999999995,
+    "cost_details": {
+      "uncached_input": 0.00000525,
+      "cache_read": 0.0000192,
+      "cache_write": 0,
+      "output": 0.00022449999999999998
+    }
+  },
   "validation": {
-    "schema_ok": false,
+    "schema_ok": true,
     "accepted": false,
     "issues": [
-      "schema.summary: A plain-language summary is required.",
-      "schema.urgency: urgency must be one of act_now, act_soon, review, file_only, unknown.",
-      "schema.deadline: deadline must be an object.",
-      "schema.amounts: amounts must be an array.",
-      "schema.sender: sender must be an object.",
-      "schema.actions: required_actions must be an array.",
-      "schema.string_array: things_not_to_do must be an array of strings.",
-      "schema.string_array: warning_signs must be an array of strings.",
-      "schema.string_array: questions_for_a_human must be an array of strings.",
-      "schema.consequence: consequence_if_ignored must be a string or null.",
-      "schema.uncertainties: uncertainties must be an array.",
-      "schema.failure_state: failure_state is invalid."
+      "evidence.missing: Sender: The line the model cited does not appear in the original document."
     ]
   },
+  "document_sha256": "59ebfa1fbe5e5bdc5195409880a746a3b7037c52cf7c448a3582e44cc0ef854b",
+  "response_text": "{\n\"document_type\": \"insurance claim denial letter\",\n\"summary_plain_language\": \"Your insurance company, Meridian Benefit, said no to paying $412.00 for physiotherapy. They said the treatment dates were outside the time your policy covers. You can appeal (ask them to reconsider) in writing, but they must get your appeal by January 14, 2027. You do not owe any money.\",\n\"urgency\": \"act_soon\",\n\"deadline\": {\"date\": \"2027-01-14\", \"evidence\": \"Any appeal must be received in writing by January 14, 2027.\", \"confidence\": \"high\"},\n\"amounts\": [{\"label\": \"Denied claim amount\", \"value\": \"$412.00\", \"evidence\": \"unable to approve payment of the requested amount of $412.00\", \"confidence\": \"high\"}],\n\"sender\": {\"name\": \"R. Alvarez, Claims Adjuster, Meridian Benefit Insurance Co.\", \"evidence\": \"Sincerely, R. Alvarez Claims Adjuster, Meridian Benefit Insurance Co.\"},\n\"required_actions\": [{\"text\": \"If you want to appeal, send a written appeal so it arrives by January 14, 2027.\", \"evidence\": \"Any appeal must be received in writing by January 14, 2027.\"}],\n\"things_not_to_do\": [\"Do not send payment — the amount has not been billed to you.\"],\n\"consequence_if_ignored\": \"Appeals received after January 14, 2027 will not be considered, and the claim will be closed.\",\n\"warning_signs\": [\"Document is marked as a synthetic fixture, not a real document.\"],\n\"questions_for_a_human\": [\"What dates of treatment were outside the covered benefit period?\", \"What should the written appeal include, and where should it be sent?\"],\n\"uncertainties\": [{\"text\": \"The letter does not give an address or instructions for where to send the appeal.\", \"suggestion\": \"Call the Claims Department at (800) 555-0142 to ask where to send the appeal.\"}],\n\"failure_state\": \"none\"\n}",
   "limitations": [
-    "Negative control only: proves malformed output is rejected without a network call."
+    "Cost is not reported by the API response; compute it from usage and the published model price if needed.",
+    "One synthetic document proves the path, not extraction quality across the corpus.",
+    "Reasoning-heavy models may need a larger max_tokens; this harness sets 4096."
   ]
 }
