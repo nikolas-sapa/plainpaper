@@ -124,20 +124,18 @@ below.
 Perform in one sitting with a timer visible to the presenter, not in frame.
 
 1. Load the intake screen. Start the timer.
-2. At 0:12, select the clean sample unless live reading passed preflight.
-   If going live, submit the synthetic copy with the demo footer. If the
-   verified live card has not landed at 0:22, stop and restart on the sample.
-3. Read only the card beats in the timing table.
-4. At 0:50, activate the Deadline “Show in letter” control. Confirm the source
-   line is visibly highlighted and the card still shows the same deadline.
-5. At 1:10, select “New letter”, then “Cropped page, deadline missing”.
-   Confirm the safe refusal, “cannot confirm the deadline” copy, and recovery
-   steps.
-6. At 1:30, activate “Try another letter” and verify intake returns. For the
-   final narrated run, continue with the Nexus proof and required close.
-7. Stop the timer. Record the elapsed time and any beat that ran over budget.
-8. Repeat once if the first run is outside 1:46–2:06. Stop after two runs and
-   escalate the timing problem to the owner.
+2. At 0:12, explain the design and show one redacted build-time Nexus example.
+3. At 0:26, enter the approved text. If no verified live card has landed by
+   0:36, stop the take. Use playback only as an explicitly labeled practice
+   fallback unless the organizer approves it for the submitted video.
+4. At 1:04, activate Deadline → “Show in letter”. Confirm the matching line
+   is visibly highlighted.
+5. At 1:24, select “New letter”, then “Cropped page, deadline missing”. Confirm
+   the safe refusal and recovery steps.
+6. At 1:44, activate “Try another letter”. Once intake returns, say the
+   required close.
+7. Record elapsed time and any beat that ran over budget. Repeat once if the
+   first run is outside 1:46–2:06, then escalate timing issues to the owner.
 
 Pass condition: one complete run inside 1:46–2:06, with clean card, visible
 source highlight, safe refusal, honest result labeling, and the exact close.
