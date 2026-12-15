@@ -70,17 +70,18 @@ export function Intake({ onText, onFixture }: IntakeProps) {
           <button type="submit" className="btn" disabled={text.trim().length === 0}>
             <ClipboardIcon /> Read this letter
           </button>
-          <label className="btn btn-secondary" htmlFor="letter-file">
-            <UploadIcon /> Choose a text file
-          </label>
-          <input
-            ref={fileRef}
-            id="letter-file"
-            type="file"
-            accept=".txt,text/plain"
-            className="sr-only"
-            onChange={onFile}
-          />
+          <div className="file-field">
+            <label htmlFor="letter-file">
+              <UploadIcon /> Or upload a text file
+            </label>
+            <input
+              ref={fileRef}
+              id="letter-file"
+              type="file"
+              accept=".txt,.md,text/plain"
+              onChange={onFile}
+            />
+          </div>
         </div>
         {fileMessage ? (
           <p className="announcement" role="status">
