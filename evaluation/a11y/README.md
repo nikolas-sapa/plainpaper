@@ -1,8 +1,10 @@
 # Accessibility audit evidence
 
-Generated on 2026-12-15 against the merged UI in `main` (`4ea4df0`, PR #40)
-plus the verified focus-order fix (`4048636`). The audit does not redo Dimos's
-polish.
+Regenerated on 2026-12-15 against the "Paper & Ink" restyle (`cbc12d5`, branch
+`ui/redesign-polish`), served from the production build. Earlier runs covered
+PR #40 (`4ea4df0`) and the focus-order fix (`4048636`).
+
+`lighthouse-flow.json` was not rerun and still reflects the earlier UI.
 
 ## Files
 

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generatedAt": "2026-12-15T16:01:16.196Z",
-    "commit": "4048636",
-    "branch": "test/accessibility-audit-main",
-    "baseUrl": "http://localhost:5188",
+    "generatedAt": "2026-12-15T17:40:18.816Z",
+    "commit": "cbc12d5",
+    "branch": "ui/redesign-polish",
+    "baseUrl": "http://localhost:5199",
     "axeVersion": "4.14.1",
-    "playwrightVersion": "1.65.2",
+    "playwrightVersion": "1.66.0",
     "axeTags": [
       "wcag2a",
       "wcag2aa",
@@ -23,9 +23,15 @@
   "runs": [
     {
       "view": "intake",
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "violations": [],
-      "incomplete": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
       "passCount": 38,
       "testEngine": {
         "name": "axe-core",
@@ -35,7 +41,7 @@
     {
       "view": "result",
       "sample": "en-insurance-denial-clean",
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "violations": [],
       "incomplete": [
         {
@@ -53,10 +59,10 @@
     {
       "view": "refusal",
       "sample": "en-cropped-deadline",
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "violations": [],
       "incomplete": [],
-      "passCount": 36,
+      "passCount": 35,
       "testEngine": {
         "name": "axe-core",
         "version": "4.14.1"
@@ -66,29 +72,7 @@
       "view": "result-high-contrast",
       "sample": "en-insurance-denial-clean",
       "contrast": "high",
-      "url": "http://localhost:5188/",
-      "violations": [],
-      "incomplete": [],
-      "passCount": 45,
-      "testEngine": {
-        "name": "axe-core",
-        "version": "4.14.1"
-      }
-    },
-    {
-      "view": "result-large-text",
-      "sample": "en-insurance-denial-clean",
-      "textsize": "large",
-      "size": {
-        "body": "17.8125px",
-        "h1": "33.25px"
-      },
-      "overflow": {
-        "scrollWidth": 1280,
-        "clientWidth": 1280,
-        "overflowing": false
-      },
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "violations": [],
       "incomplete": [
         {
@@ -104,6 +88,28 @@
       }
     },
     {
+      "view": "result-large-text",
+      "sample": "en-insurance-denial-clean",
+      "textsize": "large",
+      "size": {
+        "body": "19px",
+        "h1": "33.25px"
+      },
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflowing": false
+      },
+      "url": "http://localhost:5199/",
+      "violations": [],
+      "incomplete": [],
+      "passCount": 45,
+      "testEngine": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      }
+    },
+    {
       "view": "result-narrow-width",
       "sample": "en-insurance-denial-clean",
       "overflow": {
@@ -111,9 +117,15 @@
         "clientWidth": 390,
         "overflowing": false
       },
-      "url": "http://localhost:5188/",
+      "url": "http://localhost:5199/",
       "violations": [],
-      "incomplete": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
       "passCount": 45,
       "testEngine": {
         "name": "axe-core",
