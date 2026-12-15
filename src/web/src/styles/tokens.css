@@ -1,8 +1,11 @@
 /* PlainPaper design tokens.
-   Neutral zinc scale, one accent, quiet 1px borders. Status colors are always
-   paired with an icon and a text label — never color alone.
+   Identity: ink on paper. Warm paper neutrals, one ink-blue brand color,
+   a yellow marker for evidence. Status colors are always paired with an icon
+   and a text label — never color alone.
    Themes: default light; [data-contrast='high'] on <html>; text scale via
-   [data-textsize='large'] (all sizes are rem, so the whole UI scales). */
+   [data-textsize='large'] (all sizes are rem, so the whole UI scales).
+   Reading text never drops below 16px: hierarchy comes from color and
+   weight, not from shrinking type. */
 
 :root {
   color-scheme: light;
@@ -14,14 +17,14 @@
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
   --root-size: 16px;
-  --text-xs: 0.75rem;   /* 12 */
-  --text-sm: 0.8125rem; /* 13 */
-  --text-base: 0.9375rem; /* 15 */
-  --text-md: 1rem;      /* 16 */
-  --text-lg: 1.125rem;  /* 18 */
-  --text-xl: 1.375rem;  /* 22 */
-  --text-2xl: 1.75rem;  /* 28 */
-  --text-3xl: 2.375rem; /* 38 */
+  --text-xs: 0.75rem;    /* 12 — badges only */
+  --text-sm: 0.875rem;   /* 14 — labels, buttons, captions */
+  --text-base: 1rem;     /* 16 — body */
+  --text-md: 1.0625rem;  /* 17 — lead body */
+  --text-lg: 1.1875rem;  /* 19 */
+  --text-xl: 1.5rem;     /* 24 */
+  --text-2xl: 1.875rem;  /* 30 */
+  --text-3xl: 2.625rem;  /* 42 */
 
   /* Space (4px grid) */
   --s-1: 0.25rem;
@@ -40,68 +43,75 @@
   --radius-lg: 12px;
   --radius-full: 999px;
 
-  /* Neutrals */
-  --canvas: #f6f6f7;
+  /* Paper neutrals (warm). text-3 keeps ≥ 4.8:1 on canvas. */
+  --canvas: #f5f4f0;
   --surface: #ffffff;
-  --surface-sunken: #fafafa;
-  --surface-hover: #f4f4f5;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --text: #18181b;
-  --text-2: #52525b;
-  --text-3: #6b6b74;
+  --surface-sunken: #faf9f6;
+  --surface-hover: #f2f1ec;
+  --border: #e6e3dc;
+  --border-strong: #d3cfc6;
+  --text: #1b1916;
+  --text-2: #4f4b45;
+  --text-3: #6b665e;
 
-  /* Accent: project blue #006bff (4.6:1 on white). Focus, links, active evidence. */
-  --accent: #006bff;
-  --accent-hover: #0056cc;
-  /* Accent as TEXT: #006bff is 4.3:1 on the canvas, below AA; this is 5:1+. */
-  --accent-text: #0058d6;
-  --accent-soft: #eef5ff;
-  --accent-border: #b8d4ff;
+  /* Brand: ink blue. Focus, links, active evidence, brand mark. */
+  --brand: #2a44c4;
+  --brand-hover: #2238a6;
+  --brand-soft: #edf0fc;
+  --brand-border: #c9d1f6;
+  --on-brand: #ffffff;
 
-  /* Primary action: near-black. */
-  --primary: #18181b;
-  --primary-hover: #27272a;
+  /* Aliases used by components */
+  --accent: var(--brand);
+  --accent-hover: var(--brand-hover);
+  /* Accent as TEXT: darker ink blue, AA on the warm canvas. */
+  --accent-text: var(--brand-hover);
+  --accent-soft: var(--brand-soft);
+  --accent-border: var(--brand-border);
+
+  /* Primary action: ink. */
+  --primary: #1b1916;
+  --primary-hover: #34302b;
   --on-primary: #ffffff;
 
   /* Status */
-  --danger: #b42318;
-  --danger-soft: #fef3f2;
-  --danger-border: #fecdca;
-  --warning: #a15c07;
-  --warning-soft: #fffaeb;
-  --warning-border: #fedf89;
-  --info: #0056cc;
-  --info-soft: #eef5ff;
-  --info-border: #b8d4ff;
-  --success: #067647;
-  --success-soft: #ecfdf3;
-  --success-border: #abefc6;
-  --neutral: #3f3f46;
-  --neutral-soft: #f4f4f5;
-  --neutral-border: #e4e4e7;
+  --danger: #b3261e;
+  --danger-soft: #fdf1ef;
+  --danger-border: #f5cbc5;
+  --warning: #915a00;
+  --warning-soft: #fdf6e7;
+  --warning-border: #f1dba6;
+  --info: var(--brand);
+  --info-soft: var(--brand-soft);
+  --info-border: var(--brand-border);
+  --success: #0d6e47;
+  --success-soft: #eef8f2;
+  --success-border: #bfe3cf;
+  --neutral: #4f4b45;
+  --neutral-soft: #f2f1ec;
+  --neutral-border: #e2dfd7;
 
-  /* Evidence highlights in the original letter */
-  --mark: rgba(250, 204, 21, 0.22);
-  --mark-line: rgba(0, 107, 255, 0.55); /* project accent, no orange (issue #33) */
-  --mark-active: #fde047;
-  --mark-active-line: #006bff;
-  --mark-active-text: #18181b;
+  /* Evidence: highlighter yellow */
+  --mark: rgba(255, 224, 102, 0.4);
+  --mark-line: #c99a06;
+  --mark-active: #ffe066;
+  --mark-active-line: #b07d00;
+  --mark-active-text: #1b1916;
 
-  /* Elevation */
-  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
-  --shadow-md: 0 4px 8px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.04);
-  --shadow-paper: 0 1px 2px rgba(16, 24, 40, 0.06), 0 12px 32px -12px rgba(16, 24, 40, 0.18);
+  /* Elevation: warm-tinted, low. */
+  --shadow-xs: 0 1px 2px rgba(41, 34, 20, 0.05);
+  --shadow-sm: 0 1px 3px rgba(41, 34, 20, 0.07), 0 1px 2px rgba(41, 34, 20, 0.04);
+  --shadow-md: 0 8px 24px -6px rgba(41, 34, 20, 0.14), 0 2px 6px -2px rgba(41, 34, 20, 0.06);
+  --shadow-paper: 0 1px 2px rgba(41, 34, 20, 0.06), 0 14px 36px -14px rgba(41, 34, 20, 0.22);
 
-  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  --focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand);
 
   /* Motion: quiet. This is a trust tool. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-fast: 120ms;
   --dur: 180ms;
 
-  --header-h: 3.5rem;
+  --header-h: 3.75rem;
 }
 
 [data-textsize='large'] {
@@ -121,11 +131,11 @@
   --text-2: #f4f4f5;
   --text-3: #e4e4e7;
 
-  --accent: #9db4ff;
-  --accent-text: #9db4ff;
-  --accent-hover: #c2d0ff;
-  --accent-soft: #0e1a4a;
-  --accent-border: #9db4ff;
+  --brand: #a8bcff;
+  --brand-hover: #c8d4ff;
+  --brand-soft: #0e1a4a;
+  --brand-border: #a8bcff;
+  --on-brand: #000000;
 
   --primary: #ffffff;
   --primary-hover: #e4e4e7;
@@ -137,9 +147,6 @@
   --warning: #ffd88a;
   --warning-soft: #261a00;
   --warning-border: #ffd88a;
-  --info: #9db4ff;
-  --info-soft: #0e1a4a;
-  --info-border: #9db4ff;
   --success: #8ff0b4;
   --success-soft: #00210f;
   --success-border: #8ff0b4;
@@ -147,7 +154,6 @@
   --neutral-soft: #1c1c1f;
   --neutral-border: #a1a1aa;
 
-  --mark: rgba(255, 214, 0, 0.28);
   --mark-line: #ffd600;
   --mark-active: #ffd600;
   --mark-active-line: #ffd600;

@@ -45,6 +45,14 @@ function relativeDays(days: number): string {
   return `${Math.abs(days)} days ago — already passed`;
 }
 
+/** Pill tone follows the card's urgency so the two never disagree; a passed date is always danger. */
+function daysTone(days: number, urgency: Urgency): 'danger' | 'warning' | 'neutral' {
+  if (days < 0) return 'danger';
+  if (urgency === 'act_now') return 'danger';
+  if (urgency === 'act_soon') return 'warning';
+  return 'neutral';
+}
+
 /** Compact evidence control. Verified → toggle that highlights the line; unverified → static label. */
 export function SourceControl({
   evidenceId,
@@ -119,6 +127,13 @@ export function ActionCardView({
         <h1 className="summary-title" data-view-heading tabIndex={-1}>
           {card.document_type ?? 'An official letter I could not identify'}
         </h1>
+        <div className="summary-from">
+          <FileTextIcon size={15} />
+          <span>
+            From <strong>{card.sender.name ?? 'a sender I could not identify'}</strong>
+          </span>
+          {control('sender', 'the sender')}
+        </div>
         <p className="summary-text">{card.summary_plain_language}</p>
       </header>
 
@@ -164,16 +179,22 @@ export function ActionCardView({
         </h2>
         <div className="keyfacts">
           <div className="keyfact">
-            <p className="keyfact-label">
-              <CalendarIcon size={14} /> Deadline
-            </p>
+            <div className="keyfact-label">
+              <CalendarIcon size={14} /> {card.urgency === 'file_only' ? 'Date' : 'Deadline'}
+            </div>
             <p className="keyfact-value">{deadlineDate ?? 'None found'}</p>
-            <p className="keyfact-sub" data-tone={days !== null && days <= 14 ? 'danger' : undefined}>
-              {days !== null ? relativeDays(days) : 'This letter gives no date to act by.'}
-              {card.deadline.date && card.deadline.confidence !== 'high'
-                ? ` · ${CONFIDENCE_COPY[card.deadline.confidence]}`
-                : ''}
-            </p>
+            {days !== null ? (
+              <div className="keyfact-sub">
+                <span className={`badge badge--${daysTone(days, card.urgency)}`}>
+                  <ClockIcon size={12} /> {relativeDays(days)}
+                </span>
+                {card.deadline.confidence !== 'high' ? (
+                  <span className="keyfact-note">{CONFIDENCE_COPY[card.deadline.confidence]}</span>
+                ) : null}
+              </div>
+            ) : (
+              <p className="keyfact-none">This letter gives no date to act by.</p>
+            )}
             {card.deadline.date || card.deadline.evidence ? (
               <div className="keyfact-foot">{control('deadline', 'the deadline')}</div>
             ) : null}
@@ -181,19 +202,12 @@ export function ActionCardView({
 
           {card.amounts.map((amount, i) => (
             <div className="keyfact" key={`amount-${i}`}>
-              <p className="keyfact-label">{amount.label}</p>
+              <div className="keyfact-label">{amount.label}</div>
               <p className="keyfact-value">{amount.value ?? 'Not readable'}</p>
               <div className="keyfact-foot">{control(`amount-${i}`, amount.label.toLowerCase())}</div>
             </div>
           ))}
 
-          <div className="keyfact">
-            <p className="keyfact-label">
-              <FileTextIcon size={14} /> From
-            </p>
-            <p className="keyfact-value keyfact-value--sm">{card.sender.name ?? 'Sender not identified'}</p>
-            <div className="keyfact-foot">{control('sender', 'the sender')}</div>
-          </div>
         </div>
       </section>
 

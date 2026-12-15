@@ -217,10 +217,10 @@ export const PenIcon: Icon = (p) => (
 export function LogoMark({ size = 24 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <rect width="24" height="24" rx="6" fill="var(--primary)" />
-      <path d="M8 6h5.5L17 9.5V17a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z" fill="var(--on-primary)" />
-      <path d="M13.5 6v3.5H17" fill="none" stroke="var(--primary)" strokeWidth="1.2" strokeLinejoin="round" />
-      <path d="m9.5 13.5 1.7 1.7 3.3-3.4" fill="none" stroke="var(--primary)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <rect width="24" height="24" rx="6" fill="var(--brand)" />
+      <path d="M8 6h5.5L17 9.5V17a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z" fill="var(--on-brand)" />
+      <path d="M13.5 6v3.5H17" fill="none" stroke="var(--brand)" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="m9.5 13.5 1.7 1.7 3.3-3.4" fill="none" stroke="var(--brand)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
