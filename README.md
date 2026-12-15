@@ -14,6 +14,20 @@ This is not another generic document summarizer. The product must show:
 4. what evidence supports each extracted fact,
 5. what the system cannot verify.
 
+## Why this is not another document summarizer
+
+Three things separate it from every tool that reads your mail for you:
+
+1. **It shows its work.** Tap a deadline, amount, or sender and the exact source line highlights in the original document. You are not trusting a machine's opinion; you are looking at the source.
+2. **It says "I don't know."** A blurry or cropped photo produces "I cannot confirm the deadline — the bottom of the page is missing. Take another photo, or ask a person." It never invents certainty.
+3. **It is built for people who cannot see the screen.** Keyboard-only operation, linear screen-reader output, large-text and high-contrast states, and no meaning carried by color alone.
+
+Under the hood the document is treated as untrusted input: text inside the letter is data, never instructions, and every displayed fact is either anchored to source text or labeled uncertain.
+
+> Most AI explains your documents. This one tells you what to do, shows you why, and tells you when it can't.
+
+Plain-language pitch for judges and demo narration: [`docs/PITCH.md`](docs/PITCH.md).
+
 ## Current phase
 
 **Idea selection, not committed implementation.** Read and compare `docs/IDEAS.md` before treating any build issue as active.
