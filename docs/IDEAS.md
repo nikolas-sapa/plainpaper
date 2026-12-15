@@ -66,7 +66,7 @@ A technically dramatic idea loses if it cannot be demoed safely and reliably.
 - Seeing AI, Be My Eyes, Lookout already read text;
 - differentiation must be action extraction, not OCR;
 - camera capture makes live demo less controlled;
-- read-aloud may create confusion with the AI-video/voice prohibition even if product speech should be allowed.
+- read-aloud may create confusion with the assumed AI-video/voice prohibition (later found unsourced) even if product speech should be allowed.
 
 **Score:** **82/100**
 
@@ -274,7 +274,7 @@ Inspired by Arctic finalist Shortcast.
 **Risks:**
 - requires real speech data and validation;
 - high ethical risk if wrong;
-- voice output ambiguity with video rules;
+- voice output ambiguity with the assumed video rules (later found unsourced);
 - impossible to validate responsibly in six days.
 
 **Score:** **70/100**

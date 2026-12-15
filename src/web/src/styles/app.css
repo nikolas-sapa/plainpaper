@@ -930,7 +930,7 @@
 .source-btn[aria-pressed='true'] {
   background: var(--accent-soft);
   border-color: var(--accent-border);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .source-btn svg {
@@ -938,7 +938,7 @@
 }
 
 .source-btn[aria-pressed='true'] svg {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 @media (pointer: coarse) {

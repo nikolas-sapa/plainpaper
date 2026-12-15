@@ -20,6 +20,17 @@ Every claim below links to evidence. Anything not yet evidenced is marked.
 - [ ] **Submitted for judging** (a saved draft is not a submission) and shown as submitted
 - Track/category: Indie track, open-weight-only (decision 0001). Confirm where the form records this.
 
+## Video rules (sourced)
+
+- **Event requirement:** explain the problem, run the project on screen with a
+  real input, show a specific way Nexus was used, and end with “My favorite
+  feature about Fireworks Nexus is…” plus a concrete example from the build.
+- **Pending:** video length, presenter rules, languages, and captions. Recheck
+  before recording.
+- **Team choice:** human-recorded, no AI-generated video/voice. The event does
+  not require this; see `docs/research/VIDEO-REQUIREMENTS-2026-12-15.md`.
+- **Open question:** whether synthetic documents count as “real input.”
+
 ## Project name
 
 PlainPaper Access

@@ -8,14 +8,27 @@ Build **PlainPaper Access** for the Fireworks Ultra-fast Buildathon Indie track:
 
 The submission must be understandable to a non-technical judge in under two minutes. If a feature does not help the document-to-action transformation, it is probably scope creep.
 
-## Non-negotiable event constraints
+## Event requirements (sourced)
 
 - Deadline: **Dec 21, 2026 07:59 UTC / 09:59 Athens**.
 - Public GitHub repo required.
-- Demo video must be human-recorded. AI-generated video/voice is prohibited.
+- Demo video on HackerSquad: explain the problem, run the project on screen with
+  a real input, and show a specific way Nexus was used.
+- Video length, presenter rules, languages, and captions are **pending**.
+  Recheck before recording.
 - Every builder must show real Nexus usage from their own registered account.
 - Judges can reproduce or inspect the repo. Documentation is scored.
-- Failure handling is explicitly inside technical execution.
+
+## Team choices (not event rules)
+
+- We record the demo ourselves with a human narrator and no AI-generated
+  video/voice. The official rules do not require or ban this; it is our choice
+  for control and honesty. See
+  `docs/research/VIDEO-REQUIREMENTS-2026-12-15.md`.
+- We use synthetic documents on screen. Confirm with the organizers whether
+  this satisfies “real input.”
+- We treat failure handling as part of our technical-execution story, not as a
+  separate event rule.
 
 ## Model lane
 

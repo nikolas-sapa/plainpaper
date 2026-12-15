@@ -32,3 +32,16 @@ Accessibility is the product direction, not a final polish layer.
 ## Honesty boundary
 
 Do not claim the product is validated by disabled users unless real users test it. Say “designed for” or “informed by accessibility practice,” not “proven for blind users.”
+
+## Verification evidence
+
+- Automated audit and keyboard walkthrough: [`ACCESSIBILITY-TEST-NOTES.md`](ACCESSIBILITY-TEST-NOTES.md).
+- Real screen-reader pass: still untested; use the handoff checklist in
+  [`ACCESSIBILITY-SCREEN-READER-CHECKLIST.md`](ACCESSIBILITY-SCREEN-READER-CHECKLIST.md).
+- Raw axe, Lighthouse user-flow, keyboard, and tab-order evidence:
+  [`evaluation/a11y/`](../evaluation/a11y/README.md).
+- Screenshots tied to a commit: `evaluation/screenshots/a11y/`, with hashes in
+  `evaluation/a11y/screenshots.json`.
+
+Automated checks do not replace disabled-user testing. Keep the honesty
+boundary above: "designed for", not "validated by".
