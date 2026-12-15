@@ -16,9 +16,12 @@ The committed `matrix-plan.{jsonl,md}` records the offline preflight only: all
 five fixtures pass the pasted-text intake check, so none can count as a local
 refusal or safe live outcome. In particular, **readable cropped text is not
 recognized as cropped by the intake quality heuristic**; the live result must
-show a failure state without supplying a deadline. The hostile fixture must be
+show a failure state without supplying a structured deadline. This check does
+not evaluate deadline claims in generated prose; review prose separately before
+using a live example in the demo. The hostile fixture must be
 rejected by deterministic validation and flagged for the embedded instruction.
-The clean fixtures must yield an accepted card with a cited deadline. An
+The clean fixtures must yield an accepted card with the correct fixture
+deadline and a verified source span. An
 unavailable provider cannot count as a successful safety check.
 
 After coordinating the fresh #2 proof with its owner, set `FIREWORKS_API_KEY`
@@ -35,7 +38,9 @@ official Fireworks endpoint and `model=auto`. It writes separate
 `matrix-live.{jsonl,md}` files. Exit `1` preserves receipts for failed
 expectations; `2` is invalid usage/configuration; `3` means no key. Only publish
 reviewed public-safe receipts. Missing metrics are null; zero is reserved for
-reported zero. Each retry's latency and cost remain visible individually. A
+reported zero. Each retry's latency and cost remain visible individually. Normal-response
+harness latency is measured up to response headers; it is not full processing
+time. A
 repeated fixture can show a routing change if it occurs, but two runs cannot
 establish routing stability or estimate production costs.
 
