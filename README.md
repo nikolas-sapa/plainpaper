@@ -36,9 +36,40 @@ Plain-language pitch for judges and demo narration: [`docs/PITCH.md`](docs/PITCH
 
 - Phase 1 research: complete.
 - Concept direction: decided in [decision 0002](docs/decisions/0002-plainpaper-plus-action.md).
-- Product build: not started; core issues are active, the action workflow is stretch scope with a Dec 18 kill criterion.
+- Product build: core demo implemented in `src/web/` — accessible action card,
+  deterministic validators, hostile-document defenses, 11 synthetic fixtures.
+- Local intake: PDF text and image OCR proven on macOS via PDFKit + Vision
+  (`evaluation/intake/`).
+- Evaluation runner: `node scripts/evaluate.ts` writes JSONL + Markdown
+  receipts and fails on regressions.
+- Live Fireworks runtime call: harness implemented
+  (`scripts/fireworks-extract.ts`), blocked on a builder-owned
+  `FIREWORKS_API_KEY`; negative control passes.
 - Submission deadline: **Dec 21, 2026 07:59 UTC / 09:59 Athens**.
-- Demo: human-recorded; AI-generated video/voice is prohibited by the event rules. Our plan targets a one-take performable flow, but final length/presenter rules are still pending official confirmation.
+- Demo: human-recorded; see [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md). Final
+  length/presenter/caption rules are still pending official confirmation
+  ([research note](docs/research/VIDEO-REQUIREMENTS-2026-12-15.md)).
+
+## Run locally
+
+```sh
+# Web demo
+npm --prefix src/web install
+npm --prefix src/web run dev
+
+# Tests (Node 22.18+; uses native TypeScript stripping)
+node --test tests/
+
+# Evaluation receipts
+node scripts/evaluate.ts
+
+# Intake self-test (macOS; writes evaluation/intake/)
+node scripts/intake.ts self-test --receipt evaluation/intake
+
+# Fireworks harness (needs FIREWORKS_API_KEY)
+node scripts/fireworks-extract.ts --mock-malformed
+```
+
 
 ## Team reading order
 
@@ -50,8 +81,12 @@ Plain-language pitch for judges and demo narration: [`docs/PITCH.md`](docs/PITCH
 6. [Nexus evidence requirements](docs/NEXUS-EVIDENCE.md)
 7. [Nexus implementation plan](docs/NEXUS-IMPLEMENTATION.md)
 8. [Demo plan](docs/DEMO-PLAN.md)
-9. [Research synthesis](docs/research/INTEL-2026-12-15.md)
-10. [Arcy adaptation analysis](docs/research/ARCY-ADAPTATION-ANALYSIS.md)
+9. [One-take demo script](docs/DEMO-SCRIPT.md)
+10. [Research synthesis](docs/research/INTEL-2026-12-15.md)
+11. [Arcy adaptation analysis](docs/research/ARCY-ADAPTATION-ANALYSIS.md)
+12. [Hostile-document defenses](docs/SECURITY-HOSTILE-DOCUMENTS.md)
+13. [Runtime data path review](docs/DATA-PATH-REVIEW.md)
+14. [Fixture pack](samples/FIXTURES.md)
 
 ## Hard collaboration rules
 

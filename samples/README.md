@@ -18,3 +18,8 @@ Planned fixtures:
 4. `en-blurry-scan` — degraded OCR quality.
 5. `en-conflicting-dates` — inconsistent deadline evidence.
 6. `en-routine-notice` — no urgent action required.
+
+The full fixture pack, provenance, and review checklist live in
+[`FIXTURES.md`](FIXTURES.md). Generated binary fixtures are in
+`samples/generated/` and can be rebuilt with
+`node scripts/intake.ts make-fixtures samples/generated`.

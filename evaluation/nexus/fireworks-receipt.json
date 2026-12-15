@@ -1,0 +1,31 @@
+{
+  "issue": 2,
+  "generated_at": "2026-12-15T14:51:33.239Z",
+  "mode": "mock-malformed",
+  "model_requested": "none (negative control)",
+  "routed_model": null,
+  "trace_id": null,
+  "latency_ms": 0,
+  "usage": null,
+  "validation": {
+    "schema_ok": false,
+    "accepted": false,
+    "issues": [
+      "schema.summary: A plain-language summary is required.",
+      "schema.urgency: urgency must be one of act_now, act_soon, review, file_only, unknown.",
+      "schema.deadline: deadline must be an object.",
+      "schema.amounts: amounts must be an array.",
+      "schema.sender: sender must be an object.",
+      "schema.actions: required_actions must be an array.",
+      "schema.string_array: things_not_to_do must be an array of strings.",
+      "schema.string_array: warning_signs must be an array of strings.",
+      "schema.string_array: questions_for_a_human must be an array of strings.",
+      "schema.consequence: consequence_if_ignored must be a string or null.",
+      "schema.uncertainties: uncertainties must be an array.",
+      "schema.failure_state: failure_state is invalid."
+    ]
+  },
+  "limitations": [
+    "Negative control only: proves malformed output is rejected without a network call."
+  ]
+}
