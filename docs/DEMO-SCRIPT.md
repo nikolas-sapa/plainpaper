@@ -65,8 +65,8 @@ letter. No AI call is running for this sample.”
 
 **Narrator:** “PlainPaper shows what the letter is, what it means, and what to
 do next. The deadline is January 14, 2027. The insurer denied four hundred
-twelve dollars; that is not a bill. The company is Meridian Benefit Insurance. It tells me to send a
-written appeal and not to send payment.”
+twelve dollars; that is not a bill. Meridian Benefit Insurance says that if I
+want to appeal, it must receive the appeal in writing by that date.”
 
 > Do not read out a model, latency, or cost number that is not visible on the
 > badge or in a committed receipt.
