@@ -1,94 +1,99 @@
-/* Base: semantic-first, keyboard-first. */
+/* Base. Semantic-first, keyboard-first. */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  font-size: var(--text-base);
+  font-size: var(--root-size);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + var(--s-4));
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-text);
-  line-height: var(--leading);
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
-}
-
-/* Keyboard users reach content without tabbing through the header. */
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 100;
-  background: var(--primary);
-  color: var(--primary-ink);
-  padding: var(--space-3) var(--space-5);
-  font-weight: 700;
-  border-radius: 0 0 0.5rem 0;
-}
-
-.skip-link:focus {
-  left: 0;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
-h3 {
-  line-height: 1.25;
-  margin: 0 0 var(--space-3);
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.011em;
+  line-height: 1.3;
   text-wrap: balance;
 }
 
-h1 {
-  font-size: var(--text-2xl);
-}
-h2 {
-  font-size: var(--text-xl);
-}
-h3 {
-  font-size: var(--text-lg);
-}
-
 p {
-  margin: 0 0 var(--space-4);
-  max-width: 46rem;
+  margin: 0;
   text-wrap: pretty;
-}
-
-a {
-  color: var(--primary);
-}
-a:visited {
-  color: var(--primary-visited);
 }
 
 ul,
 ol {
-  padding-inline-start: 1.4em;
-  margin: 0 0 var(--space-4);
+  margin: 0;
+  padding: 0;
 }
 
-li {
-  margin-bottom: var(--space-3);
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-/* Visible focus on every interactive element, never removed. */
-:where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: var(--focus-offset);
-  border-radius: 2px;
+a:hover {
+  color: var(--accent-hover);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
 }
 
 button {
-  font: inherit;
-  color: inherit;
   cursor: pointer;
 }
 
-/* Screen-reader-only helper. */
+button:disabled {
+  cursor: not-allowed;
+}
+
+svg {
+  flex: none;
+}
+
+/* One focus treatment everywhere. Never removed. */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* Headings that receive programmatic focus on view change. */
+[data-view-heading]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -101,7 +106,26 @@ button {
   border: 0;
 }
 
-/* Reduced motion: keep meaning, drop movement. */
+.skip-link {
+  position: fixed;
+  top: var(--s-2);
+  left: var(--s-2);
+  z-index: 100;
+  padding: var(--s-2) var(--s-4);
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  color: var(--on-primary);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -109,5 +133,18 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
+}
+
+/* Full-height shell: footer stays at the bottom on short views. */
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+#main {
+  flex: 1;
 }

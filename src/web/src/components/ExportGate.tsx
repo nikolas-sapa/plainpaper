@@ -2,11 +2,12 @@ import { useId, useState } from 'react';
 import type { ActionCard, SourceDocument, VerificationReport } from '../lib/types';
 import { formatDeadlineDate } from '../lib/verify';
 import { URGENCY_COPY } from '../lib/urgency';
+import { CheckIcon, CopyIcon, MessageIcon } from './icons';
 
 /**
- * Export gate. PlainPaper never sends anything by itself; a human approves
- * before any summary leaves the screen. When the checker found problems, the
- * export is a review copy that carries the warnings.
+ * Export gate. PlainPaper never sends anything by itself; a person approves
+ * before any summary leaves the screen. Cards that failed a check export as a
+ * review copy that carries the warnings.
  */
 export function ExportGate({
   card,
@@ -35,22 +36,21 @@ export function ExportGate({
   }
 
   return (
-    <section className="card-section export-gate" aria-labelledby={`${id}-heading`}>
-      <h2 id={`${id}-heading`}>Share this summary with a person</h2>
-      <p>
-        PlainPaper never sends anything by itself. You can copy a plain-text summary to show a
-        relative, a caseworker, or a helpline.
-      </p>
-      {blocked ? (
-        <p className="consequence">
-          The checker found problems with this card. Ask a person to check the letter first; the
-          copy you can make includes those warnings.
+    <section className="panel" aria-labelledby={`${id}-h`}>
+      <header className="panel-head">
+        <h2 id={`${id}-h`} className="panel-title">
+          <MessageIcon /> Share with someone who can help
+        </h2>
+      </header>
+      <div className="panel-body stack">
+        <p className="muted">
+          Copy a plain-text summary for a relative, caseworker, or helpline. PlainPaper never sends
+          anything by itself.
+          {blocked ? ' Because the checks found problems, the summary includes those warnings.' : ''}
         </p>
-      ) : null}
-      <div className="intake-actions">
-        <label htmlFor={`${id}-approve`} className="check-label">
+        <label className="checkbox" htmlFor={`${id}-ok`}>
           <input
-            id={`${id}-approve`}
+            id={`${id}-ok`}
             type="checkbox"
             checked={approved}
             onChange={(e) => {
@@ -58,36 +58,30 @@ export function ExportGate({
               if (!e.target.checked) setShown(false);
             }}
           />
-          I have read this card and approve sharing this summary.
+          I’ve read this card and want to share a summary of it.
         </label>
-        <button type="button" className="btn" disabled={!approved} onClick={() => setShown(true)}>
-          Prepare summary
-        </button>
-      </div>
-      {shown ? (
-        <div style={{ marginTop: '1rem' }}>
-          <label htmlFor={`${id}-text`} className="check-label" style={{ display: 'block', marginBottom: '0.5rem' }}>
-            Review copy
-          </label>
-          <textarea
-            id={`${id}-text`}
-            readOnly
-            value={text}
-            className="export-text"
-          />
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => void copy()}
-            style={{ marginTop: '0.75rem' }}
-          >
-            {copied ? 'Copied' : 'Copy text'}
+        <div className="actions">
+          <button type="button" className="btn btn--secondary" disabled={!approved} onClick={() => setShown(true)}>
+            Prepare summary
           </button>
-          <p aria-live="polite" className="hint">
-            {copied ? 'Summary copied to the clipboard.' : ''}
-          </p>
         </div>
-      ) : null}
+        {shown ? (
+          <div className="field enter">
+            <label htmlFor={`${id}-text`} className="label">
+              Summary to share
+            </label>
+            <textarea id={`${id}-text`} readOnly value={text} className="textarea textarea--mono" rows={12} />
+            <div className="actions">
+              <button type="button" className="btn btn--primary" onClick={() => void copy()}>
+                {copied ? <CheckIcon /> : <CopyIcon />} {copied ? 'Copied' : 'Copy text'}
+              </button>
+              <span className="sr-only" aria-live="polite">
+                {copied ? 'Summary copied to the clipboard.' : ''}
+              </span>
+            </div>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }
@@ -109,9 +103,7 @@ function buildExportText(card: ActionCard, source: SourceDocument, report: Verif
       ? card.required_actions.map((a, i) => `${i + 1}. ${a.text}`)
       : ['No action listed.']),
     '',
-    ...(card.things_not_to_do.length > 0
-      ? ['Do not:', ...card.things_not_to_do.map((t) => `- ${t}`), '']
-      : []),
+    ...(card.things_not_to_do.length > 0 ? ['Do not:', ...card.things_not_to_do.map((t) => `- ${t}`), ''] : []),
     ...(card.consequence_if_ignored ? [`If you do nothing: ${card.consequence_if_ignored}`, ''] : []),
     ...(card.uncertainties.length > 0
       ? ['Not confirmed:', ...card.uncertainties.map((u) => `- ${u.text} ${u.suggestion}`), '']
