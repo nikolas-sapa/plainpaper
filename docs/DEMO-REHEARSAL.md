@@ -3,7 +3,9 @@
 Status: **provisional until Terminal 2 confirms #32.** The local rehearsal
 capture is not the owner’s final recording or submission.
 Owner: Nikolas. Rehearsal owner: docs/demo-rehearsal.
-Rules recheck: Dimos owns issue #32. Do not duplicate or close it.
+Rules recheck: Dimos owns #32. Terminal 2 relays that confirmation; it is not
+a separate approval. Use the [video requirements note](research/VIDEO-REQUIREMENTS-2026-12-15.md)
+for length, closing line, captions, format/upload, presenter, and AI rules.
 
 This plan derives the one-take demo in [`DEMO-SCRIPT.md`](DEMO-SCRIPT.md) into
 a timed run. It is **card-only**: no appeal workflow, no form tour. It is
@@ -15,11 +17,17 @@ playback is the rehearsed fallback, not proof of a live model call.
 | Gate | Current state | Effect on recording |
 | --- | --- | --- |
 | #28 KEEP/CUT | **OPEN, no decision** | No appeal segment. Do not show, promise, or narrate the practice form. |
-| #28 KEEP | Not approved | Optional segment only after Dimos provides evidence of two consecutive clean browser runs and Nikolas explicitly says KEEP. Re-time the cut if added. |
+| #28 KEEP | Not approved | Optional segment only after Dimos shows two consecutive clean browser runs and Nikolas explicitly says KEEP. Re-time the cut if added. |
 | #28 CUT | Not approved | Keep the card-only cut. If an owner keep/cut decision changes v1 scope, update `docs/PRODUCT-SPEC.md` in the same PR. |
 | #32 official rules | Waiting for Terminal 2 / Dimos | Rehearse now; do not finalize the script or record the submission until Terminal 2 confirms the rules. |
 | Live runtime | Local proxy can call Fireworks; receipt exists | Use a live call for the clean card when available. If slow/unavailable, switch to sample playback and label it. |
 | Committed receipt | First live receipt has `accepted: false` | Do not present that receipt as proof of a successful extraction. Use a refreshed successful receipt/redacted dashboard, or narrate it only as evidence that the validator rejected an unsupported sender span. |
+
+Existing reports on #28 are inputs to the decision, not a substitute for
+Dimos showing two clean browser runs and Nikolas saying KEEP. If both gates
+clear, rehearse and re-time the optional practice-form segment: show user
+approval, “PlainPaper stops here”, and the receipt’s **Submitted: no**. No real
+portal or submission.
 
 ## Timed card-only run (target 1:56)
 
@@ -85,7 +93,7 @@ set -a
 source ./.env
 set +a
 node scripts/live-server.ts            # terminal 1, 127.0.0.1:8787
-npm --prefix src/web run dev           # terminal 2, proxies /api
+npm --prefix src/web run dev           # separate dev-server shell; proxies /api
 ```
 
 Expected setup state:
@@ -110,7 +118,8 @@ Perform in one sitting with a timer visible to the presenter, not in frame.
 
 1. Load the intake screen. Start the timer.
 2. At 0:12, select the clean sample unless live reading passed preflight.
-   If going live, submit the synthetic copy and apply the fallback deadline.
+   If going live, submit the synthetic copy with the demo footer. If the
+   verified live card has not landed at 0:22, stop and restart on the sample.
 3. Read only the card beats in the timing table.
 4. At 0:50, activate the Deadline “Show in letter” control. Confirm the source
    line is visibly highlighted and the card still shows the same deadline.
@@ -131,16 +140,17 @@ the submission recording.
 
 ## Recording checklist for the owner
 
-- [ ] Dimos has posted the #32 go/no-go for the recording date.
-- [ ] Keep the appeal out unless both #28 gates are met.
+- [ ] Terminal 2 has relayed Dimos’s #32 go/no-go, and this script matches it.
+- [ ] Keep the appeal out unless Dimos shows two clean browser runs and Nikolas
+      posts an explicit KEEP on #28.
 - [ ] One narrated timed run passed; timing table and elapsed time are filled in.
 - [ ] Clean card is the synthetic pasted copy, labeled “Live AI reading”, or
       the fallback sample, labeled “Sample playback · no AI call”.
 - [ ] Source highlight is visible on screen, not only announced.
 - [ ] “Try another letter” returns to intake after the refusal.
 - [ ] Safe refusal shows “cannot confirm the deadline” and recovery steps.
-- [ ] No photo/PDF intake claim appears in narration or on screen.
-- [ ] No appeal/workflow claim appears unless #28 is KEEP and rehearsed.
+- [ ] No browser photo/PDF intake claim appears. Identify the on-screen photo
+      wording as advice for getting a complete source, not an upload feature.
 - [ ] Any live call is labeled live; any sample is labeled sample playback.
 - [ ] No uncommitted latency or cost number is spoken.
 - [ ] Private keys, emails, account data, and unredacted dashboard values are covered.
@@ -153,7 +163,7 @@ the submission recording.
 - Narration approved by: _pending owner_
 - Date/time: _pending_
 - #28 decision: _pending_
-- #32 go/no-go: _pending Dimos_
+- #32 go/no-go relayed by Terminal 2: _pending_
 - Final recorded length: _pending_
 - Final upload destination checked by owner: _pending_
 
@@ -234,7 +244,7 @@ before the separate Nexus evidence and closing beats in the 1:56 draft.
 
 | Elapsed | Observed |
 | --- | --- |
-| 0:14.92 | Clean insurance-denial card: January 14, 2027, $412 denied (not owed), Meridian Benefit Insurance, Verified · 6/6 facts. Badge: “Sample playback · no AI call”. |
+| 0:14.92 | Clean insurance-denial card: January 14, 2027, $412 denied (not billed), Meridian Benefit Insurance, Verified · 6/6 facts. Badge: “Sample playback · no AI call”. |
 | 0:50.52 | Deadline → “Show in letter” visibly highlighted “Any appeal must be received in writing by January 14, 2027.” |
 | 1:12.93 | Cropped-page sample refused to confirm the deadline, showed two recovery steps and no guessed date. Badge: “Sample playback · no AI call”. |
 | 1:30.01 | “Try another letter” restored intake and the samples without a reload. |
@@ -242,12 +252,14 @@ before the separate Nexus evidence and closing beats in the 1:56 draft.
 
 - **Path used:** the local proxy health check returned `live: true`, but that
   does not establish dependable live results. No fresh live model call was
-  attempted in this run. Both results used labeled sample playback.
+  attempted during this run. The intake still showed “Live reading on” because
+  the proxy was on; both result badges correctly said “Sample playback”.
 - **Blockers:** Terminal 2’s rule confirmation and the owner’s narrated run
-  and sign-off are pending. At the issue check, #32 was open and #28 had no
-  owner KEEP. No appeal was shown. The cropped sample still recommends taking
-  another photo; describe this as getting a complete copy, not photo intake.
-- **Evidence (local, not published):**
+  and sign-off are pending. On December 15, 2026 (Athens), #32 was open and #28
+  had no owner KEEP. No appeal was shown. The fixture says “cut off in this
+  photo” and “Take a new photo”; those describe the sample and getting a
+  complete source, not support for browser photo uploads.
+- **Evidence (temporary local files, not published):**
   `/tmp/plainpaper-card-rehearsal.axOTzl/card-only-rehearsal.mp4` and
   `run.json` alongside it. The browser automation asserted the card, the visible
   source mark, the refusal, and the reset. The capture does not measure human

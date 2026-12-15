@@ -4,8 +4,8 @@
 narration sign-off.** One human performer; draft runtime **1:56**. See
 [`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md) for the timed run and fallback steps.
 
-The cut is **card-only**. Add the practice appeal only after Dimos provides
-evidence of two consecutive clean browser runs and Nikolas posts an explicit
+The cut is **card-only**. Add the practice appeal only after Dimos shows
+two consecutive clean browser runs and Nikolas posts an explicit
 **KEEP** on #28. A recommendation is not approval. If the approved decision
 changes v1 scope, update `docs/PRODUCT-SPEC.md` in the same PR.
 
@@ -18,7 +18,8 @@ call”** visible. Sample playback is never live proof.
 - [ ] Read and follow [`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md).
 - [ ] One narrated timed run passed inside 1:46–2:06.
 - [ ] Owner signed off on final narration.
-- [ ] Terminal 2 confirmed the video rules under Dimos’s #32, and the script reflects them.
+- [ ] Terminal 2 relayed Dimos’s #32 go/no-go, and the script reflects the
+      [confirmed requirements](research/VIDEO-REQUIREMENTS-2026-12-15.md).
 - [ ] Clean browser window, zoom 100%, no bookmarks bar, notifications off.
 - [ ] Synthetic documents only; no real mail or personal data on screen.
 - [ ] Required closing sentence visible in the script notes.
@@ -81,7 +82,7 @@ card is not asking you to trust a chatbot. It is showing you the letter.”
 
 **Action:** select “New letter”, then “Cropped page, deadline missing”.
 
-### 1:10–1:32 — Safe refusal
+### 1:10–1:30 — Safe refusal
 
 **On screen:** safe refusal card, labeled “Sample playback · no AI call”.
 
@@ -90,17 +91,19 @@ the date. It says it cannot confirm the deadline, and tells the person to get a
 complete copy of the page or ask a human. The safe answer is sometimes ‘I do
 not know.’”
 
-**Action:** at 1:30, activate “Try another letter”. Hold on intake long enough
-to show that the paste box and samples are available again.
+### 1:30–1:32 — Restart
+
+**Action:** activate “Try another letter”. Show intake again before switching
+to the separate Nexus evidence.
 
 ### 1:32–1:46 — Nexus and build proof
 
 **On screen:** redacted Nexus dashboard or committed receipt with private values
 covered.
 
-**Narrator:** “We built this with coding agents connected to Fireworks Nexus,
-and the runtime path calls an open-weight Fireworks model. The receipt records
-the routed model, latency, tokens, and cost.”
+**Narrator:** “We built this with coding agents connected to Fireworks Nexus.
+This receipt is from a separate, earlier runtime call. It shows which model
+answered and what the validator did.”
 
 > If showing the current first receipt, add: “This first receipt also shows the
 > validator rejecting a sender quote that did not appear in the letter.” Do not
