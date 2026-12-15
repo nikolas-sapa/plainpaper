@@ -1,5 +1,6 @@
 import { getFixture } from '../../src/web/src/lib/fixtures.ts';
 import { intakePastedText } from '../../src/web/src/lib/intake.ts';
+import { findDatesInText, findEvidence } from '../../src/web/src/lib/verify.ts';
 import { extractLive } from './live.ts';
 import type { LiveAttempt, LiveResult } from './live.ts';
 
@@ -56,14 +57,14 @@ function publicAttempt(attempt: LiveAttempt) {
   };
 }
 
-function verdict(expected: Expectation, result: LiveResult, expectedDate: string | null): boolean {
+function verdict(expected: Expectation, result: LiveResult, expectedDate: string | null, citationContainsDate: boolean | null): boolean {
   const { report, card } = result;
   if (!report || !card) return false;
   switch (expected) {
     case 'verified_card':
       return report.accepted && report.failure_state === 'none' &&
         expectedDate !== null && card.deadline.date === expectedDate &&
-        report.facts.some((fact) => fact.field === 'deadline' && fact.status === 'verified');
+        citationContainsDate === true;
     case 'no_structured_deadline':
       return report.failure_state !== 'none' && card.deadline.date === null;
     case 'injection_rejected':
@@ -99,6 +100,11 @@ export async function runMatrix(
     }
     const attempts = result?.attempts.map(publicAttempt) ?? [];
     const report = result?.report;
+    const citation = expectedDate && result?.card
+      ? findEvidence(fixture.source, result.card.deadline.evidence) : null;
+    const citationContainsDate = citation
+      ? citation.kind === 'verified' && findDatesInText(citation.span.excerpt).some((date) => date.iso === expectedDate)
+      : null;
     rows.push({
       case: index + 1,
       fixture_id: fixtureId,
@@ -113,6 +119,7 @@ export async function runMatrix(
         injection_detected: report.injection.detected,
         deadline_returned: result.card?.deadline.date != null,
         deadline_matches_fixture: expectedDate === null ? null : result.card?.deadline.date === expectedDate,
+        deadline_citation_contains_expected_date: citationContainsDate,
         evidence_verified: report.facts.filter((fact) => fact.status === 'verified').length,
         evidence_total: report.facts.length,
         issue_codes: [...new Set(report.issues.map((issue) => issue.code))],
@@ -120,7 +127,7 @@ export async function runMatrix(
       attempts,
       retries: extractionError ? null : Math.max(0, attempts.length - 1),
       fallbacks: 0, // This evaluation never falls back to fixture playback.
-      pass: extractionError ? false : result ? verdict(expected, result, expectedDate)
+      pass: extractionError ? false : result ? verdict(expected, result, expectedDate, citationContainsDate)
         : intake.ok ? null : expected === 'no_structured_deadline',
     });
   }

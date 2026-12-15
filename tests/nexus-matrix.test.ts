@@ -92,6 +92,15 @@ test('fixture date mismatch fails even if the runtime validator accepts the card
   assert.equal(rows[0].pass, false);
 });
 
+test('an unrelated source citation fails even when the fixture date is right', async () => {
+  const wrong = { ...englishCard, deadline: { ...englishCard.deadline, evidence: 'MERIDIAN BENEFIT INSURANCE CO.' } };
+  const rows = await runMatrix('mock', async (source) => simulated(wrong, source, [attempt]));
+  assert.equal(rows[0].validation?.accepted, true);
+  assert.equal(rows[0].validation?.deadline_matches_fixture, true);
+  assert.equal(rows[0].validation?.deadline_citation_contains_expected_date, false);
+  assert.equal(rows[0].pass, false);
+});
+
 test('extractor exceptions preserve later cases and redact sensitive-looking metadata', async () => {
   let calls = 0;
   const rows = await runMatrix('mock', async (source) => {
