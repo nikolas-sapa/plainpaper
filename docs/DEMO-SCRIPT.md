@@ -1,27 +1,24 @@
 # One-take demo script (issue #8) — card-only cut
 
-Performer: one person, non-technical. Target: **1:56**. This is the recording
-script; the operational checklist, fallback wording, and rehearsal evidence are
-in [`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md).
+**Provisional — awaiting Terminal 2’s #32 video-rule confirmation and owner
+narration sign-off.** One human performer; draft runtime **1:56**. See
+[`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md) for the timed run and fallback steps.
 
-The base cut is **card-only**: no appeal workflow. Issue #28 is still OPEN with
-no KEEP decision, so do not show or promise the practice form. A #28 KEEP may
-add one optional 20–25 s segment after a fresh timed rehearsal. Dimos owns the
-official video-rule recheck in issue #32; do not record until that go/no-go is
-posted.
+The cut is **card-only**. Add the practice appeal only after Dimos provides
+evidence of two consecutive clean browser runs and Nikolas posts an explicit
+**KEEP** on #28. A recommendation is not approval. If the approved decision
+changes v1 scope, update `docs/PRODUCT-SPEC.md` in the same PR.
 
-The clean card is **live-first**: paste a synthetic demo copy with the local
-live proxy running, keep the “Live AI reading” badge visible, and show only the
-model/latency/cost values on screen. If the live call is slow or unavailable,
-use sample playback and say so. **Sample playback is a fallback, never live
-proof.**
+Use a verified live clean card only if it passes preflight and lands in time.
+Otherwise use the rehearsed sample path and keep **“Sample playback · no AI
+call”** visible. Sample playback is never live proof.
 
 ## Before recording
 
 - [ ] Read and follow [`DEMO-REHEARSAL.md`](DEMO-REHEARSAL.md).
 - [ ] One narrated timed run passed inside 1:46–2:06.
 - [ ] Owner signed off on final narration.
-- [ ] Dimos posted the #32 go/no-go.
+- [ ] Terminal 2 confirmed the video rules under Dimos’s #32, and the script reflects them.
 - [ ] Clean browser window, zoom 100%, no bookmarks bar, notifications off.
 - [ ] Synthetic documents only; no real mail or personal data on screen.
 - [ ] Required closing sentence visible in the script notes.
@@ -32,9 +29,10 @@ proof.**
 | --- | --- | --- |
 | Intake | Start screen | Show paste box, `.txt` upload, sample list, live-reading status |
 | Processing | Submit the synthetic copy or choose a sample | Show named steps and live announcement |
-| Live clean card | Paste synthetic copy with live proxy on | Show “Live AI reading” and verified facts |
+| Clean card | Live synthetic copy after preflight, otherwise “Insurance denial, clean scan” | Keep the actual origin badge and verified facts visible |
 | Evidence highlight | Activate “Show in letter” on Deadline | Show the exact source line |
 | Safe refusal | “Cropped page, deadline missing” | Show “I cannot confirm the deadline” and recovery steps |
+| Restart | Activate “Try another letter” on the refusal | Show the intake and samples again |
 | Nexus/build proof | Redacted dashboard or committed receipt | Show the specific Nexus use without private values |
 | Required close | End card/receipt | Say the exact required sentence |
 
@@ -50,25 +48,24 @@ get the least help. This is PlainPaper Access.”
 
 ### 0:12–0:22 — Input
 
-**Action:** paste the synthetic demo copy and select “Explain this letter”.
+**Action:** paste the synthetic demo copy and select “Explain this letter”, or
+choose “Insurance denial, clean scan” if live reading failed preflight.
 
-**Narrator:** “I paste a synthetic letter. The browser sends the text once to
-Fireworks through a local proxy, and the result is labeled Live AI reading. The
-v1 browser reads pasted text or a text file; photo and PDF reading is roadmap.”
+**Live narration:** “I’ll paste the text of a fictional insurance letter.”
 
-> If the live call is slow or unavailable, switch to “Insurance denial, clean
-> scan” and say: “This is sample playback so the recording is repeatable. The
-> committed live receipt shows the runtime call and the validator’s evidence
-> check; it is not a recording of this sample.”
+**Sample narration:** “This is sample playback of a fictional insurance
+letter. No AI call is running for this sample.”
+
+> If there’s no verified live card by 0:22, stop that take and restart from
+> intake using the sample narration. See the rehearsal notes for exact steps.
 
 ### 0:22–0:50 — Transformation
 
-**On screen:** processing steps, then the live action card. Keep the
-“Live AI reading” badge visible.
+**On screen:** the action card. Keep its actual origin badge visible.
 
 **Narrator:** “PlainPaper shows what the letter is, what it means, and what to
-do next. The deadline is the fourteenth of January. The amount is four hundred
-twelve dollars. The company is Meridian Benefit Insurance. It tells me to send a
+do next. The deadline is January 14, 2027. The insurer denied four hundred
+twelve dollars; that is not a bill. The company is Meridian Benefit Insurance. It tells me to send a
 written appeal and not to send payment.”
 
 > Do not read out a model, latency, or cost number that is not visible on the
@@ -92,6 +89,9 @@ card is not asking you to trust a chatbot. It is showing you the letter.”
 the date. It says it cannot confirm the deadline, and tells the person to get a
 complete copy of the page or ask a human. The safe answer is sometimes ‘I do
 not know.’”
+
+**Action:** at 1:30, activate “Try another letter”. Hold on intake long enough
+to show that the paste box and samples are available again.
 
 ### 1:32–1:46 — Nexus and build proof
 
