@@ -75,7 +75,7 @@ export function WorkflowPanel({ envelope }: { envelope: ActionCardEnvelopeV1 }) 
 
       <div className="panel-body stack">
         <p className="muted">{envelope.workflow.reason}</p>
-        <p className="subtle">
+        <p className="note">
           This fills a practice form, not the insurer’s real website. PlainPaper never signs in, pays, or
           presses submit — you approve every value, and it stops before sending.
         </p>
