@@ -147,7 +147,7 @@ the rehearsal owner.
 
 - [ ] Dimos has posted the #32 go/no-go for the recording date.
 - [ ] Owner has chosen KEEP or CUT on #28; this plan matches that choice.
-- [ ] One timed rehearsal passed; timing table and elapsed time are filled in.
+- [ ] One narrated timed run passed; timing table and elapsed time are filled in.
 - [ ] Clean card is the synthetic pasted copy, labeled “Live AI reading”, or
       the fallback sample, labeled “Sample playback · no AI call”.
 - [ ] Source highlight is visible on screen, not only announced.
